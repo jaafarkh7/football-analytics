@@ -900,3 +900,70 @@ EPL,2026-11-08,Man United,Aston Villa,4,4,away,assist,McGinn,1
 EPL,2026-11-08,Man United,Aston Villa,4,4,away,assist,N.Jackson,1
 EPL,2026-11-08,Man United,Aston Villa,4,4,home,yellow,Heaven,1
 EPL,2026-11-08,Man United,Aston Villa,4,4,away,yellow,Suzuki,1
+EPL,2026-11-21,Man City,Fulham,1,1,home,goal,Anderson,1
+EPL,2026-11-21,Man City,Fulham,1,1,away,goal,Muniz,1
+EPL,2026-11-21,Man City,Fulham,1,1,away,assist,Bobb,1
+EPL,2026-11-21,Man City,Fulham,1,1,home,yellow,Donnarumma,1
+EPL,2026-11-21,Man City,Fulham,1,1,away,yellow,Bassey,1
+EPL,2026-11-21,Man City,Fulham,1,1,away,yellow,Iwobi,1
+EPL,2026-11-21,Man City,Fulham,1,1,away,yellow,Charles,1
+EPL,2026-11-21,Aston Villa,Sunderland,0,0,home,yellow,Maatsen,1
+EPL,2026-11-21,Aston Villa,Sunderland,0,0,home,yellow,Goretzka,1
+EPL,2026-11-21,Aston Villa,Sunderland,0,0,away,yellow,Hume,1
+EPL,2026-11-21,Aston Villa,Sunderland,0,0,away,yellow,N.Angulo,1
+EPL,2026-11-21,Bournemouth,Nott'm Forest,2,0,home,goal,Kluivert,1
+EPL,2026-11-21,Bournemouth,Nott'm Forest,2,0,home,goal,Evanilson,1
+EPL,2026-11-21,Bournemouth,Nott'm Forest,2,0,home,assist,Hill,1
+EPL,2026-11-21,Bournemouth,Nott'm Forest,2,0,home,assist,Tavernier,1
+EPL,2026-11-21,Bournemouth,Nott'm Forest,2,0,home,yellow,Scott,1
+EPL,2026-11-21,Bournemouth,Nott'm Forest,2,0,away,yellow,Delap,1
+EPL,2026-11-21,Bournemouth,Nott'm Forest,2,0,away,yellow,Muñoz,1
+EPL,2026-11-21,Bournemouth,Nott'm Forest,2,0,away,yellow,Murillo,1
+EPL,2026-11-21,Chelsea,Leeds,1,4,home,goal,Emegha,1
+EPL,2026-11-21,Chelsea,Leeds,1,4,away,goal,Okafor,2
+EPL,2026-11-21,Chelsea,Leeds,1,4,away,goal,Aaronson,1
+EPL,2026-11-21,Chelsea,Leeds,1,4,away,goal,Calvert-Lewin,1
+EPL,2026-11-21,Chelsea,Leeds,1,4,home,assist,Rogers,1
+EPL,2026-11-21,Chelsea,Leeds,1,4,away,assist,Wilson,1
+EPL,2026-11-21,Chelsea,Leeds,1,4,away,assist,Bogle,1
+EPL,2026-11-21,Chelsea,Leeds,1,4,away,assist,Ampadu,1
+EPL,2026-11-21,Chelsea,Leeds,1,4,away,assist,Calvert-Lewin,1
+EPL,2026-11-21,Chelsea,Leeds,1,4,home,yellow,Lavia,1
+EPL,2026-11-21,Chelsea,Leeds,1,4,away,yellow,Bogle,1
+EPL,2026-11-21,Chelsea,Leeds,1,4,away,yellow,Gudmundsson,1
+EPL,2026-11-21,Chelsea,Leeds,1,4,away,yellow,Longstaff,1
+EPL,2026-11-21,Coventry,Crystal Palace,3,2,home,goal,Sakamoto,1
+EPL,2026-11-21,Coventry,Crystal Palace,3,2,home,goal,Awoniyi,1
+EPL,2026-11-21,Coventry,Crystal Palace,3,2,away,goal,Yeremy,1
+EPL,2026-11-21,Coventry,Crystal Palace,3,2,away,goal,Strand Larsen,1
+EPL,2026-11-21,Coventry,Crystal Palace,3,2,home,assist,Rudoni,2
+EPL,2026-11-21,Coventry,Crystal Palace,3,2,home,assist,Thomas-Asante,1
+EPL,2026-11-21,Coventry,Crystal Palace,3,2,away,assist,Yeremy,1
+EPL,2026-11-21,Coventry,Crystal Palace,3,2,away,assist,Strand Larsen,1
+EPL,2026-11-21,Coventry,Crystal Palace,3,2,home,own_goal,McNeil,1
+EPL,2026-11-21,Coventry,Crystal Palace,3,2,home,yellow,Grimes,1
+EPL,2026-11-21,Coventry,Crystal Palace,3,2,away,yellow,Wharton,1
+EPL,2026-11-21,Coventry,Crystal Palace,3,2,away,yellow,Yeremy,1
+EPL,2026-11-21,Tottenham,Ipswich,2,0,home,goal,Solanke,1
+EPL,2026-11-21,Tottenham,Ipswich,2,0,home,goal,Williams-Barnett,1
+EPL,2026-11-21,Tottenham,Ipswich,2,0,home,assist,Pedro Porro,1
+EPL,2026-11-21,Tottenham,Ipswich,2,0,home,assist,Williams-Barnett,1
+EPL,2026-11-21,Tottenham,Ipswich,2,0,home,yellow,Kudus,1
+EPL,2026-11-21,Tottenham,Ipswich,2,0,home,yellow,Maddison,1
+EPL,2026-11-21,Tottenham,Ipswich,2,0,home,yellow,Fernandes,1
+EPL,2026-11-21,Tottenham,Ipswich,2,0,home,yellow,Williams-Barnett,1
+EPL,2026-11-21,Tottenham,Ipswich,2,0,away,yellow,Diop,1
+EPL,2026-11-21,Newcastle,Arsenal,2,2,home,goal,Thiaw,1
+EPL,2026-11-21,Newcastle,Arsenal,2,2,home,goal,Barnes,1
+EPL,2026-11-21,Newcastle,Arsenal,2,2,away,goal,Eze,1
+EPL,2026-11-21,Newcastle,Arsenal,2,2,away,goal,Madueke,1
+EPL,2026-11-21,Newcastle,Arsenal,2,2,home,assist,Willock,1
+EPL,2026-11-21,Newcastle,Arsenal,2,2,home,assist,Osula,1
+EPL,2026-11-21,Newcastle,Arsenal,2,2,away,assist,Ødegaard,1
+EPL,2026-11-21,Newcastle,Arsenal,2,2,away,assist,Havertz,1
+EPL,2026-11-21,Newcastle,Arsenal,2,2,home,yellow,Burn,1
+EPL,2026-11-21,Newcastle,Arsenal,2,2,home,yellow,Barnes,1
+EPL,2026-11-21,Newcastle,Arsenal,2,2,home,yellow,Dedić,1
+EPL,2026-11-21,Newcastle,Arsenal,2,2,away,yellow,Rice,1
+EPL,2026-11-21,Newcastle,Arsenal,2,2,away,yellow,Madueke,1
+EPL,2026-11-21,Newcastle,Arsenal,2,2,away,yellow,Gyökeres,1
