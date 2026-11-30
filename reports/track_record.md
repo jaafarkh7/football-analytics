@@ -1,8 +1,8 @@
-# Track record · updated 2026-11-29
+# Track record · updated 2026-11-30
 
 Every forecast here was saved *before* kickoff and scored afterwards. Only the latest pre-kickoff forecast per match counts; nothing is excluded after the fact.
 
-Scored matches: **193** · forecasts waiting for results: 105
+Scored matches: **193** · forecasts waiting for results: 108
 
 ## Overall
 
