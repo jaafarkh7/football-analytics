@@ -323,6 +323,42 @@ dropped. Known bias: half-time leaders win a bit more often than predicted (home
 Half-time scores come from the same football-data.co.uk files (`ht_home_goals`,
 `ht_away_goals`).
 
+## Event data: xG model + match reports
+
+Every pass, shot and carry with pitch coordinates, from [StatsBomb open data](https://github.com/statsbomb/open-data).
+
+```bash
+pip install mplsoccer pyarrow
+python -m fa.events.statsbomb shots          # ~32,000 shots from 6 competitions (cached in data/statsbomb/)
+python -m fa.models.xg                       # train + compare + test once -> reports/xg_model.md
+python -m fa.events.report 3869685 --competition 43 --season 106   # World Cup 2022 final
+python -m fa.events.report --list 43 106     # match ids of a competition season
+```
+
+**xG model.** The probability that a shot becomes a goal, from distance, angle (splines),
+body part, technique, assist type (cross, through ball, cut-back), one-on-one, under pressure
+and phase of play. Trained on 2015/16 Premier League + Serie A, models compared on 2015/16
+Ligue 1 + Bundesliga, the chosen one tested once on the 2022 World Cup + Euro 2024:
+
+| Model | Test log loss | Test AUC |
+|---|---:|---:|
+| Distance + angle only | 0.2737 | 0.739 |
+| All features, logistic ✓ | 0.2561 | 0.786 |
+| All features, gradient boosting | 0.2554 | 0.784 |
+| StatsBomb xG (benchmark; also sees keeper and defenders) | 0.2468 | 0.804 |
+
+Per team per match it correlates 0.95 with StatsBomb's xG. **Known bias:** +9% above actual
+goals on the test tournaments (shots went in less often in 2022–24 than in 2015/16); not
+refitted after seeing the test, so the number stays honest. Penalties get a fixed 0.79.
+Full write-up with calibration: [`reports/xg_model.md`](reports/xg_model.md).
+
+**Match report.** Four 1080×1350 slides in `reports/match_reports/<match_id>/`: summary
+(goals, our xG vs StatsBomb's, shots, big chances), shot map, xG race, and pass networks
+(average positions up to each team's first substitution). Shoot-outs are left out of the charts.
+
+**Licence:** anything published from this data must credit StatsBomb and show their logo
+(StatsBomb media pack). The slides carry the credit line; add the logo before posting.
+
 ## Layout
 
 ```
@@ -361,6 +397,9 @@ src/fa/
   data/team_names.py     cross-source team-name matching
   data/team_news.py      Premier League injuries and suspensions (Fantasy PL API)
   data/match_events.py   Premier League scorers, assists and cards (Fantasy PL API)
+  events/statsbomb.py    StatsBomb open data: events, shots dataset
+  models/xg.py           expected-goals model
+  events/report.py       post-match slides: summary, shot map, xG race, pass networks
 tests/                   unit tests (incl. no-look-ahead checks)
 ```
 
@@ -368,7 +407,7 @@ tests/                   unit tests (incl. no-look-ahead checks)
 
 1. ✅ Data + baselines
 2. ✅ Goals model (Dixon–Coles) + Elo blend, shots-informed ratings, form experiment
-3. Post-match analysis from StatsBomb event data (xG timeline, shot maps, pass networks)
+3. ✅ Post-match analysis from StatsBomb event data (own xG model, xG race, shot maps, pass networks)
 4. ✅ LLM-written previews and reviews, grounded in computed numbers, checked for invented stats
 5. ✅ Publish predictions before kickoff; score them after (public track record)
 6. Write-up
