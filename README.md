@@ -34,8 +34,9 @@ python -m fa.score                      # score past forecasts: the live track r
 
 `.github/workflows/daily.yml` runs `python -m fa.daily --post` every day at 06:23 UTC on
 GitHub's servers: download results, refresh forecasts, score finished matches, and post
-to Telegram by day (every day: full-time reviews of the matches just played; Monday:
-scorecard, who-deserved-it, season tables; Tuesday: midweek forecasts; Friday: weekend
+to Telegram by day (every day: full-time reviews of the matches just played and xG
+reports of the two most interesting Premier League matches; Monday: scorecard,
+who-deserved-it, season tables, expected points; Tuesday: midweek forecasts; Friday: weekend
 forecasts). It then commits `records/` and the reports, so
 every forecast gets a public, timestamped commit before kickoff.
 
@@ -356,6 +357,38 @@ Full write-up with calibration: [`reports/xg_model.md`](reports/xg_model.md).
 (goals, our xG vs StatsBomb's, shots, big chances), shot map, xG race, and pass networks
 (average positions up to each team's first substitution). Shoot-outs are left out of the charts.
 
+### Current matches: Understat shots + our model
+
+StatsBomb's free data is historical, so this season's shots come from
+[Understat](https://understat.com) (top five leagues, published shortly after full time).
+Understat records fewer details per shot, so a second model uses only what both sources
+share: position, body part, situation and the action before the shot
+([`fa/models/xg_lite.py`](src/fa/models/xg_lite.py)). Same protocol, same test:
+
+| Model (2022 World Cup + Euro 2024 test) | Log loss | AUC |
+|---|---:|---:|
+| Full model (every StatsBomb detail) | 0.2561 | 0.786 |
+| Shared-feature model ✓ used on current matches | 0.2596 | 0.778 |
+| StatsBomb xG | 0.2468 | 0.804 |
+
+The production version is refitted on all ~32,000 StatsBomb shots (committed as
+`assets/xg_training_shots.csv.gz`, so the bot fits it in seconds). Its honest test is this
+season, which it never saw:
+
+```bash
+python -m fa.events.understat check PL       # our xG vs goals vs Understat's xG -> reports/xg_live_check.md
+python -m fa.events.understat list PL        # recent results with Understat match ids
+python -m fa.events.understat report <id>    # summary, shot map, xG race for one match
+python -m fa.events.understat xpts PL        # expected-points table
+```
+
+Every day the bot posts the two most interesting Premier League matches of the last 36
+hours (most chances, or the result furthest from the chances); on Mondays, an
+expected-points table: every match replayed from its shots to get the points each team's
+chances deserved. Both are optional steps: if Understat changes its site, the rest of the
+day still runs. Understat has no official API; the bot reads the JSON their pages load,
+one request at a time, caches finished matches, and credits Understat on every slide.
+
 **Licence:** anything published from this data must credit StatsBomb and show their logo
 (StatsBomb media pack). The slides carry the credit line; add the logo before posting.
 
@@ -400,6 +433,9 @@ src/fa/
   events/statsbomb.py    StatsBomb open data: events, shots dataset
   models/xg.py           expected-goals model
   events/report.py       post-match slides: summary, shot map, xG race, pass networks
+  models/xg_lite.py      xG from the details StatsBomb and Understat share
+  events/understat.py    this season's shots (Understat), xG check, expected points
+  events/xg_posts.py     daily xG reports + Monday expected-points table for Telegram
 tests/                   unit tests (incl. no-look-ahead checks)
 ```
 

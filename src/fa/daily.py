@@ -7,7 +7,8 @@
 Every day: download results, refresh forecasts for the next days, score finished
 matches. What gets posted depends on the day (Beirut time):
 
-    Monday   : last week's scorecard, who-deserved-it cards, season tables
+    Every day: xG reports of yesterday's most interesting Premier League matches (Understat shots)
+    Monday   : last week's scorecard, who-deserved-it cards, season tables, expected-points table
     Tuesday  : forecasts for the midweek matches
     Friday   : forecasts for the weekend
     other days: nothing (forecasts are still saved, so the track record stays complete)
@@ -28,8 +29,9 @@ import pandas as pd
 from fa.config import ROOT
 
 # Every day: reviews of matches played since the last run. Plus Mon / Tue / Fri specials.
-POST_PLAN = {d: "review" for d in range(7)}
-POST_PLAN.update({0: "review,scorecard,deserved,table", 1: "review,match,round", 4: "review,match,round"})
+POST_PLAN = {d: "review,xg" for d in range(7)}
+POST_PLAN.update({0: "review,xg,scorecard,deserved,table,xpts", 1: "review,xg,match,round",
+                  4: "review,xg,match,round"})
 FORECAST_DAYS = {1: 4, 4: 4}        # Tuesday covers Tue-Fri, Friday covers Fri-Mon
 
 
@@ -97,6 +99,8 @@ def main() -> None:
         return
     run("data.team_news", optional=True)      # Premier League injuries; cards work without it
     run("cards", "--days", str(FORECAST_DAYS.get(weekday, 8)))
+    if "xg" in kinds or "xpts" in kinds:      # Understat shots + our xG model; optional: their site may change
+        run("events.xg_posts", *(["--xpts"] if "xpts" in kinds else []), optional=True)
     if "match" in kinds or "review" in kinds:
         run("writer", optional=True)          # written analysis; skipped without GEMINI_API_KEY
     run("telegram", "--kinds", kinds, *(["--send"] if args.post else []))

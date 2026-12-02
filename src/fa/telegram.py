@@ -42,6 +42,8 @@ CAPTIONS = {
            "deserved": "{league}: who deserved to win? Chances estimated from shots on target.",
            "review": "Full time: each result next to our forecast from before kickoff, "
                      "the result the chances deserved, and what it changed in the season.",
+           "xg": "Every shot rated by our own xG model.",
+           "xpts": "Points vs the points the chances deserved.",
            "tail": "\nAnalysis, not betting advice."},
     "ar": {"match": "أبرز مباريات الأسبوع: توقعات النموذج.\n"
                     "كل توقع يُحفظ قبل انطلاق المباراة ويُقيَّم بعدها.",
@@ -51,6 +53,8 @@ CAPTIONS = {
            "deserved": "{league}: من استحق الفوز؟ الفرص محسوبة من التسديدات على المرمى.",
            "review": "نهاية المباريات: كل نتيجة مقارنة بتوقعنا قبل المباراة، "
                      "والنتيجة التي استحقتها الفرص، وما غيّرته في الموسم.",
+           "xg": "كل تسديدة مقيّمة بنموذج الأهداف المتوقعة الخاص بنا.",
+           "xpts": "النقاط مقارنة بالنقاط التي استحقتها الفرص.",
            "tail": "\nتحليل وليس نصيحة للمراهنة."},
 }
 
@@ -110,10 +114,27 @@ def plan(folder: Path) -> list[dict]:
                 posts.append({"lang": lang, "kind": kind, "files": [f],
                               "caption": cap[kind].format(league=LEAGUE_NAMES[lang].get(league, league))
                               + cap["tail"]})
+        posts += xg_posts(folder, lang, cap)
         sc = folder / f"scorecard_{lang}.png"
         if sc.exists():
             posts.append({"lang": lang, "kind": "scorecard", "files": [sc],
                           "caption": cap["scorecard"] + cap["tail"]})
+    return posts
+
+
+def xg_posts(folder: Path, lang: str, cap: dict) -> list[dict]:
+    """Match xG reports (one album per match) and expected-points tables (fa.events.xg_posts)."""
+    import json
+    path = folder / f"xg_captions_{lang}.json"
+    caps = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    posts = []
+    for mid in sorted({f.name.split("_")[1] for f in folder.glob(f"xg_*_{lang}.png")}):
+        files = sorted(folder.glob(f"xg_{mid}_*_{lang}.png"))
+        posts.append({"lang": lang, "kind": "xg", "files": files[:ALBUM_MAX],
+                      "caption": caps.get(mid, cap["xg"]) + cap["tail"]})
+    for f in sorted(folder.glob(f"xpts_*_{lang}.png")):
+        key = f.stem[:-len(f"_{lang}")]
+        posts.append({"lang": lang, "kind": "xpts", "files": [f], "caption": caps.get(key, cap["xpts"]) + cap["tail"]})
     return posts
 
 
@@ -245,7 +266,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--send", action="store_true", help="really post (default: dry run)")
     ap.add_argument("--folder", help="cards folder (default: the newest in reports/cards)")
-    ap.add_argument("--kinds", default="match,round,deserved,table,scorecard,review",
+    ap.add_argument("--kinds", default="match,round,deserved,table,scorecard,review,xg,xpts",
                     help="comma-separated card kinds to post")
     args = ap.parse_args()
 

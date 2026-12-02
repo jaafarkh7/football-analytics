@@ -80,8 +80,10 @@ def summary_table(m: dict) -> pd.DataFrame:
     for team in (m["home"], m["away"]):
         t = s[s.team == team]
         on_target = t.outcome.isin(["Goal", "Saved", "Saved To Post"]).sum()
-        rows[team] = {"Goals": int(t.goal.sum()) + _own_goals_for(m, team), "xG (our model)": t.xg.sum(),
-                      "xG (StatsBomb)": t.statsbomb_xg.sum(), "Shots": len(t), "On target": int(on_target),
+        goals = m["goals"][team] if m.get("goals") else int(t.goal.sum()) + _own_goals_for(m, team)
+        rows[team] = {"Goals": goals, "xG (our model)": t.xg.sum(),
+                      m.get("ref_label", "xG (StatsBomb)"): t[m.get("ref_col", "statsbomb_xg")].sum(),
+                      "Shots": len(t), "On target": int(on_target),
                       "Big chances (0.3+ xG)": int((t.xg >= 0.3).sum())}
     return pd.DataFrame(rows)
 
@@ -127,11 +129,17 @@ def pass_network(m: dict, team: str, min_passes: int = 3) -> tuple[pd.DataFrame,
 
 # ---------------- slides ----------------
 
-def _slide(title: str, subtitle: str):
+def _credit(m: dict | None) -> str:
+    if m and m.get("credit"):
+        return m["credit"] + "  ·  xG: Pitch Analytic model, trained on StatsBomb open data"
+    return sb.CREDIT + "  ·  xG: Pitch Analytic model"
+
+
+def _slide(title: str, subtitle: str, m: dict | None = None):
     fig = plt.figure(figsize=SIZE, dpi=100, facecolor=BG)
     fig.text(0.06, 0.955, title, fontsize=34, fontweight="bold", color=WHITE, va="top")
     fig.text(0.06, 0.912, subtitle, fontsize=17, color=GREY, va="top")
-    fig.text(0.06, 0.025, sb.CREDIT + "  ·  xG: Pitch Analytic model", fontsize=12, color=DIM)
+    fig.text(0.06, 0.025, _credit(m), fontsize=12, color=DIM)
     fig.text(0.94, 0.025, "PITCH ANALYTIC", fontsize=13, fontweight="bold", color=GOLD, ha="right")
     return fig
 
@@ -152,7 +160,7 @@ def _context(m: dict) -> str:
 
 def slide_summary(m: dict, path: Path) -> None:
     s = summary_table(m)
-    fig = _slide(_headline(m).upper(), _context(m))
+    fig = _slide(_headline(m).upper(), _context(m), m)
     ax = fig.add_axes([0.06, 0.12, 0.88, 0.72])
     ax.axis("off")
     ax.set_xlim(0, 1)
@@ -174,12 +182,19 @@ def slide_summary(m: dict, path: Path) -> None:
     plt.close(fig)
 
 
+def _label_minutes(shots: pd.DataFrame) -> list[int]:
+    """The minute as broadcast: StatsBomb counts from 0 (minute 22 = 23'); Understat doesn't."""
+    if "label_minute" in shots:
+        return [int(v) for v in shots.label_minute]
+    return [int(v) + 1 for v in shots.minute]
+
+
 def _goal_labels(goals: pd.DataFrame) -> list[tuple[float, float, str]]:
     """One label per spot: goals from (nearly) the same place share it, e.g. penalties."""
     out = []
     for (_, _), g in goals.groupby([goals.x.round(0), goals.y.round(0)]):
         pens = (g.shot_type == "Penalty").all()
-        mins = " ".join(f"{m + 1}'" for m in g.minute)
+        mins = " ".join(f"{m}'" for m in _label_minutes(g))
         name = g.name.iloc[0] if g.name.nunique() == 1 else " / ".join(g.name.unique())
         out.append((g.x.mean(), g.y.mean(), f"{name} {mins}" + (" (pen)" if pens and len(g) == 1 else
                                                                " (pens)" if pens else "")))
@@ -188,7 +203,7 @@ def _goal_labels(goals: pd.DataFrame) -> list[tuple[float, float, str]]:
 
 def slide_shotmap(m: dict, path: Path) -> None:
     s = m["shots"]
-    fig = _slide("SHOT MAP", "Circle size = xG · filled = goal · both teams attacking upwards")
+    fig = _slide("SHOT MAP", "Circle size = xG · filled = goal · both teams attacking upwards", m)
     st = summary_table(m)
     deepest = float(s.x.min())                    # crop both halves to where the shots were
     pad = -max(0.0, min(deepest - 4 - 60, 40))
@@ -221,14 +236,15 @@ def slide_shotmap(m: dict, path: Path) -> None:
         fig.text(0.06, 0.50 - 0.385 * i + 0.26, f"{int(st.loc['Shots', team])} shots", fontsize=14, color=GREY)
         fig.text(0.06, 0.50 - 0.385 * i + 0.235, f"{int(st.loc['On target', team])} on target", fontsize=14,
                  color=GREY)
-    fig.text(0.06, 0.07, "Penalties count 0.79 xG. Shoot-out not included.", fontsize=12, color=DIM)
+    note = f"Penalties count {m.get('penalty_xg', 0.79):.2f} xG." + ("" if m.get("goals") else " Shoot-out not included.")
+    fig.text(0.06, 0.07, note, fontsize=12, color=DIM)
     fig.savefig(path, facecolor=BG)
     plt.close(fig)
 
 
 def slide_xg_race(m: dict, path: Path) -> None:
     s = m["shots"].sort_values("t")
-    fig = _slide("xG RACE", "How the chances added up, minute by minute (goals marked)")
+    fig = _slide("xG RACE", "How the chances added up, minute by minute (goals marked)", m)
     ax = fig.add_axes([0.10, 0.17, 0.84, 0.66], facecolor=BG)
     end = max(95, float(s.t.max()) + 2)
     for team, col in ((m["home"], HOME), (m["away"], AWAY)):
@@ -241,7 +257,7 @@ def slide_xg_race(m: dict, path: Path) -> None:
             if r.goal:
                 ax.scatter([r.t], [cum], s=140, color=col, edgecolor=WHITE, linewidth=2, zorder=4)
                 close = r.t - last < 6                     # stagger labels of goals close together
-                ax.annotate(f"{r.name} {r.minute + 1}'", (r.t, cum),
+                ax.annotate(f"{r.name} {_label_minutes(t.loc[[r.Index]])[0]}'", (r.t, cum),
                             xytext=(10, -18) if close else (-8, 10), textcoords="offset points",
                             ha="left" if close else "right", fontsize=12, color=WHITE, fontweight="bold")
                 last = r.t
@@ -262,7 +278,7 @@ def slide_xg_race(m: dict, path: Path) -> None:
 
 
 def slide_pass_networks(m: dict, path: Path) -> None:
-    fig = _slide("PASS NETWORKS", "Average positions and links with 3+ completed passes, until the first substitution")
+    fig = _slide("PASS NETWORKS", "Average positions and links with 3+ completed passes, until the first substitution", m)
     pitch = Pitch(pitch_type="statsbomb", pitch_color=BG, line_color=LINE, linewidth=1.2)
     for i, (team, col) in enumerate(((m["home"], HOME), (m["away"], AWAY))):
         ax = fig.add_axes([0.05, 0.47 - 0.40 * i, 0.90, 0.36])
@@ -286,17 +302,24 @@ def slide_pass_networks(m: dict, path: Path) -> None:
     plt.close(fig)
 
 
+def make_slides(m: dict, out: Path, prefix: str = "", suffix: str = "") -> list[Path]:
+    """Summary, shot map and xG race, plus pass networks when the match has pass events."""
+    out.mkdir(parents=True, exist_ok=True)
+    slides = [("summary", slide_summary), ("shotmap", slide_shotmap), ("xg_race", slide_xg_race)]
+    if any(e["type"]["name"] == "Pass" for e in m["events"]):
+        slides.append(("pass_networks", slide_pass_networks))
+    paths = []
+    for i, (name, draw) in enumerate(slides, 1):
+        path = out / f"{prefix}{i}_{name}{suffix}.png"
+        draw(m, path)
+        paths.append(path)
+    return paths
+
+
 def make_report(match_id: int, competition_id: int | None = None, season_id: int | None = None,
                 out: Path | None = None) -> list[Path]:
     m = load_match(match_id, competition_id, season_id)
-    out = out or REPORTS_DIR / "match_reports" / str(match_id)
-    out.mkdir(parents=True, exist_ok=True)
-    paths = [out / f"{i}_{n}.png" for i, n in enumerate(("summary", "shotmap", "xg_race", "pass_networks"), 1)]
-    slide_summary(m, paths[0])
-    slide_shotmap(m, paths[1])
-    slide_xg_race(m, paths[2])
-    slide_pass_networks(m, paths[3])
-    return paths
+    return make_slides(m, out or REPORTS_DIR / "match_reports" / str(match_id))
 
 
 def main() -> None:
