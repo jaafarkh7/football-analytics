@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+from pathlib import Path
 
 import duckdb
 import numpy as np
@@ -24,6 +25,7 @@ from scipy.stats import poisson
 from fa.config import DB_PATH, REPORTS_DIR
 
 N_SIMS = 10_000
+POSITIONS_PATH = Path(__file__).resolve().parents[2] / "records" / "season_positions.csv"   # latest only
 MAX_GOALS = 8
 RELEGATION_SPOTS = 3            # bottom 3 (in Germany and France, 3rd-from-bottom goes to a playoff)
 TOP_SPOTS = 4
@@ -130,6 +132,9 @@ def simulate(matches: pd.DataFrame, league: str, season: int, as_of: pd.Timestam
     })
     out.insert(0, "league", league)
     out.insert(1, "season", season)
+    # How often each team finished in each position (for the dashboard's position charts).
+    counts = np.stack([(rank == k).mean(axis=1) for k in range(1, nt + 1)], axis=1)
+    out.attrs["positions"] = pd.DataFrame(counts, index=teams, columns=range(1, nt + 1))
     return out.sort_values(["exp_points", "points"], ascending=False).reset_index(drop=True)
 
 
@@ -251,9 +256,13 @@ def main() -> None:
     sync_in()
     lines = [f"# Season simulations · {as_of:%Y-%m-%d}", "",
              f"{N_SIMS:,} simulations of the rest of each season with the production model.", ""]
+    positions = []
     for league in sorted(matches.league.unique()):
         season = int(matches[(matches.league == league) & (matches.date < as_of)].season.max())
         sim = simulate(matches, league, season, as_of)
+        pos = sim.attrs["positions"].stack().rename("p").reset_index()
+        pos.columns = ["team", "position", "p"]
+        positions.append(pos.assign(league=league, season=season, as_of=f"{as_of:%Y-%m-%d}"))
         prev = previous_snapshot(league, season, as_of)
         if not args.no_save:
             save_snapshot(sim, as_of)
@@ -276,6 +285,8 @@ def main() -> None:
     path.write_text("\n".join(lines))
     if not args.no_save:
         sync_out()
+        pd.concat(positions)[["league", "season", "as_of", "team", "position", "p"]].round({"p": 4}).to_csv(
+            POSITIONS_PATH, index=False)
     print(f"Report: {path}")
 
 

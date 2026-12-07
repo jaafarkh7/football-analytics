@@ -28,8 +28,9 @@ def link_external_names(recent_names: set[str], historical_keys: set[str]) -> di
 
 
 def predict_cl(domestic: pd.DataFrame, cl_hist: pd.DataFrame, cl_recent: pd.DataFrame,
-               fixtures: pd.DataFrame, as_of: pd.Timestamp) -> pd.DataFrame:
-    """P(H/D/A) for Champions League fixtures, from results before `as_of` only."""
+               fixtures: pd.DataFrame, as_of: pd.Timestamp, on_update=None) -> pd.DataFrame:
+    """P(H/D/A) for Champions League fixtures, from results before `as_of` only.
+    The rating walk's final state is on .attrs['rated'] (see fa.power)."""
     params = CrossEloParams(k=ELO_SETTINGS["k"], home_adv=ELO_SETTINGS["home_adv"],
                             new_team_offset=ELO_SETTINGS["new_team_offset"], **CL_SETTINGS)
     externals_hist = set(cl_hist.loc[cl_hist.home_league.isna(), "home_team"]) | \
@@ -63,7 +64,7 @@ def predict_cl(domestic: pd.DataFrame, cl_hist: pd.DataFrame, cl_recent: pd.Data
     hist = hist[hist.date < as_of]
     played = domestic[domestic.date < as_of]
 
-    rated = run_cross_elo(played, hist, params)
+    rated = run_cross_elo(played, hist, params, on_update=on_update)
     ratings, club_league = rated.attrs["ratings"], rated.attrs["club_league"]
     fit = rated[rated.season >= 2015]
     outcome = CLOutcomeModel().fit(fit)
@@ -78,6 +79,8 @@ def predict_cl(domestic: pd.DataFrame, cl_hist: pd.DataFrame, cl_recent: pd.Data
     neutral = fx.stage.eq("FINAL") if "stage" in fx else pd.Series(False, index=fx.index)
     fx["neutral"] = neutral.to_numpy()
     fx["elo_diff"] = fx.elo_home - fx.elo_away + np.where(fx.neutral, 0.0, params.home_adv_cl)
-    fx[["p_home", "p_draw", "p_away"]] = outcome.predict_proba(fx)
+    if len(fx):
+        fx[["p_home", "p_draw", "p_away"]] = outcome.predict_proba(fx)
     fx.attrs["linked"] = link
+    fx.attrs["rated"], fx.attrs["outcome"], fx.attrs["params"] = rated, outcome, params
     return fx

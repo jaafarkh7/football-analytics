@@ -36,10 +36,12 @@ class CrossEloParams:
 
 
 def run_cross_elo(domestic: pd.DataFrame, cl: pd.DataFrame,
-                  params: CrossEloParams = CrossEloParams()) -> pd.DataFrame:
+                  params: CrossEloParams = CrossEloParams(), on_update=None) -> pd.DataFrame:
     """Walk through domestic and CL matches by date; return CL matches with pre-match ratings.
 
     The returned frame carries the final state in .attrs: ratings, club_league, league_means.
+    on_update(date, team, rating), if given, is called for both clubs after every match
+    (used to draw rating histories).
     """
     p = params
     if cl.match_id.duplicated().any():
@@ -109,6 +111,9 @@ def run_cross_elo(domestic: pd.DataFrame, cl: pd.DataFrame,
         else:
             ratings[r.home_team] = rh + delta
             ratings[r.away_team] = ra - delta
+        if on_update is not None:
+            on_update(r.date, r.home_team, ratings[r.home_team])
+            on_update(r.date, r.away_team, ratings[r.away_team])
 
     out = cl.set_index("match_id").loc[ids].reset_index()
     out["elo_home"], out["elo_away"] = pre_h, pre_a

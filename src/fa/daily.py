@@ -96,6 +96,7 @@ def main() -> None:
     run("score", optional=True)
     if weekday == 0 or "table" in kinds:
         run("season_sim")
+    run("power", optional=True)                # power rankings across Europe, for the dashboard
     if not kinds:
         print("\nNothing to post today. Forecasts and scores are saved.")
         return

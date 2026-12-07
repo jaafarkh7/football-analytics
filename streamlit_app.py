@@ -279,7 +279,9 @@ def home() -> None:
         "- **Players**: top scorers, assists, and chances taken and created (xG and xA).\n"
         "- **Injuries**: who's out or doubtful at every club, with the reason.\n"
         "- **xG model**: pick a spot on the pitch and see what a shot from there is worth.\n"
-        "- **Season simulations**: title, top-four and relegation chances from 10,000 simulated seasons.")
+        "- **Power rankings**: every club in Europe's top five leagues on one scale, and who would win any match.\n"
+        "- **Season simulations**: the title, top-four and relegation races week by week, and where each team "
+        "could finish.")
     st.markdown(f"Daily posts on [Telegram]({TELEGRAM}) · code and methods on [GitHub]({GITHUB}). "
                 "Analysis, not betting advice.")
     st.caption(f"Track record from {clubs.date.min():%d %b %Y} to {t.date.max():%d %b %Y}. "
@@ -946,18 +948,73 @@ def injuries_page() -> None:
                "Clubs not listed have nobody reported out or doubtful.")
 
 
+@st.cache_data(ttl=3600)
+def sims_history() -> pd.DataFrame:
+    s = pd.read_csv(ROOT / "records" / "season_sims.csv")
+    s["as_of"] = pd.to_datetime(s.as_of)
+    season = s.groupby("league").season.transform("max")
+    s = s[s.season == season]
+    return s.sort_values("created_at").drop_duplicates(["league", "as_of", "team"], keep="last")
+
+
+def race_chart(h: pd.DataFrame, col: str, teams: list[str], height: int = 420) -> go.Figure:
+    palette = [GOLD, BLUE, ORANGE, GREEN, "#C9A7FF", "#7FE0D6", "#F7D488", "#9FB7A8"]
+    fig = go.Figure()
+    for i, t in enumerate(teams):
+        d = h[h.team == t].sort_values("as_of")
+        fig.add_trace(go.Scatter(x=d.as_of, y=d[col] * 100, mode="lines+markers", name=t,
+                                 line=dict(color=palette[i % len(palette)], width=3 if i == 0 else 2),
+                                 hovertemplate=f"{t}: %{{y:.0f}}%<extra></extra>"))
+    fig.update_yaxes(title="Chance (%)", range=[0, 100] if col != "p_relegation" else None, ticksuffix="%")
+    return layout(fig, height)
+
+
 def sims_page() -> None:
     st.title("Season simulations")
     s = season_sims()
     leagues = [l for l in LEAGUES if l in set(s.league)]
-    pick = st.segmented_control("League", leagues, default=leagues[0], format_func=lambda l: LEAGUES[l])
-    d = s[s.league == (pick or leagues[0])].sort_values("exp_points", ascending=False).copy()
-    for c in ("p_title", "p_top4", "p_relegation"):
-        d[c] = d[c] * 100
+    pick = st.segmented_control("League", leagues, default=leagues[0], format_func=lambda l: LEAGUES[l]) or leagues[0]
+    d = s[s.league == pick].sort_values("exp_points", ascending=False).copy()
     st.markdown(f"The rest of the season played out **10,000 times** with our match model, as of "
                 f"{pd.Timestamp(d.as_of.iloc[0]):%d %b %Y}.")
+
+    h = sims_history()
+    h = h[h.league == pick]
+    if h.as_of.nunique() > 1:
+        st.markdown("##### The race so far")
+        what = st.segmented_control("Show", ["p_title", "p_top4", "p_relegation"], default="p_title",
+                                    format_func={"p_title": "Title", "p_top4": "Top four",
+                                                 "p_relegation": "Relegation"}.get, key="race_what") or "p_title"
+        latest = h[h.as_of == h.as_of.max()]
+        peak = h.groupby("team")[what].max()
+        contenders = [t for t in latest.sort_values(what, ascending=False).team if peak[t] >= 0.03][:8]
+        st.plotly_chart(race_chart(h, what, contenders), width="stretch")
+        st.caption("Each point is one weekly run of the simulations. Teams shown: those that reached 3% or more.")
+
+    st.markdown("##### Where each team could finish")
+    pos = records_csv("season_positions.csv")
+    pos = pos[pos.league == pick] if len(pos) else pos
+    if len(pos):
+        grid = pos.pivot(index="team", columns="position", values="p").reindex(d.team)
+        z = grid.to_numpy() * 100
+        text = np.where(z >= 1, np.round(z).astype(int).astype(str), "")
+        fig = go.Figure(go.Heatmap(z=z, x=[str(c) for c in grid.columns], y=grid.index, text=text,
+                                   texttemplate="%{text}", textfont=dict(size=11),
+                                   colorscale=[[0, PANEL], [0.25, "#2F5A44"], [0.6, BLUE], [1, GOLD]],
+                                   zmin=0, zmax=max(60, float(np.nanmax(z))), showscale=False,
+                                   hovertemplate="%{y}: %{z:.1f}% to finish %{x}<extra></extra>"))
+        fig.update_yaxes(autorange="reversed")
+        fig.update_xaxes(title="Final position", side="top", type="category", tickmode="linear", dtick=1)
+        st.plotly_chart(layout(fig, 34 * len(grid) + 110), width="stretch")
+        st.caption("Percent of simulations in which each team finished in each position.")
+    else:
+        st.caption("The full position chart appears after the next weekly simulation run (Mondays).")
+
+    st.markdown("##### Expected final table")
+    for c in ("p_title", "p_top4", "p_relegation"):
+        d[c] = d[c] * 100
     st.dataframe(d[["team", "played", "points", "exp_points", "p_title", "p_top4", "p_relegation"]],
-                 hide_index=True, width="stretch", height=740, column_config={
+                 hide_index=True, width="stretch", height=35 * (len(d) + 1) + 3, column_config={
                      "team": "Team", "played": "Played", "points": "Points now",
                      "exp_points": st.column_config.NumberColumn("Expected final points", format="%.1f"),
                      "p_title": st.column_config.ProgressColumn("Title", format="%.0f%%", min_value=0, max_value=100),
@@ -967,6 +1024,86 @@ def sims_page() -> None:
                                                                      max_value=100)})
 
 
+POWER_LEAGUES = {**{k: v for k, v in LEAGUES.items() if k != "UCL"}, "OTHER": "Outside the top five"}
+HOME_ADV = 130            # rating points, the Champions League model's home advantage
+
+
+def neutral_forecast(gap: float, outcome: pd.DataFrame) -> tuple[float, float, float]:
+    g = outcome.gap.to_numpy()
+    return tuple(float(np.interp(gap, g, outcome[c].to_numpy())) for c in ("p_win", "p_draw", "p_loss"))
+
+
+def power_page() -> None:
+    st.title("Power rankings")
+    pr, ph, oc = records_csv("power_ratings.csv"), records_csv("power_history.csv"), records_csv("power_outcome.csv")
+    if pr.empty:
+        st.info("Power rankings appear here after the bot's next morning run.")
+        return
+    st.markdown("<p class='hero-copy'>Every club in the top five leagues on one scale. Results at home move "
+                "clubs within their league; European results decide how strong the leagues are against each "
+                "other.</p>", unsafe_allow_html=True)
+    show = st.segmented_control("Clubs", ["ALL"] + [l for l in POWER_LEAGUES if l in set(pr.league)], default="ALL",
+                                format_func=lambda l: "All" if l == "ALL" else POWER_LEAGUES[l], key="pw") or "ALL"
+    t = pr if show == "ALL" else pr[pr.league == show]
+    left, right = st.columns([3, 2])
+    with left:
+        top = t.head(25).assign(league=lambda x: x.league.map(POWER_LEAGUES))
+        st.dataframe(top[["rank", "team", "league", "rating", "change_30d"]], hide_index=True, width="stretch",
+                     height=35 * (len(top) + 1) + 3, column_config={
+                         "rank": "Europe rank", "team": "Club", "league": "League",
+                         "rating": st.column_config.NumberColumn("Rating", format="%.0f"),
+                         "change_30d": st.column_config.NumberColumn("Last 30 days", format="%+.0f")})
+    with right:
+        st.markdown("##### League strength")
+        lg = (pr[pr.league != "OTHER"].groupby("league").rating.mean().sort_values())
+        fig = go.Figure(go.Bar(x=lg.values, y=[POWER_LEAGUES[l] for l in lg.index], orientation="h",
+                               marker_color=GOLD, text=[f"{v:.0f}" for v in lg.values], textposition="inside",
+                               hovertemplate="%{y}: average %{x:.0f}<extra></extra>"))
+        fig.update_xaxes(range=[lg.min() - 80, lg.max() + 20], title="Average club rating")
+        st.plotly_chart(layout(fig, 300), width="stretch")
+        movers = pr.reindex(pr.change_30d.abs().sort_values(ascending=False).index).head(4)
+        st.markdown("**Biggest moves this month**  \n" + "  \n".join(
+            f"{r.team} {r.change_30d:+.0f}" for r in movers.itertuples()))
+
+    st.markdown("##### Rating over time")
+    default = list(pr.team.head(4))
+    clubs = st.multiselect("Clubs", list(pr.sort_values("team").team), default=default, max_selections=6)
+    if clubs and len(ph):
+        h = ph[ph.team.isin(clubs)].assign(month=lambda x: pd.to_datetime(x.month)).rename(columns={"month": "as_of"})
+        palette = [GOLD, BLUE, ORANGE, GREEN, "#C9A7FF", "#7FE0D6"]
+        fig = go.Figure()
+        for i, c in enumerate(clubs):
+            d = h[h.team == c]
+            fig.add_trace(go.Scatter(x=d.as_of, y=d.rating, mode="lines", name=c, line=dict(color=palette[i], width=2.5),
+                                     hovertemplate=f"{c}: %{{y:.0f}}<extra></extra>"))
+        fig.update_yaxes(title="Rating")
+        st.plotly_chart(layout(fig, 420), width="stretch")
+
+    st.markdown("##### Who would win?")
+    names = list(pr.sort_values("rank").team)
+    c = st.columns([2, 2, 2])
+    a = c[0].selectbox("Club", names, index=0, key="cmp_a")
+    b = c[1].selectbox("Against", names, index=1, key="cmp_b")
+    venue = c[2].selectbox("Played at", ["Neutral ground", f"{a}'s stadium", f"{b}'s stadium"], key="cmp_v")
+    if a == b:
+        st.caption("Pick two different clubs.")
+    elif len(oc):
+        ra, rb = pr.set_index("team").rating[a], pr.set_index("team").rating[b]
+        gap = ra - rb + (HOME_ADV if venue.startswith(a) else -HOME_ADV if venue.startswith(b) else 0)
+        w, dr, l = neutral_forecast(gap, oc)
+        st.markdown(
+            f"<div class='board' style='padding:.2rem 0'><div class='fixture'>"
+            f"<div class='team home'>{a}<span class='meta'>rating {ra:.0f}</span></div>"
+            f"<div class='mid'><div class='bar'><div style='width:{w:.1%};background:{BLUE}'></div>"
+            f"<div style='width:{dr:.1%};background:{GREY}'></div><div style='width:{l:.1%};background:{ORANGE}'></div>"
+            f"</div><div class='nums'><span><b>{w:.0%}</b></span><span>draw <b>{dr:.0%}</b></span>"
+            f"<span><b>{l:.0%}</b></span></div></div>"
+            f"<div class='team'>{b}<span class='meta'>rating {rb:.0f}</span></div></div></div>",
+            unsafe_allow_html=True)
+        st.caption("From the same model as our Champions League forecasts, which is scored in public on the "
+                   "Track record page.")
+
+
 nav = st.navigation([st.Page(home, title="Home", icon=":material/home:", default=True),
                      st.Page(forecasts, title="Track record", icon=":material/query_stats:", url_path="forecasts"),
                      st.Page(xg_page, title="xG model", icon=":material/sports_soccer:", url_path="xg"),
@@ -974,6 +1111,7 @@ nav = st.navigation([st.Page(home, title="Home", icon=":material/home:", default
                      st.Page(teams_page, title="Teams", icon=":material/shield:", url_path="teams"),
                      st.Page(players_page, title="Players", icon=":material/person:", url_path="players"),
                      st.Page(injuries_page, title="Injuries", icon=":material/healing:", url_path="injuries"),
+                     st.Page(power_page, title="Power rankings", icon=":material/military_tech:", url_path="power"),
                      st.Page(sims_page, title="Season simulations", icon=":material/casino:", url_path="simulations")])
 with st.sidebar:
     st.markdown(f"[Telegram]({TELEGRAM}) · [GitHub]({GITHUB})")
