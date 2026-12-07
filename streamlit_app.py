@@ -18,21 +18,88 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-GOLD, BLUE, ORANGE, GREEN, GREY = "#e9ff5c", "#7cc4ff", "#ff7a59", "#5fd08a", "#9aa1a9"
-BG, PANEL, LINE = "#0b0f14", "#121a23", "#2a3440"
+# A floodlit pitch at night: turf, chalk lines, floodlight amber. Blue = home / for, pink = away / against.
+BG, PANEL, LINE = "#0E1A14", "#15261D", "#2C4236"          # night turf, lit turf, chalk line at distance
+CHALK, GREY = "#EDEFE6", "#93A39A"
+GOLD = "#F2B134"                                            # floodlight amber, the one accent
+BLUE, ORANGE, GREEN = "#8EC5FF", "#F27B9B", "#6FD08C"       # home/for, away/against, win
+FONT, DISPLAY = "Barlow, sans-serif", "'Barlow Condensed', 'Arial Narrow', sans-serif"
 LEAGUES = {"EPL": "Premier League", "LALIGA": "La Liga", "SERIEA": "Serie A", "BUNDESLIGA": "Bundesliga",
            "LIGUE1": "Ligue 1", "UCL": "Champions League"}
 TELEGRAM = "https://t.me/pitchanalytic"
 GITHUB = "https://github.com/jaafarkh7/football-analytics"
 
-st.set_page_config(page_title="Pitch Analytic", page_icon="⚽", layout="wide")
+st.set_page_config(page_title="Pitch Analytic", page_icon=str(ROOT / "assets" / "logo_icon.svg"), layout="wide")
+st.logo(str(ROOT / "assets" / "logo.svg"), icon_image=str(ROOT / "assets" / "logo_icon.svg"), size="large")
+
+STYLE = f"""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap');
+html, body, .stApp, .stMarkdown, p, li, label, input, textarea, button, select,
+[data-testid="stWidgetLabel"], [data-testid="stCaptionContainer"] {{ font-family: Barlow, sans-serif; }}
+.stApp {{ background: {BG}; }}
+.block-container {{ padding-top: 2.2rem; max-width: 1240px; }}
+h1, h2, h3, h4, h5, h6, [data-testid="stHeading"] * {{ font-family: {DISPLAY} !important; letter-spacing: .005em; }}
+h1 {{ font-size: clamp(2.4rem, 5vw, 3.6rem) !important; font-weight: 700 !important; line-height: 1 !important; }}
+h3 {{ font-weight: 700 !important; }}
+h5 {{ font-size: 1.45rem !important; font-weight: 600 !important; color: {CHALK} !important;
+      border-top: 1px solid {LINE}; padding-top: 1rem !important; margin-top: 1.4rem !important; }}
+p, li {{ line-height: 1.55; }}
+[data-testid="stMarkdownContainer"] p {{ max-width: 78ch; }}
+[data-testid="stCaptionContainer"] {{ color: {GREY}; }}
+[data-testid="stMetricValue"] {{ font-family: {DISPLAY}; font-weight: 600; font-size: 2.7rem; line-height: 1.05; }}
+[data-testid="stMetricLabel"] p {{ color: {GREY}; font-size: .95rem; }}
+[data-testid="stMetric"] {{ border-left: 2px solid {LINE}; padding-left: .9rem; }}
+[data-testid="stSidebar"] {{ background: #0A140F; border-right: 1px solid {LINE}; }}
+[data-testid="stSidebarNavLink"] p {{ font-family: {DISPLAY}; font-size: 1.12rem; font-weight: 500; }}
+[data-testid="stIconMaterial"] {{ font-family: 'Material Symbols Rounded' !important; }}
+[data-testid="stSidebarNav"] a[aria-current="page"] {{ background: {PANEL}; box-shadow: inset 3px 0 0 {GOLD}; }}
+[data-testid="stDataFrame"] {{ border: 1px solid {LINE}; border-radius: 4px; }}
+a {{ color: {GOLD}; }}
+:focus-visible {{ outline: 2px solid {GOLD} !important; outline-offset: 2px; }}
+
+/* home: the scoreboard */
+.board {{ position: relative; overflow: hidden; border: 1px solid {LINE}; border-radius: 6px; margin: .4rem 0 .6rem;
+          background: repeating-linear-gradient(90deg, #12231A 0 64px, #102019 64px 128px); }}
+.board svg.lines {{ position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }}
+.board-head {{ position: relative; display: flex; justify-content: space-between; align-items: baseline;
+               padding: 1.1rem 1.4rem .4rem; gap: 1rem; flex-wrap: wrap; }}
+.board-title {{ font-family: {DISPLAY}; font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; line-height: 1;
+                color: {CHALK}; }}
+.board-head span {{ color: {GREY}; font-size: .95rem; }}
+.fixture {{ position: relative; display: grid; grid-template-columns: 1fr minmax(150px, 2fr) 1fr;
+            align-items: center; gap: 1rem; padding: .85rem 1.4rem; border-top: 1px solid rgba(237,239,230,.08); }}
+.fixture .team {{ font-family: {DISPLAY}; font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.6rem); line-height: 1.05; }}
+.fixture .home {{ text-align: right; }}
+.fixture .meta {{ display: block; font-family: Barlow, sans-serif; font-weight: 500; font-size: .8rem; color: {GREY}; }}
+.fixture .bar {{ display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: {LINE}; }}
+.fixture .nums {{ display: flex; justify-content: space-between; font-size: .85rem; margin-top: .35rem;
+                  font-variant-numeric: tabular-nums; }}
+.fixture .nums b {{ font-family: {DISPLAY}; font-size: 1.15rem; font-weight: 600; }}
+.fixture .mid {{ text-align: center; }}
+.fixture .when {{ font-size: .8rem; color: {GREY}; margin-bottom: .35rem; }}
+@media (max-width: 640px) {{
+  .fixture {{ grid-template-columns: 1fr; gap: .4rem; text-align: center; }}
+  .fixture .home {{ text-align: center; }}
+}}
+
+/* highlights: a stat line, not a box */
+.stat {{ border-top: 2px solid {LINE}; padding: .6rem 0 1rem; }}
+.stat .k {{ color: {GREY}; font-size: .9rem; }}
+.stat .v {{ font-family: {DISPLAY}; font-weight: 700; font-size: 2rem; color: {GOLD}; line-height: 1.1; }}
+.stat .d {{ font-size: .92rem; }}
+.hero-copy {{ font-size: 1.12rem; color: {CHALK}; max-width: 62ch; margin: .2rem 0 1.4rem; }}
+</style>
+"""
+st.markdown(STYLE, unsafe_allow_html=True)
 
 
 def layout(fig: go.Figure, height: int = 460) -> go.Figure:
-    fig.update_layout(height=height, paper_bgcolor=BG, plot_bgcolor=BG, font=dict(color="#f2f2ee"),
+    fig.update_layout(height=height, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                      font=dict(color=CHALK, family=FONT, size=13), hoverlabel=dict(font_family=FONT),
                       margin=dict(l=10, r=10, t=40, b=10), legend=dict(orientation="h", y=1.08))
-    fig.update_xaxes(gridcolor=LINE, zerolinecolor=LINE)
-    fig.update_yaxes(gridcolor=LINE, zerolinecolor=LINE)
+    fig.update_xaxes(gridcolor=LINE, zerolinecolor=LINE, linecolor=LINE)
+    fig.update_yaxes(gridcolor=LINE, zerolinecolor=LINE, linecolor=LINE)
     return fig
 
 
@@ -103,38 +170,48 @@ def matches_to_watch(u: pd.DataFrame, n: int = 6) -> pd.DataFrame:
     return u.assign(interest=[score(q) for q in u.itertuples()]).nlargest(n, "interest").sort_values("date")
 
 
+PITCH_LINES = (
+    "<svg class='lines' viewBox='0 0 1200 400' preserveAspectRatio='xMidYMid slice' aria-hidden='true'>"
+    "<g fill='none' stroke='rgba(237,239,230,0.07)' stroke-width='2'>"
+    "<rect x='20' y='20' width='1160' height='360'/><line x1='600' y1='20' x2='600' y2='380'/>"
+    "<circle cx='600' cy='200' r='70'/><rect x='20' y='110' width='120' height='180'/>"
+    "<rect x='1060' y='110' width='120' height='180'/></g></svg>")
+
+
+def scoreboard(picks: pd.DataFrame) -> str:
+    rows = []
+    for q in picks.itertuples():
+        comp = LEAGUES.get(q.league, q.league)
+        rows.append(
+            f"<div class='fixture'>"
+            f"<div class='team home'>{q.home_team}<span class='meta'>home</span></div>"
+            f"<div class='mid'><div class='when'>{comp}, {pd.Timestamp(q.date):%a %d %b}</div>"
+            f"<div class='bar' role='img' aria-label='{q.home_team} {q.p_home:.0%}, draw {q.p_draw:.0%}, "
+            f"{q.away_team} {q.p_away:.0%}'>"
+            f"<div style='width:{q.p_home:.1%};background:{BLUE}'></div>"
+            f"<div style='width:{q.p_draw:.1%};background:{GREY}'></div>"
+            f"<div style='width:{q.p_away:.1%};background:{ORANGE}'></div></div>"
+            f"<div class='nums'><span><b>{q.p_home:.0%}</b></span><span>draw <b>{q.p_draw:.0%}</b></span>"
+            f"<span><b>{q.p_away:.0%}</b></span></div></div>"
+            f"<div class='team'>{q.away_team}<span class='meta'>away · likeliest score {q.top_score}</span></div>"
+            f"</div>")
+    return (f"<div class='board'>{PITCH_LINES}<div class='board-head'><div class='board-title'>Matches to watch</div>"
+            f"<span>Close games between strong teams, next seven days</span></div>{''.join(rows)}</div>")
+
+
 def home() -> None:
     st.title("Pitch Analytic")
-    st.markdown("Football analytics built from scratch: forecasts saved before kickoff and scored in public, an "
-                "expected-goals model trained on 32,000 shots, and numbers on a league nobody else covers, the "
-                "Lebanese Premier League.")
+    st.markdown("<p class='hero-copy'>Forecasts saved before kickoff and scored in public, an expected-goals model "
+                "trained on 32,000 shots, and numbers on a league nobody else covers: the Lebanese Premier "
+                "League.</p>", unsafe_allow_html=True)
     now = pd.Timestamp.now(tz="Asia/Beirut").normalize().tz_localize(None)
-    st.subheader("This week")
-
-    st.markdown("##### Matches to watch")
     u = upcoming()
     u = u[u.date <= now + pd.Timedelta(days=7)]
     picks = matches_to_watch(u)
     if picks.empty:
         st.caption("Forecasts for the coming days appear here after the bot's morning run.")
     else:
-        cols = st.columns(3)
-        for i, q in enumerate(picks.itertuples()):
-            with cols[i % 3]:
-                fav = max((q.p_home, q.home_team), (q.p_away, q.away_team))
-                st.markdown(
-                    f"<div style='background:{PANEL};border-radius:10px;padding:12px 14px;margin-bottom:12px'>"
-                    f"<div style='color:{GREY};font-size:0.8rem'>{LEAGUES.get(q.league, q.league)} · "
-                    f"{pd.Timestamp(q.date):%a %d %b}</div>"
-                    f"<div style='font-weight:700;font-size:1.05rem;margin:4px 0'>{q.home_team} vs {q.away_team}</div>"
-                    f"<div style='display:flex;height:10px;border-radius:5px;overflow:hidden;margin:6px 0'>"
-                    f"<div style='width:{q.p_home:.0%};background:{BLUE}'></div>"
-                    f"<div style='width:{q.p_draw:.0%};background:{GREY}'></div>"
-                    f"<div style='width:{q.p_away:.0%};background:{ORANGE}'></div></div>"
-                    f"<div style='font-size:0.85rem'>{q.p_home:.0%} · draw {q.p_draw:.0%} · {q.p_away:.0%}"
-                    f"<span style='color:{GREY}'> · likeliest {q.top_score}</span></div></div>",
-                    unsafe_allow_html=True)
-        st.caption("Picked for being close and between strong teams. Bars: home win · draw · away win.")
+        st.markdown(scoreboard(picks), unsafe_allow_html=True)
 
     t = track_record()
     week = t[t.date >= t.date.max() - pd.Timedelta(days=7)]
@@ -176,7 +253,6 @@ def home() -> None:
             else:
                 st.caption("Top scorers appear after the bot's next morning run.")
 
-    st.divider()
     st.markdown("##### The project in numbers")
     clubs = t[t.model == "blend_v1"]
     both = t.dropna(subset=["market_home"])
@@ -329,7 +405,7 @@ def xg_page() -> None:
     with left:
         # goal at the top: across the pitch on x, distance from the goal line on y
         fig = go.Figure(go.Heatmap(x=gy, y=120 - gx, z=Z.T, zmin=0, zmax=0.6,
-                                   colorscale=[[0, PANEL], [0.15, "#264653"], [0.4, BLUE], [1, GOLD]],
+                                   colorscale=[[0, PANEL], [0.15, "#1D3A4A"], [0.4, BLUE], [1, GOLD]],
                                    colorbar=dict(title="xG", tickformat=".0%"),
                                    hovertemplate="xG %{z:.0%}<extra></extra>"))
         for a, b, c_, d_ in ((18, 62, 0, 18), (30, 50, 0, 6)):          # penalty box, six-yard box
@@ -506,10 +582,8 @@ def records_csv(name: str) -> pd.DataFrame:
 
 
 def _card(col, label: str, value: str, detail: str) -> None:
-    col.markdown(f"<div style='background:{PANEL};border-radius:10px;padding:14px 16px;margin-bottom:12px'>"
-                 f"<div style='color:{GREY};font-size:0.85rem'>{label}</div>"
-                 f"<div style='font-size:1.6rem;font-weight:700;color:{GOLD};line-height:1.3'>{value}</div>"
-                 f"<div style='color:#f2f2ee;font-size:0.9rem'>{detail}</div></div>", unsafe_allow_html=True)
+    col.markdown(f"<div class='stat'><div class='k'>{label}</div><div class='v'>{value}</div>"
+                 f"<div class='d'>{detail}</div></div>", unsafe_allow_html=True)
 
 
 def teams_page() -> None:
@@ -543,7 +617,8 @@ def teams_page() -> None:
     pos = list(table.index).index(team) + 1
 
     form = " ".join({"W": "🟢", "D": "⚪", "L": "🔴"}[c] for c in m.result.tail(5))
-    st.markdown(f"### {team}  \n{STATS_LEAGUES[league]} {season}/{str(season + 1)[2:]} · last five: {form}")
+    st.markdown(f"## {team}")
+    st.caption(f"{STATS_LEAGUES[league]} {season}/{str(season + 1)[2:]}. Last five: {form}")
     c = st.columns(5)
     c[0].metric("Position", f"{pos}", help=f"of {len(table)}")
     c[1].metric("Points", int(row.Pts), help=f"{int(row.W)} wins, {int(row.D)} draws, {int(row.L)} defeats")
@@ -821,13 +896,13 @@ def sims_page() -> None:
                                                                      max_value=100)})
 
 
-nav = st.navigation([st.Page(home, title="Home", icon="🏠", default=True),
-                     st.Page(forecasts, title="Forecasts & track record", icon="📈", url_path="forecasts"),
-                     st.Page(xg_page, title="xG model", icon="🎯", url_path="xg"),
-                     st.Page(league_stats_page, title="League stats", icon="📊", url_path="leagues"),
-                     st.Page(teams_page, title="Teams", icon="👕", url_path="teams"),
-                     st.Page(players_page, title="Players", icon="⭐", url_path="players"),
-                     st.Page(sims_page, title="Season simulations", icon="🎲", url_path="simulations")])
+nav = st.navigation([st.Page(home, title="Home", icon=":material/home:", default=True),
+                     st.Page(forecasts, title="Track record", icon=":material/query_stats:", url_path="forecasts"),
+                     st.Page(xg_page, title="xG model", icon=":material/sports_soccer:", url_path="xg"),
+                     st.Page(league_stats_page, title="League stats", icon=":material/leaderboard:", url_path="leagues"),
+                     st.Page(teams_page, title="Teams", icon=":material/shield:", url_path="teams"),
+                     st.Page(players_page, title="Players", icon=":material/person:", url_path="players"),
+                     st.Page(sims_page, title="Season simulations", icon=":material/casino:", url_path="simulations")])
 with st.sidebar:
     st.markdown(f"[Telegram]({TELEGRAM}) · [GitHub]({GITHUB})")
     st.caption("Analysis, not betting advice.")

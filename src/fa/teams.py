@@ -103,9 +103,9 @@ def highlights(m: pd.DataFrame, x: pd.DataFrame | None = None) -> list[tuple[str
         out.append(("Highest xG allowed", f"{r.xg_against:.2f}", f"{game(r)} (conceded {r.goals_against})"))
         luck = xx.goals_for - xx.xg_for
         r = xx.loc[luck.idxmax()]
-        out.append(("Most clinical", f"{r.goals_for} goals from {r.xg_for:.1f} xG", game(r)))
+        out.append(("Most clinical", f"{_goals(r.goals_for)} from {r.xg_for:.1f} xG", game(r)))
         r = xx.loc[luck.idxmin()]
-        out.append(("Most wasteful", f"{r.goals_for} goals from {r.xg_for:.1f} xG", game(r)))
+        out.append(("Most wasteful", f"{_goals(r.goals_for)} from {r.xg_for:.1f} xG", game(r)))
         lost_anyway = xx[(xx.goals_for < xx.goals_against)]
         if len(lost_anyway):
             r = lost_anyway.loc[(lost_anyway.xg_for - lost_anyway.xg_against).idxmax()]
@@ -119,6 +119,10 @@ def highlights(m: pd.DataFrame, x: pd.DataFrame | None = None) -> list[tuple[str
                 out.append(("Luckiest win", f"won {r.goals_for}–{r.goals_against}",
                             f"{game(r)}, with {r.xg_for:.1f} xG vs {r.xg_against:.1f}"))
     return out
+
+
+def _goals(n: int) -> str:
+    return f"{int(n)} goal" + ("" if int(n) == 1 else "s")
 
 
 def xg_summary(x: pd.DataFrame) -> dict:
