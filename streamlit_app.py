@@ -104,7 +104,8 @@ def home() -> None:
         "- **League stats**: attack, defence, shooting, comebacks and home form for the top five leagues "
         "and the Lebanese Premier League.\n"
         "- **Teams**: every team's season: when they score and concede, their best and worst games, xG, "
-        "next matches.\n"
+        "top scorers, next matches.\n"
+        "- **Players**: top scorers and assists in every league and the Champions League.\n"
         "- **Season simulations**: title, top-four and relegation chances from 10,000 simulated seasons.")
     st.markdown(f"Daily posts on [Telegram]({TELEGRAM}) · code and methods on [GitHub]({GITHUB}). "
                 "Analysis, not betting advice.")
@@ -523,6 +524,25 @@ def teams_page() -> None:
         st.info("xG per match appears here automatically once Understat is back online (the daily bot "
                 "collects it). Shots and results are shown in the meantime.")
 
+    sc = records_csv("scorers.csv")
+    if league == "LEBANON":
+        mine = lebanese_scorers()
+        mine = mine[mine.team == team] if len(mine) else mine
+    else:
+        mine = sc[(sc.competition == league) & (sc.team == team)] if len(sc) else pd.DataFrame()
+    if len(mine):
+        st.markdown("##### Top scorers and creators")
+        left, right = st.columns(2)
+        g = mine.sort_values(["goals", "assists"], ascending=False).head(5)
+        left.markdown("**Goals**  \n" + "  \n".join(f"{p.player} · {int(p.goals)}" +
+                                                    (f" ({int(p.penalties)} pen)" if p.penalties else "")
+                                                    for p in g.itertuples()))
+        if mine.assists.notna().any() and mine.assists.sum() > 0:
+            a_ = mine[mine.assists > 0].sort_values(["assists", "goals"], ascending=False).head(5)
+            right.markdown("**Assists**  \n" + "  \n".join(f"{p.player} · {int(p.assists)}" for p in a_.itertuples()))
+        share = g.goals.iloc[0] / max(1, int(row.GF))
+        st.caption(f"{g.player.iloc[0]} has scored {share:.0%} of {team}'s league goals.")
+
     st.markdown("##### Every match")
     show = m.assign(where=m.venue.map({"home": "home", "away": "away"}),
                     score=m.gf.astype(str) + "–" + m.ga.astype(str))
@@ -566,6 +586,76 @@ def teams_page() -> None:
                 st.caption(f"From 10,000 simulated seasons, as of {pd.Timestamp(q.as_of):%d %b}.")
 
 
+PLAYER_COMPS = {"EPL": "Premier League", "LALIGA": "La Liga", "SERIEA": "Serie A", "BUNDESLIGA": "Bundesliga",
+                "LIGUE1": "Ligue 1", "UCL": "Champions League", "LEBANON": "Lebanese Premier League"}
+
+
+def lebanese_scorers() -> pd.DataFrame:
+    from fa.lebanon.data import load_events, load_results
+    r = load_results()
+    if r.empty:
+        return pd.DataFrame()
+    season = int(r.season.max())
+    e = load_events(season)
+    g = e[e.kind.isin(["goal", "penalty"]) & (e.player.fillna("") != "")]
+    if g.empty:
+        return pd.DataFrame()
+    t = g.groupby(["player", "team"]).agg(goals=("kind", "size"),
+                                          penalties=("kind", lambda k: int((k == "penalty").sum()))).reset_index()
+    return t.assign(competition="LEBANON", season=season, assists=np.nan, played=np.nan)
+
+
+def players_page() -> None:
+    st.title("Players")
+    sc = records_csv("scorers.csv")
+    leb = lebanese_scorers()
+    comps = [c for c in PLAYER_COMPS if (c == "LEBANON" and len(leb)) or (len(sc) and c in set(sc.competition))]
+    if not comps:
+        st.info("Top scorers appear here after the bot's next daily run.")
+        return
+    comp = st.segmented_control("Competition", comps, default=comps[0], format_func=lambda c: PLAYER_COMPS[c],
+                                key="player_comp") or comps[0]
+    d = leb if comp == "LEBANON" else sc[sc.competition == comp].copy()
+    teams = ["All teams"] + sorted(d.team.dropna().unique())
+    team = st.selectbox("Team", teams)
+    if team != "All teams":
+        d = d[d.team == team]
+    d = d.assign(**{"goals + assists": d.goals + d.assists.fillna(0),
+                    "non-penalty goals": d.goals - d.penalties.fillna(0)})
+    has_assists = d.assists.notna().any()
+    boards = [("Goals", "goals"), ("Assists", "assists"), ("Goals + assists", "goals + assists"),
+              ("Non-penalty goals", "non-penalty goals")] if has_assists else [("Goals", "goals"),
+                                                                              ("Non-penalty goals",
+                                                                               "non-penalty goals")]
+    tabs = st.tabs([b[0] for b in boards])
+    for tab, (label, col) in zip(tabs, boards):
+        with tab:
+            top = d[d[col] > 0].sort_values([col, "goals"], ascending=False).head(25)
+            if top.empty:
+                st.caption("Nobody yet.")
+                continue
+            top = top.assign(rank=top[col].rank(ascending=False, method="min").astype(int))
+            show_cols = ["rank", "player", "team", col] + [c for c in ("goals", "assists", "penalties", "played")
+                                                           if c != col and c in top and top[c].notna().any()]
+            per = top[col] / top.played if top.played.notna().any() else None
+            if per is not None:
+                top = top.assign(**{"per game": per})
+                show_cols.append("per game")
+            st.dataframe(top[show_cols].rename(columns=str.capitalize), hide_index=True, width="stretch",
+                         height=35 * (len(top) + 1) + 3, column_config={
+                             "Per game": st.column_config.NumberColumn(format="%.2f"),
+                             col.capitalize(): st.column_config.ProgressColumn(
+                                 label, format="%d", min_value=0, max_value=float(top[col].max()))})
+    if comp == "LEBANON":
+        st.caption("Goals from the scorers typed into the season file; matches without scorers aren't counted.")
+    else:
+        upd = sc[sc.competition == comp].updated.max()
+        st.caption(f"Data: football-data.org, updated {upd}. Their list covers the top 100 scorers per competition, "
+                   "so a player with many assists but few goals can be missing from the assists ranking. "
+                   "Player ratings (like SofaScore's or FotMob's) are those sites' own formulas and aren't "
+                   "available to reuse.")
+
+
 def sims_page() -> None:
     st.title("Season simulations")
     s = season_sims()
@@ -592,6 +682,7 @@ nav = st.navigation([st.Page(home, title="Home", icon="🏠", default=True),
                      st.Page(xg_page, title="xG model", icon="🎯", url_path="xg"),
                      st.Page(league_stats_page, title="League stats", icon="📊", url_path="leagues"),
                      st.Page(teams_page, title="Teams", icon="👕", url_path="teams"),
+                     st.Page(players_page, title="Players", icon="⭐", url_path="players"),
                      st.Page(sims_page, title="Season simulations", icon="🎲", url_path="simulations")])
 with st.sidebar:
     st.markdown(f"[Telegram]({TELEGRAM}) · [GitHub]({GITHUB})")
