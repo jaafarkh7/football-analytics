@@ -76,12 +76,108 @@ def xg_model():
 
 # ---------------- pages ----------------
 
+def _upset_line(r) -> str:
+    who = {"H": r.home_team, "A": r.away_team}.get(r.result)
+    score = f"{r.home_team} {int(r.home_goals)}–{int(r.away_goals)} {r.away_team}"
+    if who:
+        return f"**{score}** · we gave {who} only {r.p_actual:.0%}"
+    return f"**{score}** · we gave the draw only {r.p_actual:.0%}"
+
+
+def matches_to_watch(u: pd.DataFrame, n: int = 6) -> pd.DataFrame:
+    """Close games between good teams first; Champions League nights get a nudge."""
+    if u.empty:
+        return u
+    cur = current_results()
+    pos = {}
+    if len(cur):
+        from fa.lebanon import stats
+        for lg, r in cur.groupby("league"):
+            for i, t in enumerate(stats.table(r).index, 1):
+                pos[(lg, t)] = i
+    def score(q):
+        close = 1 - abs(q.p_home - q.p_away)
+        ph, pa = pos.get((q.league, q.home_team), 10), pos.get((q.league, q.away_team), 10)
+        top = 0.5 if ph <= 6 and pa <= 6 else 0.2 if min(ph, pa) <= 3 else 0
+        return close + top + (0.35 if q.league == "UCL" else 0)
+    return u.assign(interest=[score(q) for q in u.itertuples()]).nlargest(n, "interest").sort_values("date")
+
+
 def home() -> None:
     st.title("Pitch Analytic")
-    st.markdown("Football analytics built from scratch: match forecasts that are saved before kickoff and "
-                "scored in public, an expected-goals model trained on 32,000 shots, and numbers on a league "
-                "nobody else covers, the Lebanese Premier League.")
+    st.markdown("Football analytics built from scratch: forecasts saved before kickoff and scored in public, an "
+                "expected-goals model trained on 32,000 shots, and numbers on a league nobody else covers, the "
+                "Lebanese Premier League.")
+    now = pd.Timestamp.now(tz="Asia/Beirut").normalize().tz_localize(None)
+    st.subheader("This week")
+
+    st.markdown("##### Matches to watch")
+    u = upcoming()
+    u = u[u.date <= now + pd.Timedelta(days=7)]
+    picks = matches_to_watch(u)
+    if picks.empty:
+        st.caption("Forecasts for the coming days appear here after the bot's morning run.")
+    else:
+        cols = st.columns(3)
+        for i, q in enumerate(picks.itertuples()):
+            with cols[i % 3]:
+                fav = max((q.p_home, q.home_team), (q.p_away, q.away_team))
+                st.markdown(
+                    f"<div style='background:{PANEL};border-radius:10px;padding:12px 14px;margin-bottom:12px'>"
+                    f"<div style='color:{GREY};font-size:0.8rem'>{LEAGUES.get(q.league, q.league)} · "
+                    f"{pd.Timestamp(q.date):%a %d %b}</div>"
+                    f"<div style='font-weight:700;font-size:1.05rem;margin:4px 0'>{q.home_team} vs {q.away_team}</div>"
+                    f"<div style='display:flex;height:10px;border-radius:5px;overflow:hidden;margin:6px 0'>"
+                    f"<div style='width:{q.p_home:.0%};background:{BLUE}'></div>"
+                    f"<div style='width:{q.p_draw:.0%};background:{GREY}'></div>"
+                    f"<div style='width:{q.p_away:.0%};background:{ORANGE}'></div></div>"
+                    f"<div style='font-size:0.85rem'>{q.p_home:.0%} · draw {q.p_draw:.0%} · {q.p_away:.0%}"
+                    f"<span style='color:{GREY}'> · likeliest {q.top_score}</span></div></div>",
+                    unsafe_allow_html=True)
+        st.caption("Picked for being close and between strong teams. Bars: home win · draw · away win.")
+
     t = track_record()
+    week = t[t.date >= t.date.max() - pd.Timedelta(days=7)]
+    left, right = st.columns(2)
+    with left:
+        st.markdown("##### Last week's surprises")
+        if week.empty:
+            st.caption("No scored matches in the last week.")
+        else:
+            wins = week[week.result != "D"].nsmallest(4, "p_actual")      # upsets: wins we didn't see coming
+            if len(wins) < 4:
+                wins = pd.concat([wins, week[week.result == "D"].nsmallest(4 - len(wins), "p_actual")])
+            for r in wins.itertuples():
+                st.markdown(f"- {_upset_line(r)} ({LEAGUES.get(r.league, r.league)})")
+            st.caption(f"Our model's week: {week.right.mean():.0%} of {len(week)} results called right "
+                       f"(log loss {week.log_loss.mean():.3f}; guessing scores {np.log(3):.3f}).")
+    with right:
+        st.markdown("##### In form")
+        from fa.data.scorers import recent_form
+        form = recent_form(records_csv("scorers_history.csv"))
+        if len(form):
+            for r in form.head(5).itertuples():
+                bits = [f"{r.goals_recent} goal{'s' if r.goals_recent != 1 else ''}"] if r.goals_recent else []
+                if r.assists_recent:
+                    bits.append(f"{r.assists_recent} assist{'s' if r.assists_recent != 1 else ''}")
+                st.markdown(f"- **{r.player}** ({r.team}) · {' and '.join(bits)} "
+                            f"<span style='color:{GREY}'>{LEAGUES.get(r.competition, r.competition)}</span>",
+                            unsafe_allow_html=True)
+            st.caption(f"Goals and assists since {pd.Timestamp(form.since.iloc[0]):%d %b}.")
+        else:
+            sc = records_csv("scorers.csv")
+            if len(sc):
+                st.caption("Top scorer in each competition (weekly form appears after a week of data):")
+                for comp, g in sc.groupby("competition"):
+                    r = g.sort_values(["goals", "assists"], ascending=False).iloc[0]
+                    st.markdown(f"- **{r.player}** ({r.team}) · {int(r.goals)} goals "
+                                f"<span style='color:{GREY}'>{LEAGUES.get(comp, comp)}</span>",
+                                unsafe_allow_html=True)
+            else:
+                st.caption("Top scorers appear after the bot's next morning run.")
+
+    st.divider()
+    st.markdown("##### The project in numbers")
     clubs = t[t.model == "blend_v1"]
     both = t.dropna(subset=["market_home"])
     xg_res = xg_model()[1]
@@ -97,20 +193,20 @@ def home() -> None:
     c[3].metric("xG model AUC (test)", f"{best['test AUC']:.3f}",
                 help="How well it ranks good chances above bad ones on the 2022 World Cup and Euro 2024. "
                      "StatsBomb's own model: 0.804.")
-    st.markdown("#### What's inside")
+    st.markdown("##### What's inside")
     st.markdown(
         "- **Forecasts & track record**: every prediction, how it did, and how it compares with the market.\n"
-        "- **xG model**: pick a spot on the pitch and see what a shot from there is worth.\n"
         "- **League stats**: attack, defence, shooting, comebacks and home form for the top five leagues "
         "and the Lebanese Premier League.\n"
         "- **Teams**: every team's season: when they score and concede, their best and worst games, xG, "
         "top scorers, next matches.\n"
-        "- **Players**: top scorers and assists in every league and the Champions League.\n"
+        "- **Players**: top scorers, assists, and chances taken and created (xG and xA).\n"
+        "- **xG model**: pick a spot on the pitch and see what a shot from there is worth.\n"
         "- **Season simulations**: title, top-four and relegation chances from 10,000 simulated seasons.")
     st.markdown(f"Daily posts on [Telegram]({TELEGRAM}) · code and methods on [GitHub]({GITHUB}). "
                 "Analysis, not betting advice.")
     st.caption(f"Track record from {clubs.date.min():%d %b %Y} to {t.date.max():%d %b %Y}. "
-               "The data on this site updates itself after each daily run.")
+               "Everything here updates itself after the bot's morning run.")
 
 
 def forecasts() -> None:
@@ -542,6 +638,15 @@ def teams_page() -> None:
             right.markdown("**Assists**  \n" + "  \n".join(f"{p.player} · {int(p.assists)}" for p in a_.itertuples()))
         share = g.goals.iloc[0] / max(1, int(row.GF))
         st.caption(f"{g.player.iloc[0]} has scored {share:.0%} of {team}'s league goals.")
+    px = records_csv("player_xg.csv")
+    px = px[(px.league == league) & (px.team == team)] if len(px) and league != "LEBANON" else pd.DataFrame()
+    if len(px):
+        st.markdown("##### Biggest threats (xG + xA)")
+        th = px.assign(total=px.xg + px.xa).sort_values("total", ascending=False).head(5)
+        st.dataframe(th[["player", "shots", "goals", "xg", "assists", "xa"]], hide_index=True, width="stretch",
+                     column_config={"player": "Player", "shots": "Shots", "goals": "Goals", "assists": "Assists",
+                                    "xg": st.column_config.NumberColumn("xG", format="%.1f"),
+                                    "xa": st.column_config.NumberColumn("xA", format="%.1f")})
 
     st.markdown("##### Every match")
     show = m.assign(where=m.venue.map({"home": "home", "away": "away"}),
@@ -646,6 +751,45 @@ def players_page() -> None:
                              "Per game": st.column_config.NumberColumn(format="%.2f"),
                              col.capitalize(): st.column_config.ProgressColumn(
                                  label, format="%d", min_value=0, max_value=float(top[col].max()))})
+    px = records_csv("player_xg.csv")
+    px = px[px.league == comp] if len(px) else px
+    if team != "All teams" and len(px):
+        px = px[px.team == team]
+    st.markdown("##### Chances taken and created (xG and xA)")
+    if len(px):
+        px = px.assign(**{"xG + xA": px.xg + px.xa, "goals − xG": px.goals - px.xg})
+        sort = st.segmented_control("Rank by", ["xG + xA", "xg", "xa", "npxg", "goals − xG"], default="xG + xA",
+                                    format_func=lambda c: {"xg": "xG", "xa": "xA", "npxg": "Non-penalty xG",
+                                                           "goals − xG": "Finishing (goals − xG)"}.get(c, c),
+                                    key="xg_sort") or "xG + xA"
+        top = px.sort_values(sort, ascending=False).head(25)
+        st.dataframe(top[["player", "team", "shots", "goals", "xg", "npxg", "key_passes", "assists", "xa",
+                          "goals − xG"]], hide_index=True, width="stretch", height=35 * (len(top) + 1) + 3,
+                     column_config={"player": "Player", "team": "Team", "shots": "Shots", "goals": "Goals",
+                                    "xg": st.column_config.NumberColumn("xG", format="%.1f"),
+                                    "npxg": st.column_config.NumberColumn("npxG", format="%.1f"),
+                                    "key_passes": "Key passes", "assists": "Assists",
+                                    "xa": st.column_config.NumberColumn("xA", format="%.1f"),
+                                    "goals − xG": st.column_config.NumberColumn("Goals − xG", format="%+.1f")})
+        pts = px.sort_values("xG + xA", ascending=False).head(30)
+        fig = go.Figure(go.Scatter(x=pts.xg, y=pts.xa, mode="markers+text", text=pts.player.map(
+            lambda n: n.split()[-1] if isinstance(n, str) else n), textposition="top center",
+            textfont=dict(size=10), marker=dict(size=11, color=GOLD),
+            customdata=pts[["player", "team"]].to_numpy(),
+            hovertemplate="%{customdata[0]} (%{customdata[1]})<br>xG %{x:.1f} · xA %{y:.1f}<extra></extra>"))
+        fig.update_xaxes(title="xG: chances he took")
+        fig.update_yaxes(title="xA: chances he made")
+        st.plotly_chart(layout(fig, 520), width="stretch")
+        st.caption("From our own xG model on Understat's shot data. xA = the xG of the shots a player set up "
+                   "(key passes), so it measures chance creation whether or not the shot went in. "
+                   "Finishing above 0 = scoring more than the chances were worth.")
+    elif comp == "LEBANON":
+        st.caption("No shot data exists for the Lebanese league, so no xG or xA.")
+    elif comp == "UCL":
+        st.caption("xG and xA are available for the five leagues only (Understat doesn't cover the Champions League).")
+    else:
+        st.info("xG and xA per player appear here automatically once Understat is back online.")
+
     if comp == "LEBANON":
         st.caption("Goals from the scorers typed into the season file; matches without scorers aren't counted.")
     else:

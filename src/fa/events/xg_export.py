@@ -6,6 +6,8 @@ Writes two small files that the dashboard's team pages read:
     records/xg_matches.csv    one row per team per match: goals, xG for and against (our model and
                               Understat's), shots, big chances (shots worth 0.3 xG or more)
     records/goal_minutes.csv  one row per goal: team, opponent, minute, scorer, penalty or not
+    records/player_xg.csv     one row per player: shots, goals, xG, non-penalty xG, and xA (the xG of
+                              the shots they set up), all from our model
 
 Understat's team names are matched to ours (football-data.co.uk) with fa.data.team_names, the
 same matcher the bot uses elsewhere. Own goals aren't in Understat's shot lists, so they are
@@ -67,11 +69,35 @@ def goal_minutes(shots: pd.DataFrame, matches: pd.DataFrame, names: dict, league
     return pd.DataFrame(rows)
 
 
+PLAYER_XG = ROOT / "records" / "player_xg.csv"
+
+
+def player_table(shots: pd.DataFrame, names: dict, league: str, season: int) -> pd.DataFrame:
+    """Per player, from our model: shots, goals, xG (and without penalties), and xA, the xG of the
+    shots they set up. Players are keyed by name and team (Understat gives no shared id here)."""
+    s = shots.assign(team=shots.team.map(lambda t: names.get(t, t)))
+    pen = s.situation == "Penalty"
+    shooting = s.assign(npxg=s.xg.where(~pen, 0.0), npg=(s.goal & ~pen)).groupby(["player", "team"]).agg(
+        shots=("xg", "size"), goals=("goal", "sum"), xg=("xg", "sum"), npxg=("npxg", "sum"),
+        np_goals=("npg", "sum"), big_chances=("xg", lambda v: int((v >= BIG_CHANCE).sum())))
+    a = s[s.assister.notna()] if "assister" in s else s.iloc[0:0]
+    creating = a.groupby(["assister", "team"]).agg(key_passes=("xg", "size"), xa=("xg", "sum"),
+                                                   assists=("goal", "sum"))
+    creating.index = creating.index.set_names(["player", "team"])
+    t = shooting.join(creating, how="outer").fillna(0).reset_index()
+    for c in ("shots", "goals", "np_goals", "big_chances", "key_passes", "assists"):
+        t[c] = t[c].astype(int)
+    t[["xg", "npxg", "xa"]] = t[["xg", "npxg", "xa"]].round(3)
+    t.insert(0, "season", season)
+    t.insert(0, "league", league)
+    return t.sort_values("xg", ascending=False).reset_index(drop=True)
+
+
 def main() -> None:
     from fa.events import understat as us
     current = ROOT / "records" / "results_current.csv"
     ours = pd.read_csv(current) if current.exists() else pd.DataFrame(columns=["league", "home", "away"])
-    all_matches, all_goals = [], []
+    all_matches, all_goals, all_players = [], [], []
     for code, league in OUR_LEAGUE.items():
         ms = us.league_matches(code)
         shots = us.season_shots(code, matches=ms)
@@ -82,10 +108,14 @@ def main() -> None:
         tm, gm = team_matches(shots, ms, names, league), goal_minutes(shots, ms, names, league)
         all_matches.append(tm)
         all_goals.append(gm)
+        if len(shots):
+            all_players.append(player_table(shots, names, league, int(ms.season.iloc[0])))
         print(f"{league}: {len(tm) // 2} matches, {len(gm)} goals with minutes")
     pd.concat(all_matches, ignore_index=True).to_csv(XG_MATCHES, index=False)
     pd.concat(all_goals, ignore_index=True).to_csv(GOAL_MINUTES, index=False)
-    print(f"-> {XG_MATCHES.name}, {GOAL_MINUTES.name}")
+    if all_players:
+        pd.concat(all_players, ignore_index=True).to_csv(PLAYER_XG, index=False)
+    print(f"-> {XG_MATCHES.name}, {GOAL_MINUTES.name}, {PLAYER_XG.name}")
 
 
 if __name__ == "__main__":

@@ -86,3 +86,18 @@ def test_xg_export_shapes():
     assert mu.big_chances_against == 2 and mu.shots_against == 3
     g = xg_export.goal_minutes(shots, ms, names, "EPL")
     assert len(g) == 3 and g[g.player == "B"].team.iloc[0] == "Man United" and g.penalty.sum() == 1
+
+
+def test_player_xg_and_xa():
+    from fa.events import xg_export
+    shots = pd.DataFrame({"player": ["Saka", "Saka", "Havertz", "Havertz", "Palmer"],
+                          "team": ["Arsenal", "Arsenal", "Arsenal", "Arsenal", "Chelsea"],
+                          "xg": [0.4, 0.79, 0.2, 0.5, 0.1], "goal": [True, True, False, True, False],
+                          "situation": ["OpenPlay", "Penalty", "OpenPlay", "OpenPlay", "OpenPlay"],
+                          "assister": [None, None, "Saka", "Ødegaard", None]})
+    t = xg_export.player_table(shots, {}, "EPL", 2026).set_index("player")
+    assert t.loc["Saka", "shots"] == 2 and t.loc["Saka", "xg"] == pytest.approx(1.19)
+    assert t.loc["Saka", "npxg"] == pytest.approx(0.4) and t.loc["Saka", "xa"] == pytest.approx(0.2)
+    assert t.loc["Saka", "key_passes"] == 1 and t.loc["Saka", "assists"] == 0
+    assert t.loc["Ødegaard", "shots"] == 0 and t.loc["Ødegaard", "assists"] == 1    # creator who never shot
+    assert t.loc["Havertz", "goals"] == 1 and t.loc["Palmer", "xa"] == 0

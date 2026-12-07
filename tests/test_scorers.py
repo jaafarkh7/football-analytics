@@ -20,3 +20,19 @@ def test_parse_maps_teams_and_fills_missing():
 
 def test_parse_empty():
     assert scorers.parse({}, "UCL", {}).empty
+
+
+def test_history_and_recent_form(monkeypatch, tmp_path):
+    import pandas as pd
+    monkeypatch.setattr(scorers, "HISTORY", tmp_path / "h.csv")
+    day = lambda d, g, a: pd.DataFrame({"updated": [d], "competition": ["EPL"], "player": ["Saka"],  # noqa: E731
+                                        "team": ["Arsenal"], "goals": [g], "assists": [a]})
+    scorers.save_history(day("2026-11-20", 3, 1))
+    scorers.save_history(day("2026-11-29", 5, 2))
+    scorers.save_history(day("2026-12-07", 8, 2))
+    scorers.save_history(day("2026-12-07", 8, 3))                     # re-run the same day replaces it
+    h = pd.read_csv(scorers.HISTORY)
+    assert len(h) == 3
+    f = scorers.recent_form(h, days=7)
+    assert f.iloc[0].goals_recent == 3 and f.iloc[0].assists_recent == 1 and f.iloc[0].since == pd.Timestamp("2026-11-29")
+    assert scorers.recent_form(h[h.date == "2026-12-07"]).empty      # no week-old snapshot yet

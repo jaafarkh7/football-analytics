@@ -398,7 +398,8 @@ one request at a time, caches finished matches, and credits Understat on every s
 track record (running log loss against the betting market, calibration), league stats for the
 top five leagues and Lebanon (attack, defence, shooting, comebacks), team pages (when each team
 scores and concedes, best and worst games, xG for and against, top scorers), player
-leaderboards (goals, assists; `python -m fa.data.scorers`, daily), the xG model (move a
+leaderboards (goals, assists, and xG and xA from our model; `python -m fa.data.scorers`, daily),
+a "This week" home page (matches to watch, last week's upsets, players in form), the xG model (move a
 shot around the pitch and see its value, plus the honest test results)
 and season simulations. Per-match xG and goal minutes for the top five leagues come from
 `python -m fa.events.xg_export` (daily, optional: Understat shots rated by our model). It reads only files in this repository, so the hosted copy updates

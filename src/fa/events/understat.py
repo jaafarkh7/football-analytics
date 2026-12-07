@@ -134,7 +134,8 @@ def to_shots(raw: list[dict]) -> pd.DataFrame:
         "distance": [distance(a, b) for a, b in zip(x, y)], "angle": [angle(a, b) for a, b in zip(x, y)],
         "body": d.shotType.map(BODY).fillna("Foot"), "situation": d.situation,
         "last_action": last, "outcome": d.result.map(OUTCOMES).fillna(d.result),
-        "goal": d.result == "Goal", "understat_xg": d.xG.astype(float)})
+        "goal": d.result == "Goal", "understat_xg": d.xG.astype(float),
+        "assister": d.player_assisted.where(assisted, None)})
     return out[out.outcome != "Own Goal"].reset_index(drop=True)
 
 

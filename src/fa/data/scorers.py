@@ -17,6 +17,8 @@ from fa.config import ROOT
 from fa.data.fixtures_api import COMPETITIONS, TEAM_MAP_PATH, get_client
 
 SCORERS = ROOT / "records" / "scorers.csv"
+HISTORY = ROOT / "records" / "scorers_history.csv"     # one snapshot a day, last 60 days: who's in form
+KEEP_DAYS = 60
 LIMIT = 100
 COLS = ["competition", "season", "player", "nationality", "position", "team", "played", "goals", "assists",
         "penalties", "updated"]
@@ -63,7 +65,36 @@ def main() -> None:
         raise SystemExit("No scorers downloaded; records/scorers.csv left as it was.")
     out = pd.concat(frames, ignore_index=True)
     out.to_csv(SCORERS, index=False)
+    save_history(out)
     print(f"-> {SCORERS} ({len(out)} rows)")
+
+
+def save_history(today: pd.DataFrame) -> None:
+    snap = today[["updated", "competition", "player", "team", "goals", "assists"]].rename(columns={"updated": "date"})
+    old = pd.read_csv(HISTORY) if HISTORY.exists() else pd.DataFrame(columns=snap.columns)
+    old = old[old.date != snap.date.iloc[0]]                         # re-running today replaces today
+    keep = pd.Timestamp(snap.date.iloc[0]) - pd.Timedelta(days=KEEP_DAYS)
+    old = old[pd.to_datetime(old.date) >= keep]
+    pd.concat([old, snap], ignore_index=True).to_csv(HISTORY, index=False)
+
+
+def recent_form(history: pd.DataFrame, days: int = 7) -> pd.DataFrame:
+    """Goals and assists over the last `days`, from the snapshot closest to that long ago."""
+    if history.empty:
+        return pd.DataFrame()
+    h = history.assign(date=pd.to_datetime(history.date))
+    last = h.date.max()
+    past = h[h.date <= last - pd.Timedelta(days=days)]
+    if past.empty:
+        return pd.DataFrame()
+    then = past[past.date == past.date.max()]
+    now = h[h.date == last]
+    m = now.merge(then[["competition", "player", "team", "goals", "assists"]],
+                  on=["competition", "player", "team"], how="left", suffixes=("", "_then")).fillna(0)
+    m["goals_recent"] = (m.goals - m.goals_then).astype(int)
+    m["assists_recent"] = (m.assists - m.assists_then).astype(int)
+    m["since"] = then.date.iloc[0]
+    return m[m.goals_recent + m.assists_recent > 0].sort_values(["goals_recent", "assists_recent"], ascending=False)
 
 
 if __name__ == "__main__":
