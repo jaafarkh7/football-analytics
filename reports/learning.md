@@ -6,6 +6,7 @@ Every Monday the model replays the last year of league matches as it would have 
 
 | Date | Decision | Mix (goals model) | Confidence | Draws | Recent weeks: current → candidate |
 |---|---|---:|---:|---:|---|
+| 2026-12-07 | kept current | 65% | ×1.05 | +10.0% | 0.9529 → 0.9543 (358 matches) |
 | 2026-11-30 | kept current | 65% | ×1.05 | +7.5% | 0.9422 → 0.9429 (298 matches) |
 | 2026-11-23 | kept current | 80% | ×1.10 | +12.5% | 0.9344 → 0.9378 (311 matches) |
 | 2026-11-16 | kept current | 80% | ×1.10 | +12.5% | 0.9344 → 0.9378 (311 matches) |
