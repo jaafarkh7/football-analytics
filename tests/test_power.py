@@ -46,3 +46,11 @@ def test_power_rankings_shapes_and_order():
     mid = oc.set_index("gap").loc[0.0]
     assert abs(mid.p_win + mid.p_draw + mid.p_loss - 1) < 1e-3
     assert oc.p_win.is_monotonic_increasing and oc.p_loss.is_monotonic_decreasing
+
+
+def test_relegated_clubs_drop_out():
+    m, cl = _data()
+    gone = m[(m.season == 2026) & ((m.home_team == "B4") | (m.away_team == "B4"))].index
+    m = m.drop(gone)                                                 # B4 not in the league this season
+    cur, _, _ = power.compute(m, cl, pd.DataFrame(), pd.Timestamp("2027-06-01"))
+    assert "B4" not in set(cur.team) and len(cur) == 7

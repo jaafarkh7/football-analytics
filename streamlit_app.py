@@ -67,11 +67,24 @@ a {{ color: {GOLD}; }}
 .board-title {{ font-family: {DISPLAY}; font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; line-height: 1;
                 color: {CHALK}; }}
 .board-head span {{ color: {GREY}; font-size: .95rem; }}
-.fixture {{ position: relative; display: grid; grid-template-columns: 1fr minmax(150px, 2fr) 1fr;
-            align-items: center; gap: 1rem; padding: .85rem 1.4rem; border-top: 1px solid rgba(237,239,230,.08); }}
-.fixture .team {{ font-family: {DISPLAY}; font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.6rem); line-height: 1.05; }}
-.fixture .home {{ text-align: right; }}
+.fixtures {{ position: relative; display: grid; gap: .7rem; padding: .4rem 1.1rem 1.1rem; }}
+.fixture {{ position: relative; display: grid; grid-template-columns: 1fr minmax(170px, 2fr) 1fr;
+            align-items: center; gap: 1rem; padding: .9rem 1.2rem; background: rgba(14,26,20,.88);
+            border: 1px solid {LINE}; border-radius: 10px; }}
+a.fixture-link {{ display: block; color: inherit !important; text-decoration: none !important; }}
+a.fixture-link:hover .fixture {{ border-color: {GOLD}; }}
+.fixture .team {{ font-family: {DISPLAY}; font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.55rem); line-height: 1.05;
+                  display: flex; flex-direction: column; gap: .3rem; }}
+.fixture .home {{ align-items: flex-end; text-align: right; }}
+.fixture .away {{ align-items: flex-start; text-align: left; }}
+.fixture .side {{ font-family: Barlow, sans-serif; font-weight: 600; font-size: .75rem; letter-spacing: .08em; color: {GREY}; }}
+.fixture .home .side {{ color: {BLUE}; }}
+.fixture .away .side {{ color: {ORANGE}; }}
 .fixture .meta {{ display: block; font-family: Barlow, sans-serif; font-weight: 500; font-size: .8rem; color: {GREY}; }}
+.fixture .ph {{ color: {BLUE}; }} .fixture .pd {{ color: {GREY}; }} .fixture .pa {{ color: {ORANGE}; }}
+.fixture .likely {{ font-size: .8rem; color: {GREY}; margin-top: .3rem; }}
+.fixture.big .team {{ font-size: clamp(1.5rem, 3.6vw, 2.3rem); }}
+.fixture.big {{ padding: 1.3rem 1.4rem; }}
 .fixture .bar {{ display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: {LINE}; }}
 .fixture .nums {{ display: flex; justify-content: space-between; font-size: .85rem; margin-top: .35rem;
                   font-variant-numeric: tabular-nums; }}
@@ -79,8 +92,10 @@ a {{ color: {GOLD}; }}
 .fixture .mid {{ text-align: center; }}
 .fixture .when {{ font-size: .8rem; color: {GREY}; margin-bottom: .35rem; }}
 @media (max-width: 640px) {{
-  .fixture {{ grid-template-columns: 1fr; gap: .4rem; text-align: center; }}
-  .fixture .home {{ text-align: center; }}
+  .fixture {{ grid-template-columns: 1fr 1fr; gap: .6rem; }}
+  .fixture .mid {{ grid-column: 1 / -1; grid-row: 2; }}
+  .fixture .home, .fixture .away {{ align-items: center; text-align: center; }}
+  .fixtures {{ padding: .3rem .6rem .8rem; }}
 }}
 
 /* highlights: a stat line, not a box */
@@ -98,9 +113,51 @@ def layout(fig: go.Figure, height: int = 460) -> go.Figure:
     fig.update_layout(height=height, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
                       font=dict(color=CHALK, family=FONT, size=13), hoverlabel=dict(font_family=FONT),
                       margin=dict(l=10, r=10, t=40, b=10), legend=dict(orientation="h", y=1.08))
-    fig.update_xaxes(gridcolor=LINE, zerolinecolor=LINE, linecolor=LINE)
-    fig.update_yaxes(gridcolor=LINE, zerolinecolor=LINE, linecolor=LINE)
+    fig.update_xaxes(gridcolor=LINE, zerolinecolor=LINE, linecolor=LINE, fixedrange=True)
+    fig.update_yaxes(gridcolor=LINE, zerolinecolor=LINE, linecolor=LINE, fixedrange=True)
+    fig.update_layout(dragmode=False)
     return fig
+
+
+CHART_CONFIG = {"displayModeBar": False, "scrollZoom": False, "doubleClick": False, "staticPlot": False}
+
+
+def chart(fig: go.Figure) -> None:
+    """Every chart: hover works, but no zooming, dragging or toolbar (they get in the way, above all on phones)."""
+    st.plotly_chart(fig, width="stretch", config=CHART_CONFIG)
+
+
+def param(name: str, options: list, default=None):
+    """A value from the page address (?team=Arsenal), if it's one of the options."""
+    v = st.query_params.get(name)
+    return v if v in options else (default if default is not None else (options[0] if options else None))
+
+
+def set_params(**kw) -> None:
+    """Keep the address in step with what's on screen, so it can be copied and shared."""
+    for k, v in kw.items():
+        if v is None:
+            st.query_params.pop(k, None)
+        elif st.query_params.get(k) != str(v):
+            st.query_params[k] = str(v)
+
+
+@st.cache_data(ttl=6 * 3600)
+def crest_map() -> dict[str, str]:
+    path = ROOT / "records" / "crests.csv"
+    if not path.exists():
+        return {}
+    c = pd.read_csv(path)
+    return dict(zip(c.name, c.crest))
+
+
+def crest(team: str, size: int = 28) -> str:
+    """A club's crest as inline HTML (empty if we don't have it). Crests: football-data.org."""
+    url = crest_map().get(team)
+    if not url:
+        return ""
+    return (f"<img src='{url}' alt='' width='{size}' height='{size}' loading='lazy' "
+            f"style='object-fit:contain;vertical-align:middle'>")
 
 
 # ---------------- data ----------------
@@ -178,25 +235,37 @@ PITCH_LINES = (
     "<rect x='1060' y='110' width='120' height='180'/></g></svg>")
 
 
+def fixture_box(q, link: bool = True, big: bool = False) -> str:
+    """One match: crests and names, HOME / AWAY, win-draw-win bar with each team's chance in its colour."""
+    comp = LEAGUES.get(q.league, q.league)
+    size = 56 if big else 34
+    body = (
+        f"<div class='fixture{' big' if big else ''}'>"
+        f"<div class='team home'><div class='crest'>{crest(q.home_team, size)}</div>{q.home_team}"
+        f"<span class='side'>HOME</span></div>"
+        f"<div class='mid'><div class='when'>{comp} · {pd.Timestamp(q.date):%a %d %b}</div>"
+        f"<div class='bar' role='img' aria-label='{q.home_team} {q.p_home:.0%}, draw {q.p_draw:.0%}, "
+        f"{q.away_team} {q.p_away:.0%}'>"
+        f"<div style='width:{q.p_home:.1%};background:{BLUE}'></div>"
+        f"<div style='width:{q.p_draw:.1%};background:{GREY}'></div>"
+        f"<div style='width:{q.p_away:.1%};background:{ORANGE}'></div></div>"
+        f"<div class='nums'><span class='ph'><b>{q.p_home:.0%}</b> win</span>"
+        f"<span class='pd'>draw <b>{q.p_draw:.0%}</b></span>"
+        f"<span class='pa'>win <b>{q.p_away:.0%}</b></span></div>"
+        + (f"<div class='likely'>Likeliest score {q.top_score}</div>" if isinstance(q.top_score, str) else "")
+        + "</div>"
+        f"<div class='team away'><div class='crest'>{crest(q.away_team, size)}</div>{q.away_team}"
+        f"<span class='side'>AWAY</span></div></div>")
+    if link:
+        return f"<a class='fixture-link' href='preview?match={q.match_id}' target='_self'>{body}</a>"
+    return body
+
+
 def scoreboard(picks: pd.DataFrame) -> str:
-    rows = []
-    for q in picks.itertuples():
-        comp = LEAGUES.get(q.league, q.league)
-        rows.append(
-            f"<div class='fixture'>"
-            f"<div class='team home'>{q.home_team}<span class='meta'>home</span></div>"
-            f"<div class='mid'><div class='when'>{comp}, {pd.Timestamp(q.date):%a %d %b}</div>"
-            f"<div class='bar' role='img' aria-label='{q.home_team} {q.p_home:.0%}, draw {q.p_draw:.0%}, "
-            f"{q.away_team} {q.p_away:.0%}'>"
-            f"<div style='width:{q.p_home:.1%};background:{BLUE}'></div>"
-            f"<div style='width:{q.p_draw:.1%};background:{GREY}'></div>"
-            f"<div style='width:{q.p_away:.1%};background:{ORANGE}'></div></div>"
-            f"<div class='nums'><span><b>{q.p_home:.0%}</b></span><span>draw <b>{q.p_draw:.0%}</b></span>"
-            f"<span><b>{q.p_away:.0%}</b></span></div></div>"
-            f"<div class='team'>{q.away_team}<span class='meta'>away · likeliest score {q.top_score}</span></div>"
-            f"</div>")
+    rows = "".join(fixture_box(q) for q in picks.itertuples())
     return (f"<div class='board'>{PITCH_LINES}<div class='board-head'><div class='board-title'>Matches to watch</div>"
-            f"<span>Close games between strong teams, next seven days</span></div>{''.join(rows)}</div>")
+            f"<span>Close games between strong teams, next seven days. Tap a match for the preview.</span></div>"
+            f"<div class='fixtures'>{rows}</div></div>")
 
 
 def home() -> None:
@@ -274,6 +343,7 @@ def home() -> None:
         "- **Forecasts & track record**: every prediction, how it did, and how it compares with the market.\n"
         "- **League stats**: attack, defence, shooting, comebacks and home form for the top five leagues "
         "and the Lebanese Premier League.\n"
+        "- **Match previews**: forecast, form, injuries and head to head for every upcoming match.\n"
         "- **Teams**: every team's season: when they score and concede, their best and worst games, xG, "
         "top scorers, next matches.\n"
         "- **Players**: top scorers, assists, and chances taken and created (xG and xA).\n"
@@ -321,7 +391,7 @@ def forecasts() -> None:
         fig.add_hline(y=np.log(3), line=dict(color=GREY, dash="dot"), annotation_text="guessing 1/3 each")
         fig.update_xaxes(title="Matches scored", range=[10, len(d) + 2])
         fig.update_yaxes(title="Average log loss (lower is better)", range=[0.75, 1.15])
-        st.plotly_chart(layout(fig), width="stretch")
+        chart(layout(fig))
     with right:
         st.markdown("##### Calibration: when we say 60%, does it happen 60% of the time?")
         probs = d[["p_home", "p_draw", "p_away"]].to_numpy().ravel()
@@ -338,7 +408,7 @@ def forecasts() -> None:
                                  hovertemplate="said %{x:.0%} · happened %{y:.0%}<br>%{text}<extra></extra>"))
         fig.update_xaxes(title="Forecast probability", tickformat=".0%", range=[0, 1])
         fig.update_yaxes(title="How often it happened", tickformat=".0%", range=[0, 1])
-        st.plotly_chart(layout(fig), width="stretch")
+        chart(layout(fig))
 
     st.markdown("##### By competition")
     by = t.groupby("league").agg(matches=("log_loss", "size"), log_loss=("log_loss", "mean"),
@@ -421,7 +491,7 @@ def xg_page() -> None:
                                  hovertemplate=f"this shot: {p:.0%}<extra></extra>"))
         fig.update_xaxes(range=[0, 80], visible=False)
         fig.update_yaxes(range=[40, 0], visible=False, scaleanchor="x")
-        st.plotly_chart(layout(fig, 560), width="stretch")
+        chart(layout(fig, 560))
     with right:
         st.metric("xG of this shot", f"{p:.2f}", help="Scored about this often by shots like it.")
         st.caption(f"Roughly **1 in {max(1, round(1 / p))}** shots like this go in." if p > 0 else "")
@@ -485,8 +555,12 @@ def league_stats_page() -> None:
     t = stats.table(r)
     st.markdown("##### Table")
     form = t.form.map(lambda f: " ".join({"W": "🟢", "D": "⚪", "L": "🔴"}[c] for c in f))
-    st.dataframe(t[["P", "W", "D", "L", "GF", "GA", "GD", "Pts"]].assign(**{"Last 5": form}).rename_axis("Team"),
-                 width="stretch", height=35 * (len(t) + 1) + 3)
+    cm = crest_map()
+    st.dataframe(t[["P", "W", "D", "L", "GF", "GA", "GD", "Pts"]].assign(**{"Last 5": form})
+                 .assign(crest=[cm.get(x) for x in t.index]).rename_axis("Team").reset_index()
+                 [["crest", "Team", "P", "W", "D", "L", "GF", "GA", "GD", "Pts", "Last 5"]],
+                 hide_index=True, width="stretch", height=35 * (len(t) + 1) + 3,
+                 column_config={"crest": st.column_config.ImageColumn("", width="small")})
 
     a = stats.attack_defence(r)
     left, right = st.columns(2)
@@ -501,7 +575,7 @@ def league_stats_page() -> None:
         fig.add_hline(y=a["GA/G"].mean(), line=dict(color=LINE))
         fig.update_xaxes(title="Goals scored per game")
         fig.update_yaxes(title="Goals conceded per game (fewer = higher)", autorange="reversed")
-        st.plotly_chart(layout(fig, 560), width="stretch")
+        chart(layout(fig, 560))
     with right:
         st.markdown("##### Home vs away (points per game)")
         hm, aw = stats.table(r, "home").PPG, stats.table(r, "away").PPG
@@ -514,7 +588,7 @@ def league_stats_page() -> None:
                                  marker=dict(size=12, color=BLUE)))
         fig.add_trace(go.Scatter(x=d.away, y=d.index, mode="markers", name="away", marker=dict(size=12, color=ORANGE)))
         fig.update_xaxes(range=[-0.1, 3.1], title="Points per game")
-        st.plotly_chart(layout(fig, 560), width="stretch")
+        chart(layout(fig, 560))
 
     st.markdown("##### Clean sheets, blanks and goals in games")
     st.dataframe(a[["P", "GF/G", "GA/G", "clean sheets", "failed to score", "both scored %", "3+ goals %"]]
@@ -542,7 +616,7 @@ def league_stats_page() -> None:
         ticks = list(range(-top, top + 1, max(1, top // 4)))
         fig.update_xaxes(title="← points thrown away · points won from behind →", tickvals=ticks,
                          ticktext=[str(abs(v)) for v in ticks])
-        st.plotly_chart(layout(fig, 35 * len(hh) + 120), width="stretch")
+        chart(layout(fig, 35 * len(hh) + 120))
 
     sh = stats.shooting(r)
     if len(sh):
@@ -558,7 +632,7 @@ def league_stats_page() -> None:
             fig.add_hline(y=sh["conversion %"].mean(), line=dict(color=LINE))
             fig.update_xaxes(title="Shots per game")
             fig.update_yaxes(title="Shots that become goals (%)")
-            st.plotly_chart(layout(fig, 520), width="stretch")
+            chart(layout(fig, 520))
         with right:
             st.caption("Volume vs finishing. Right = shoot a lot; higher = clinical. A team high up on few "
                        "shots is often riding hot finishing, which rarely lasts.")
@@ -596,7 +670,7 @@ def teams_page() -> None:
     st.title("Teams")
     cur = current_results()
     have = [l for l in STATS_LEAGUES if l == "LEBANON" or (len(cur) and l in set(cur.league))]
-    league = st.segmented_control("League", have, default=have[0], format_func=lambda l: STATS_LEAGUES[l],
+    league = st.segmented_control("League", have, default=param("league", have), format_func=lambda l: STATS_LEAGUES[l],
                                   key="team_league") or have[0]
     if league == "LEBANON":
         r_all = load_results()
@@ -614,13 +688,17 @@ def teams_page() -> None:
         goals = gm[(gm.league == league) & (gm.season == season)] if len(gm) else pd.DataFrame()
         xg = xm[(xm.league == league) & (xm.season == season)] if len(xm) else None
     table = stats.table(r)
-    team = st.selectbox("Team", list(table.index), format_func=lambda t: f"{list(table.index).index(t) + 1}. {t}")
+    order = list(table.index)
+    team = st.selectbox("Team", order, index=order.index(param("team", order)),
+                        format_func=lambda t: f"{order.index(t) + 1}. {t}")
+    set_params(league=league, team=team)
     m = tm.matches(r, team)
     row = table.loc[team]
     pos = list(table.index).index(team) + 1
 
     form = " ".join({"W": "🟢", "D": "⚪", "L": "🔴"}[c] for c in m.result.tail(5))
-    st.markdown(f"## {team}")
+    st.markdown(f"<h2 style='display:flex;align-items:center;gap:.6rem'>{crest(team, 44)}{team}</h2>",
+                unsafe_allow_html=True)
     st.caption(f"{STATS_LEAGUES[league]} {season}/{str(season + 1)[2:]}. Last five: {form}")
     c = st.columns(5)
     c[0].metric("Position", f"{pos}", help=f"of {len(table)}")
@@ -646,7 +724,7 @@ def teams_page() -> None:
         fig.update_layout(barmode="group")
         fig.update_xaxes(title="Minute of the goal")
         fig.update_yaxes(title="Goals")
-        st.plotly_chart(layout(fig, 380), width="stretch")
+        chart(layout(fig, 380))
         best, worst = t.scored.idxmax(), t.conceded.idxmax()
         st.caption(f"Most dangerous: minutes **{best}** ({t.scored.max()} goals). Most vulnerable: minutes "
                    f"**{worst}** ({t.conceded.max()} conceded)." +
@@ -660,7 +738,7 @@ def teams_page() -> None:
             fig.add_trace(go.Bar(x=["1st half", "2nd half"], y=[h["conceded_1st"], h["conceded_2nd"]],
                                  name="conceded", marker_color=ORANGE))
             fig.update_layout(barmode="group")
-            st.plotly_chart(layout(fig, 340), width="stretch")
+            chart(layout(fig, 340))
             st.caption(f"Led at half-time {h['led_at_ht']} times and won {h['led_at_ht_and_won']} of them. "
                        f"Behind at half-time {h['behind_at_ht']} times and took {h['behind_at_ht_points']} points "
                        "from those games. Goal minutes (15-minute spells) appear here once they're in the data.")
@@ -689,7 +767,7 @@ def teams_page() -> None:
                                  marker=dict(color="white", size=9, symbol="diamond")))
         fig.update_layout(barmode="relative")
         fig.update_yaxes(title="above 0: for · below 0: against")
-        st.plotly_chart(layout(fig, 420), width="stretch")
+        chart(layout(fig, 420))
         st.caption("xG from our own model on Understat's shot data. Big chances (0.3+ xG): "
                    f"{sx['big_chances_for']} created, {sx['big_chances_against']} allowed.")
     elif league == "LEBANON":
@@ -767,8 +845,9 @@ def teams_page() -> None:
             for q in u.itertuples():
                 home = q.home_team == team
                 win, draw, lose = (q.p_home, q.p_draw, q.p_away) if home else (q.p_away, q.p_draw, q.p_home)
-                st.markdown(f"**{'vs' if home else 'at'} {q.away_team if home else q.home_team}** · "
-                            f"{pd.Timestamp(q.date):%a %d %b}  \nwin {win:.0%} · draw {draw:.0%} · lose {lose:.0%}")
+                st.markdown(f"**[{'vs' if home else 'at'} {q.away_team if home else q.home_team}]"
+                            f"(preview?match={q.match_id})** · {pd.Timestamp(q.date):%a %d %b}  \n"
+                            f"win {win:.0%} · draw {draw:.0%} · lose {lose:.0%}")
         with right:
             st.markdown("##### Season outlook")
             if sm.empty:
@@ -807,11 +886,12 @@ def players_page() -> None:
     if not comps:
         st.info("Top scorers appear here after the bot's next daily run.")
         return
-    comp = st.segmented_control("Competition", comps, default=comps[0], format_func=lambda c: PLAYER_COMPS[c],
+    comp = st.segmented_control("Competition", comps, default=param("comp", comps), format_func=lambda c: PLAYER_COMPS[c],
                                 key="player_comp") or comps[0]
     d = leb if comp == "LEBANON" else sc[sc.competition == comp].copy()
     teams = ["All teams"] + sorted(d.team.dropna().unique())
-    team = st.selectbox("Team", teams)
+    team = st.selectbox("Team", teams, index=teams.index(param("team", teams, "All teams")))
+    set_params(comp=comp, team=None if team == "All teams" else team)
     if team != "All teams":
         d = d[d.team == team]
     d = d.assign(**{"goals + assists": d.goals + d.assists.fillna(0),
@@ -868,7 +948,7 @@ def players_page() -> None:
             hovertemplate="%{customdata[0]} (%{customdata[1]})<br>xG %{x:.1f} · xA %{y:.1f}<extra></extra>"))
         fig.update_xaxes(title="xG: chances he took")
         fig.update_yaxes(title="xA: chances he made")
-        st.plotly_chart(layout(fig, 520), width="stretch")
+        chart(layout(fig, 520))
         st.caption("From our own xG model on Understat's shot data. xA = the xG of the shots a player set up "
                    "(key passes), so it measures chance creation whether or not the shot went in. "
                    "Finishing above 0 = scoring more than the chances were worth.")
@@ -887,6 +967,94 @@ def players_page() -> None:
                    "so a player with many assists but few goals can be missing from the assists ranking. "
                    "Player ratings (like SofaScore's or FotMob's) are those sites' own formulas and aren't "
                    "available to reuse.")
+
+
+def form_lines(results: pd.DataFrame, team: str, n: int = 5) -> str:
+    from fa import teams as tm
+    if results.empty or team not in set(results.home) | set(results.away):
+        return f"<span style='color:{GREY}'>No league results for {team} this season.</span>"
+    m = tm.matches(results, team).tail(n)[::-1]
+    col = {"W": GREEN, "D": GREY, "L": ORANGE}
+    return "".join(f"<div style='padding:.2rem 0'><b style='color:{col[r.result]}'>{r.result}</b> "
+                   f"{r.gf}–{r.ga} {'vs' if r.venue == 'home' else 'at'} {r.opponent} "
+                   f"<span style='color:{GREY}'>{pd.Timestamp(r.date):%d %b}</span></div>" for r in m.itertuples())
+
+
+def preview_page() -> None:
+    st.title("Match preview")
+    u = upcoming()
+    if u.empty:
+        st.info("Previews appear here when the bot has saved forecasts for the coming days.")
+        return
+    ids = list(u.match_id)
+    label = {r.match_id: f"{pd.Timestamp(r.date):%a %d %b} · {r.home_team} vs {r.away_team} "
+                         f"({LEAGUES.get(r.league, r.league)})" for r in u.itertuples()}
+    mid = st.selectbox("Match", ids, index=ids.index(param("match", ids)), format_func=label.get)
+    set_params(match=mid)
+    q = u[u.match_id == mid].iloc[0]
+    st.markdown(f"<div class='fixtures' style='padding:0'>{fixture_box(q, link=False, big=True)}</div>",
+                unsafe_allow_html=True)
+
+    c = st.columns(4)
+    if pd.notna(q.get("xg_home")):
+        c[0].metric("Expected goals", f"{q.xg_home:.1f} – {q.xg_away:.1f}", help="Goals our model expects each side to score.")
+    if isinstance(q.top_score, str):
+        c[1].metric("Likeliest score", q.top_score,
+                    help=f"{q.top_score_p:.0%} chance" if pd.notna(q.get("top_score_p")) else None)
+    if pd.notna(q.get("p_over25")):
+        c[2].metric("Over 2.5 goals", f"{q.p_over25:.0%}")
+    if pd.notna(q.get("p_btts")):
+        c[3].metric("Both teams score", f"{q.p_btts:.0%}")
+
+    cur = current_results()
+    pr = records_csv("power_ratings.csv")
+    inj = injuries()
+    left, right = st.columns(2)
+    for col, team in ((left, q.home_team), (right, q.away_team)):
+        with col:
+            st.markdown(f"<h3 style='display:flex;align-items:center;gap:.5rem'>{crest(team, 34)}{team}</h3>",
+                        unsafe_allow_html=True)
+            lg = cur[(cur.home == team) | (cur.away == team)].league.iloc[0] if len(cur) and \
+                team in set(cur.home) | set(cur.away) else None
+            if len(pr) and team in set(pr.team):
+                r = pr.set_index("team").loc[team]
+                st.caption(f"Power rating {r.rating:.0f}, {int(r['rank'])} in Europe")
+            st.markdown("**Last five**", unsafe_allow_html=True)
+            st.markdown(form_lines(cur[cur.league == lg] if lg else cur.iloc[0:0], team), unsafe_allow_html=True)
+            mine = inj[inj.team == team] if len(inj) else pd.DataFrame()
+            st.markdown("**Missing**")
+            if len(mine):
+                st.markdown(injury_list(mine), unsafe_allow_html=True)
+            elif len(inj) and lg in set(inj.league):
+                st.caption("Nobody reported out or doubtful.")
+            else:
+                st.caption("No injury news for this competition.")
+            if lg:
+                st.markdown(f"[Full team page](teams?league={lg}&team={team.replace(' ', '%20')})")
+
+    st.markdown("##### Head to head")
+    h2h = records_csv("h2h.csv")
+    key = " | ".join(sorted([q.home_team, q.away_team]))
+    past = h2h[h2h.pair == key] if len(h2h) else pd.DataFrame()
+    if past.empty:
+        st.caption("No meetings in our data since 2014 (league and Champions League games).")
+    else:
+        hw = ((past.home == q.home_team) & (past.home_goals > past.away_goals)) | \
+             ((past.away == q.home_team) & (past.away_goals > past.home_goals))
+        dr = past.home_goals == past.away_goals
+        aw = ~hw & ~dr
+        c = st.columns(3)
+        c[0].metric(f"{q.home_team} wins", int(hw.sum()))
+        c[1].metric("Draws", int(dr.sum()))
+        c[2].metric(f"{q.away_team} wins", int(aw.sum()))
+        rows = "".join(f"<div style='padding:.2rem 0'>{pd.Timestamp(r.date):%d %b %Y} · {r.home} "
+                       f"<b>{int(r.home_goals)}–{int(r.away_goals)}</b> {r.away} "
+                       f"<span style='color:{GREY}'>{LEAGUES.get(r.league, r.league)}</span></div>"
+                       for r in past.head(10).itertuples())
+        st.markdown(rows, unsafe_allow_html=True)
+        st.caption(f"{len(past)} meetings since 2014 in league and Champions League games; the last 10 shown.")
+    st.caption("Forecast saved before kickoff and scored after full time on the Track record page. "
+               "Analysis, not betting advice.")
 
 
 INJURY_LEAGUES = {"EPL": "Premier League", "LALIGA": "La Liga", "SERIEA": "Serie A", "BUNDESLIGA": "Bundesliga",
@@ -936,7 +1104,7 @@ def injuries_page() -> None:
     fig.update_layout(barmode="stack")
     fig.update_xaxes(title="Players", dtick=1)
     st.markdown("##### Who's missing the most")
-    st.plotly_chart(layout(fig, 30 * len(counts) + 120), width="stretch")
+    chart(layout(fig, 30 * len(counts) + 120))
     st.markdown("##### Every club")
     cols = st.columns(2)
     for i, team in enumerate(counts.index):
@@ -988,7 +1156,7 @@ def sims_page() -> None:
         latest = h[h.as_of == h.as_of.max()]
         peak = h.groupby("team")[what].max()
         contenders = [t for t in latest.sort_values(what, ascending=False).team if peak[t] >= 0.03][:8]
-        st.plotly_chart(race_chart(h, what, contenders), width="stretch")
+        chart(race_chart(h, what, contenders))
         st.caption("Each point is one weekly run of the simulations. Teams shown: those that reached 3% or more.")
 
     st.markdown("##### Where each team could finish")
@@ -1005,7 +1173,7 @@ def sims_page() -> None:
                                    hovertemplate="%{y}: %{z:.1f}% to finish %{x}<extra></extra>"))
         fig.update_yaxes(autorange="reversed")
         fig.update_xaxes(title="Final position", side="top", type="category", tickmode="linear", dtick=1)
-        st.plotly_chart(layout(fig, 34 * len(grid) + 110), width="stretch")
+        chart(layout(fig, 34 * len(grid) + 110))
         st.caption("Percent of simulations in which each team finished in each position.")
     else:
         st.caption("The full position chart appears after the next weekly simulation run (Mondays).")
@@ -1047,9 +1215,11 @@ def power_page() -> None:
     t = pr if show == "ALL" else pr[pr.league == show]
     left, right = st.columns([3, 2])
     with left:
-        top = t.head(25).assign(league=lambda x: x.league.map(POWER_LEAGUES))
-        st.dataframe(top[["rank", "team", "league", "rating", "change_30d"]], hide_index=True, width="stretch",
+        top = t.head(25).assign(league=lambda x: x.league.map(POWER_LEAGUES),
+                                crest=lambda x: x.team.map(crest_map()))
+        st.dataframe(top[["rank", "crest", "team", "league", "rating", "change_30d"]], hide_index=True, width="stretch",
                      height=35 * (len(top) + 1) + 3, column_config={
+                         "crest": st.column_config.ImageColumn("", width="small"),
                          "rank": "Europe rank", "team": "Club", "league": "League",
                          "rating": st.column_config.NumberColumn("Rating", format="%.0f"),
                          "change_30d": st.column_config.NumberColumn("Last 30 days", format="%+.0f")})
@@ -1060,7 +1230,7 @@ def power_page() -> None:
                                marker_color=GOLD, text=[f"{v:.0f}" for v in lg.values], textposition="inside",
                                hovertemplate="%{y}: average %{x:.0f}<extra></extra>"))
         fig.update_xaxes(range=[lg.min() - 80, lg.max() + 20], title="Average club rating")
-        st.plotly_chart(layout(fig, 300), width="stretch")
+        chart(layout(fig, 300))
         movers = pr.reindex(pr.change_30d.abs().sort_values(ascending=False).index).head(4)
         st.markdown("**Biggest moves this month**  \n" + "  \n".join(
             f"{r.team} {r.change_30d:+.0f}" for r in movers.itertuples()))
@@ -1077,7 +1247,7 @@ def power_page() -> None:
             fig.add_trace(go.Scatter(x=d.as_of, y=d.rating, mode="lines", name=c, line=dict(color=palette[i], width=2.5),
                                      hovertemplate=f"{c}: %{{y:.0f}}<extra></extra>"))
         fig.update_yaxes(title="Rating")
-        st.plotly_chart(layout(fig, 420), width="stretch")
+        chart(layout(fig, 420))
 
     st.markdown("##### Who would win?")
     names = list(pr.sort_values("rank").team)
@@ -1108,6 +1278,7 @@ nav = st.navigation([st.Page(home, title="Home", icon=":material/home:", default
                      st.Page(forecasts, title="Track record", icon=":material/query_stats:", url_path="forecasts"),
                      st.Page(xg_page, title="xG model", icon=":material/sports_soccer:", url_path="xg"),
                      st.Page(league_stats_page, title="League stats", icon=":material/leaderboard:", url_path="leagues"),
+                     st.Page(preview_page, title="Match previews", icon=":material/stadium:", url_path="preview"),
                      st.Page(teams_page, title="Teams", icon=":material/shield:", url_path="teams"),
                      st.Page(players_page, title="Players", icon=":material/person:", url_path="players"),
                      st.Page(injuries_page, title="Injuries", icon=":material/healing:", url_path="injuries"),

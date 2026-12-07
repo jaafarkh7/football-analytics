@@ -399,13 +399,16 @@ track record (running log loss against the betting market, calibration), league 
 top five leagues and Lebanon (attack, defence, shooting, comebacks), team pages (when each team
 scores and concedes, best and worst games, xG for and against, top scorers), player
 leaderboards (goals, assists, and xG and xA from our model; `python -m fa.data.scorers`, daily),
-a "This week" home page (matches to watch, last week's upsets, players in form), power
+a "This week" home page (matches to watch, last week's upsets, players in form), match previews
+(forecast, form, injuries, head to head; `python -m fa.previews`, daily), club crests
+(`python -m fa.data.crests`, weekly), power
 rankings across Europe (`python -m fa.power`, daily: one rating scale, rating histories, who
 would win any match), the xG model (move a
 shot around the pitch and see its value, plus the honest test results)
 and season simulations (the title, top-four and relegation races week by week, and every team's
 chance of each finishing position). Per-match xG and goal minutes for the top five leagues come from
-`python -m fa.events.xg_export` (daily, optional: Understat shots rated by our model). It reads only files in this repository, so the hosted copy updates
+`python -m fa.events.xg_export` (daily, optional: Understat shots rated by our model). Every page has its own shareable address (e.g. `/teams?league=EPL&team=Arsenal`,
+`/preview?match=<id>`). It reads only files in this repository, so the hosted copy updates
 itself whenever the daily bot commits.
 
 ```bash

@@ -97,6 +97,9 @@ def main() -> None:
     if weekday == 0 or "table" in kinds:
         run("season_sim")
     run("power", optional=True)                # power rankings across Europe, for the dashboard
+    run("previews", optional=True)             # head-to-head history for the match previews
+    if weekday == 0 or not (ROOT / "records" / "crests.csv").exists():
+        run("data.crests", optional=True)      # club crests (weekly is plenty)
     if not kinds:
         print("\nNothing to post today. Forecasts and scores are saved.")
         return
