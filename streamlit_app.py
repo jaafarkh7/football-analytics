@@ -277,6 +277,7 @@ def home() -> None:
         "- **Teams**: every team's season: when they score and concede, their best and worst games, xG, "
         "top scorers, next matches.\n"
         "- **Players**: top scorers, assists, and chances taken and created (xG and xA).\n"
+        "- **Injuries**: who's out or doubtful at every club, with the reason.\n"
         "- **xG model**: pick a spot on the pitch and see what a shot from there is worth.\n"
         "- **Season simulations**: title, top-four and relegation chances from 10,000 simulated seasons.")
     st.markdown(f"Daily posts on [Telegram]({TELEGRAM}) · code and methods on [GitHub]({GITHUB}). "
@@ -695,6 +696,17 @@ def teams_page() -> None:
         st.info("xG per match appears here automatically once Understat is back online (the daily bot "
                 "collects it). Shots and results are shown in the meantime.")
 
+    inj = injuries()
+    mine_inj = inj[(inj.league == league) & (inj.team == team)] if len(inj) else pd.DataFrame()
+    st.markdown("##### Injuries and suspensions")
+    if len(mine_inj):
+        st.markdown(injury_list(mine_inj), unsafe_allow_html=True)
+        st.caption(f"Updated {mine_inj.fetched_at.max():%d %b}.")
+    elif len(inj) and league in set(inj.league):
+        st.caption("Nobody reported out or doubtful.")
+    else:
+        st.caption("No injury news for this league yet.")
+
     sc = records_csv("scorers.csv")
     if league == "LEBANON":
         mine = lebanese_scorers()
@@ -875,6 +887,65 @@ def players_page() -> None:
                    "available to reuse.")
 
 
+INJURY_LEAGUES = {"EPL": "Premier League", "LALIGA": "La Liga", "SERIEA": "Serie A", "BUNDESLIGA": "Bundesliga",
+                  "LIGUE1": "Ligue 1", "LEBANON": "Lebanese Premier League"}
+
+
+@st.cache_data(ttl=3600)
+def injuries() -> pd.DataFrame:
+    df = records_csv("team_news.csv")
+    if df.empty:
+        return df
+    df = df.assign(fetched_at=pd.to_datetime(df.fetched_at))
+    return df[df.fetched_at >= df.fetched_at.max() - pd.Timedelta(days=3)]      # only the latest snapshot
+
+
+def injury_list(rows: pd.DataFrame) -> str:
+    """Out first, then doubtful; each with the reason as the club or league published it."""
+    lines = []
+    for kind, label, colour in (("out", "Out", ORANGE), ("doubt", "Doubtful", GOLD)):
+        k = rows[rows.kind == kind].sort_values("minutes", ascending=False)
+        for r in k.itertuples():
+            said = isinstance(r.news, str) and "chance" in r.news
+            chance = f" ({int(r.chance)}% chance of playing)" if kind == "doubt" and pd.notna(r.chance) and not said else ""
+            news = f"<span style='color:{GREY}'> · {r.news}</span>" if isinstance(r.news, str) and r.news else ""
+            lines.append(f"<div style='padding:.25rem 0'><b style='color:{colour}'>{label}</b> "
+                         f"{r.player}{chance}{news}</div>")
+    return "".join(lines)
+
+
+def injuries_page() -> None:
+    st.title("Injuries")
+    inj = injuries()
+    have = [l for l in INJURY_LEAGUES if len(inj) and l in set(inj.league)]
+    if not have:
+        st.info("Injury news appears here after the bot's next morning run.")
+        return
+    league = st.segmented_control("League", have, default=have[0], format_func=lambda l: INJURY_LEAGUES[l],
+                                  key="inj_league") or have[0]
+    d = inj[inj.league == league]
+    counts = d.groupby("team").kind.value_counts().unstack(fill_value=0).reindex(columns=["out", "doubt"],
+                                                                                    fill_value=0)
+    counts = counts.sort_values(["out", "doubt"], ascending=False)
+    fig = go.Figure()
+    fig.add_trace(go.Bar(y=counts.index[::-1], x=counts.out[::-1], orientation="h", name="out", marker_color=ORANGE))
+    fig.add_trace(go.Bar(y=counts.index[::-1], x=counts.doubt[::-1], orientation="h", name="doubtful",
+                         marker_color=GOLD))
+    fig.update_layout(barmode="stack")
+    fig.update_xaxes(title="Players", dtick=1)
+    st.markdown("##### Who's missing the most")
+    st.plotly_chart(layout(fig, 30 * len(counts) + 120), width="stretch")
+    st.markdown("##### Every club")
+    cols = st.columns(2)
+    for i, team in enumerate(counts.index):
+        with cols[i % 2]:
+            st.markdown(f"<div class='stat'><div class='v' style='color:{CHALK};font-size:1.5rem'>{team}</div>"
+                        f"{injury_list(d[d.team == team])}</div>", unsafe_allow_html=True)
+    src = "the official Fantasy Premier League feed" if league == "EPL" else "API-Football"
+    st.caption(f"Injuries and suspensions from {src}, updated {d.fetched_at.max():%d %b %H:%M} UTC. "
+               "Clubs not listed have nobody reported out or doubtful.")
+
+
 def sims_page() -> None:
     st.title("Season simulations")
     s = season_sims()
@@ -902,6 +973,7 @@ nav = st.navigation([st.Page(home, title="Home", icon=":material/home:", default
                      st.Page(league_stats_page, title="League stats", icon=":material/leaderboard:", url_path="leagues"),
                      st.Page(teams_page, title="Teams", icon=":material/shield:", url_path="teams"),
                      st.Page(players_page, title="Players", icon=":material/person:", url_path="players"),
+                     st.Page(injuries_page, title="Injuries", icon=":material/healing:", url_path="injuries"),
                      st.Page(sims_page, title="Season simulations", icon=":material/casino:", url_path="simulations")])
 with st.sidebar:
     st.markdown(f"[Telegram]({TELEGRAM}) · [GitHub]({GITHUB})")

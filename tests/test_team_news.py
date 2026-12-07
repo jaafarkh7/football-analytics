@@ -62,3 +62,24 @@ def test_card_with_news_renders(lang, goals):
                          p_btts=.5))
     img, _ = match_card(row, lang, (70, 120), "@test", news)
     assert img.size == (1080, (1240 if goals else 900) + 300)
+
+
+def test_api_football_injuries_latest_entry_and_current_only():
+    import pandas as pd
+    from fa.data import team_news as tn
+    now = pd.Timestamp("2026-12-07 06:00")
+    items = [
+        {"player": {"id": 1, "name": "Pedri", "type": "Missing Fixture", "reason": "Hamstring"},
+         "team": {"id": 529, "name": "Barcelona"}, "fixture": {"date": "2026-11-29T20:00:00+00:00"}},
+        {"player": {"id": 1, "name": "Pedri", "type": "Questionable", "reason": "Hamstring"},
+         "team": {"id": 529, "name": "Barcelona"}, "fixture": {"date": "2026-12-08T20:00:00+00:00"}},
+        {"player": {"id": 2, "name": "Old Case", "type": "Missing Fixture", "reason": "Knee"},
+         "team": {"id": 529, "name": "Barcelona"}, "fixture": {"date": "2026-10-01T20:00:00+00:00"}},
+        {"player": {"id": 3, "name": "Vinicius", "type": "Missing Fixture", "reason": "Suspended"},
+         "team": {"id": 541, "name": "Real Madrid"}, "fixture": {"date": "2026-12-06T20:00:00+00:00"}},
+    ]
+    df = tn.parse_apif(items, "LALIGA", ["Barcelona", "Real Madrid"], now, now)
+    assert set(df.player) == {"Pedri", "Vinicius"}                     # the October case is over
+    assert df.set_index("player").loc["Pedri", "kind"] == "doubt"       # latest entry wins
+    assert df.set_index("player").loc["Vinicius", "news"] == "Suspended"
+    assert set(df.team) == {"Barcelona", "Real Madrid"} and set(df.league) == {"LALIGA"}
