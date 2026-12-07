@@ -115,6 +115,7 @@ date,competition,player,team,goals,assists
 2026-12-07,LALIGA,Georges Mikautadze,Villarreal,6,1
 2026-12-07,LALIGA,Luka Sučić,Sociedad,6,0
 2026-12-07,LALIGA,Fer Niño,Elche,6,0
+2026-12-07,LALIGA,Isaac,Sevilla,5,2
 2026-12-07,LALIGA,Jude Bellingham,Real Madrid,5,4
 2026-12-07,LALIGA,Giuliano Simeone,Ath Madrid,5,3
 2026-12-07,LALIGA,Brugui,Levante,5,1
@@ -123,7 +124,6 @@ date,competition,player,team,goals,assists
 2026-12-07,LALIGA,Abdessamad Ezzalzouli,Betis,5,0
 2026-12-07,LALIGA,Mariano Díaz,Alaves,4,5
 2026-12-07,LALIGA,Álvaro García,Vallecano,4,2
-2026-12-07,LALIGA,Isaac,Sevilla,4,2
 2026-12-07,LALIGA,Pablo García,Santander,4,0
 2026-12-07,LALIGA,Orri Oskarsson,Sociedad,4,0
 2026-12-07,LALIGA,Arda Guler,Real Madrid,4,6
@@ -142,12 +142,15 @@ date,competition,player,team,goals,assists
 2026-12-07,LALIGA,Cucho Hernández,Betis,3,2
 2026-12-07,LALIGA,Gabriel Jesus,Barcelona,3,1
 2026-12-07,LALIGA,Pablo Duran,Celta,3,0
+2026-12-07,LALIGA,Youssouf Fofana,Sevilla,3,3
 2026-12-07,LALIGA,Anthony Gordon,Barcelona,3,5
 2026-12-07,LALIGA,Yan Diomandé,Real Madrid,3,3
 2026-12-07,LALIGA,Gonçalo Guedes,Sociedad,3,1
 2026-12-07,LALIGA,Isco,Betis,3,2
-2026-12-07,LALIGA,Félix Correia,Sevilla,3,2
+2026-12-07,LALIGA,Félix Correia,Sevilla,3,3
 2026-12-07,LALIGA,Mikel Oyarzabal,Sociedad,3,5
+2026-12-07,LALIGA,Ruben Vargas,Sevilla,3,0
+2026-12-07,LALIGA,Peque,Sevilla,2,1
 2026-12-07,LALIGA,Nicolas Pépé,Villarreal,2,1
 2026-12-07,LALIGA,Aitor Paredes Casamichana,Ath Bilbao,2,0
 2026-12-07,LALIGA,Marc Pubill,Ath Madrid,2,0
@@ -166,7 +169,6 @@ date,competition,player,team,goals,assists
 2026-12-07,LALIGA,Carlos Dotor,Malaga,2,0
 2026-12-07,LALIGA,Alberto Moleiro,Villarreal,2,6
 2026-12-07,LALIGA,Germán Valera,Elche,2,2
-2026-12-07,LALIGA,Youssouf Fofana,Sevilla,2,3
 2026-12-07,LALIGA,Antonio Rüdiger,Real Madrid,2,0
 2026-12-07,LALIGA,Ayoze Pérez,Villarreal,2,3
 2026-12-07,LALIGA,Mario Soriano,La Coruna,2,2
@@ -176,7 +178,7 @@ date,competition,player,team,goals,assists
 2026-12-07,LALIGA,Karl Etta Eyong,Levante,2,1
 2026-12-07,LALIGA,Pepelu,Valencia,2,0
 2026-12-07,LALIGA,Julián Álvarez,Ath Madrid,2,6
-2026-12-07,LALIGA,Kike Salas,Sevilla,2,0
+2026-12-07,LALIGA,Kike Salas,Sevilla,2,1
 2026-12-07,LALIGA,Tajon Buchanan,Villarreal,2,0
 2026-12-07,LALIGA,Carlos Romero,Villarreal,2,0
 2026-12-07,LALIGA,Ángel Pérez,Alaves,2,4
@@ -185,20 +187,18 @@ date,competition,player,team,goals,assists
 2026-12-07,LALIGA,Nahuel Tenaglia,Alaves,1,0
 2026-12-07,LALIGA,Mikel Rodríguez,Alaves,1,0
 2026-12-07,LALIGA,Jon Guridi,Sevilla,1,0
-2026-12-07,LALIGA,Peque,Sevilla,1,1
 2026-12-07,LALIGA,Andrés Martín,Santander,1,0
 2026-12-07,LALIGA,Sergio Martínez,Santander,1,0
 2026-12-07,LALIGA,Tyrhys Dolan,Espanol,1,1
 2026-12-07,LALIGA,Marc Aguado,Elche,1,0
 2026-12-07,LALIGA,Oso,Sevilla,1,1
-2026-12-07,LALIGA,Chidera Ejuke,Sevilla,1,0
+2026-12-07,LALIGA,Chidera Ejuke,Sevilla,1,2
 2026-12-07,LALIGA,Álex Calatrava,Espanol,1,0
 2026-12-07,LALIGA,Chupete,Malaga,1,0
 2026-12-07,LALIGA,Iago Aspas,Celta,1,1
 2026-12-07,LALIGA,Kike Barja,Osasuna,1,0
 2026-12-07,LALIGA,Enzo Bardeli,Levante,1,1
 2026-12-07,LALIGA,Jon Olasagasti,Levante,1,2
-2026-12-07,LALIGA,Ademola Lookman,Ath Madrid,1,0
 2026-12-07,SERIEA,Donyell Malen,Roma,13,3
 2026-12-07,SERIEA,Gustavo Varela,Monza,12,1
 2026-12-07,SERIEA,Nikola Krstović,Atalanta,9,2
@@ -209,19 +209,19 @@ date,competition,player,team,goals,assists
 2026-12-07,SERIEA,Alphadjo Cisse,Milan,6,0
 2026-12-07,SERIEA,Adrien Rabiot,Milan,6,6
 2026-12-07,SERIEA,Milutin Osmajić,Genoa,6,1
+2026-12-07,SERIEA,Mateo Pellegrino,Fiorentina,6,0
 2026-12-07,SERIEA,Tijjani Noslin,Lazio,6,5
 2026-12-07,SERIEA,Che Adams,Torino,5,0
 2026-12-07,SERIEA,Davide Frattesi,Lazio,5,0
 2026-12-07,SERIEA,Matias Soule,Roma,5,3
 2026-12-07,SERIEA,Rodrigo Mora,Roma,5,1
 2026-12-07,SERIEA,Lautaro Martínez,Inter,5,2
-2026-12-07,SERIEA,Daniel Maldini,Cagliari,5,0
+2026-12-07,SERIEA,Daniel Maldini,Cagliari,5,1
 2026-12-07,SERIEA,Giacomo Calò,Frosinone,5,1
 2026-12-07,SERIEA,Christian Pulisic,Milan,5,1
 2026-12-07,SERIEA,Gustav Isaksen,Lazio,5,2
 2026-12-07,SERIEA,Kevin De Bruyne,Napoli,4,1
 2026-12-07,SERIEA,Nico Paz,Como,4,4
-2026-12-07,SERIEA,Mateo Pellegrino,Fiorentina,4,0
 2026-12-07,SERIEA,Franco Mastantuono,Fiorentina,4,0
 2026-12-07,SERIEA,Diego Moreira,Milan,4,4
 2026-12-07,SERIEA,Tomáš Bobček,Frosinone,4,1
@@ -253,24 +253,25 @@ date,competition,player,team,goals,assists
 2026-12-07,SERIEA,Piotr Zieliński,Inter,2,2
 2026-12-07,SERIEA,Tiago Gabriel,Lecce,2,1
 2026-12-07,SERIEA,Cas Odenthal,Sassuolo,2,0
-2026-12-07,SERIEA,Domenico Berardi,Sassuolo,2,0
+2026-12-07,SERIEA,Domenico Berardi,Sassuolo,2,1
 2026-12-07,SERIEA,Teun Koopmeiners,Juventus,2,1
 2026-12-07,SERIEA,Assane Diao,Como,2,1
 2026-12-07,SERIEA,Matteo Politano,Napoli,2,3
 2026-12-07,SERIEA,Éderson,Atalanta,2,0
 2026-12-07,SERIEA,Mario Hermoso,Roma,2,0
 2026-12-07,SERIEA,Akor Adams,Venezia,2,0
-2026-12-07,SERIEA,Antoine Hainaut,Venezia,2,2
+2026-12-07,SERIEA,Antoine Hainaut,Venezia,2,3
 2026-12-07,SERIEA,Lassana Coulibaly,Lecce,2,2
 2026-12-07,SERIEA,Ricardo Mangas,Monza,2,3
 2026-12-07,SERIEA,Sebastiano Esposito,Sassuolo,2,2
 2026-12-07,SERIEA,Edon Zhegrova,Juventus,2,3
+2026-12-07,SERIEA,Kieron Bowie,Sassuolo,2,0
 2026-12-07,SERIEA,José Romero,Parma,2,0
 2026-12-07,SERIEA,Carlos Augusto Lobaton,Inter,2,2
 2026-12-07,SERIEA,Ange-Yoan Bonny,Inter,2,0
 2026-12-07,SERIEA,Sandro Kulenović,Torino,2,0
 2026-12-07,SERIEA,Manu Koné,Roma,2,1
-2026-12-07,SERIEA,Álex Jiménez,Fiorentina,2,2
+2026-12-07,SERIEA,Álex Jiménez,Fiorentina,2,3
 2026-12-07,SERIEA,Riccardo Orsolini,Bologna,2,0
 2026-12-07,SERIEA,Andrea Pinamonti,Lazio,2,1
 2026-12-07,SERIEA,Randal Kolo Muani,Juventus,2,2
@@ -293,12 +294,11 @@ date,competition,player,team,goals,assists
 2026-12-07,SERIEA,Kerim Alajbegović,Juventus,2,1
 2026-12-07,SERIEA,Jérémie Boga,Juventus,2,0
 2026-12-07,SERIEA,Armand Lauriente,Sassuolo,2,1
+2026-12-07,SERIEA,Michel Adopo,Cagliari,2,2
 2026-12-07,SERIEA,Ardon Jasari,Milan,2,0
+2026-12-07,SERIEA,Andrea Adorante,Venezia,2,0
 2026-12-07,SERIEA,Yann Aurel Bisseck,Inter,1,1
 2026-12-07,SERIEA,Antonio Vergara,Napoli,1,0
-2026-12-07,SERIEA,Alessandro Romano,Cagliari,1,0
-2026-12-07,SERIEA,Olaf Gorter,Lecce,1,1
-2026-12-07,SERIEA,Giacomo Raspadori,Atalanta,1,0
 2026-12-07,BUNDESLIGA,Patrik Schick,Leverkusen,13,2
 2026-12-07,BUNDESLIGA,Niclas Füllkrug,Werder Bremen,11,1
 2026-12-07,BUNDESLIGA,Phillip Tietz,Mainz,8,0

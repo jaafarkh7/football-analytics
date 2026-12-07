@@ -20,7 +20,7 @@ For reference: guessing 1/3 each gives log loss 1.0986. Over a full season our t
 | Model | 152 | 0.9392 | 57% |
 | Market | 152 | 0.9277 | 57% |
 
-Model minus market: +0.0113 (95% interval [-0.0060, +0.0289]).
+Model minus market: +0.0113 (95% interval [-0.0063, +0.0285]).
 
 ## By competition
 

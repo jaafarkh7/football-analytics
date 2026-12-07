@@ -110,11 +110,12 @@ LALIGA,2026,Pierre-Emerick Aubameyang,Gabon,Offence,La Coruna,12,7,2,0,2026-12-0
 LALIGA,2026,Álex Baena,Spain,Midfield,Ath Madrid,16,7,4,0,2026-12-07
 LALIGA,2026,Sergio Camello,Spain,Offence,Vallecano,14,7,2,0,2026-12-07
 LALIGA,2026,Lucas Boyé,Argentina,Offence,Alaves,14,7,1,2,2026-12-07
-LALIGA,2026,Adrián,Spain,Offence,Malaga,10,7,1,0,2026-12-07
+LALIGA,2026,Adrián,Spain,Offence,Malaga,11,7,1,0,2026-12-07
 LALIGA,2026,Alejandro Grimaldo,Spain,Defence,Ath Madrid,16,7,2,5,2026-12-07
 LALIGA,2026,Georges Mikautadze,Georgia,Offence,Villarreal,15,6,1,2,2026-12-07
 LALIGA,2026,Luka Sučić,Croatia,Midfield,Sociedad,16,6,0,0,2026-12-07
 LALIGA,2026,Fer Niño,Spain,Offence,Elche,15,6,0,1,2026-12-07
+LALIGA,2026,Isaac,Spain,Offence,Sevilla,14,5,2,0,2026-12-07
 LALIGA,2026,Jude Bellingham,England,Midfield,Real Madrid,15,5,4,0,2026-12-07
 LALIGA,2026,Giuliano Simeone,Argentina,Offence,Ath Madrid,16,5,3,0,2026-12-07
 LALIGA,2026,Brugui,Spain,Offence,Levante,14,5,1,0,2026-12-07
@@ -123,7 +124,6 @@ LALIGA,2026,Jonathan David,Canada,Offence,Ath Madrid,13,5,3,0,2026-12-07
 LALIGA,2026,Abdessamad Ezzalzouli,Morocco,Offence,Betis,12,5,0,0,2026-12-07
 LALIGA,2026,Mariano Díaz,Dominican Republic,Offence,Alaves,15,4,5,0,2026-12-07
 LALIGA,2026,Álvaro García,Spain,Offence,Vallecano,14,4,2,0,2026-12-07
-LALIGA,2026,Isaac,Spain,Offence,Sevilla,13,4,2,0,2026-12-07
 LALIGA,2026,Pablo García,Spain,Offence,Santander,14,4,0,0,2026-12-07
 LALIGA,2026,Orri Oskarsson,Iceland,Offence,Sociedad,14,4,0,0,2026-12-07
 LALIGA,2026,Arda Guler,Turkey,Midfield,Real Madrid,16,4,6,0,2026-12-07
@@ -142,12 +142,15 @@ LALIGA,2026,Ferran Jutglà,Spain,Offence,Celta,15,3,0,0,2026-12-07
 LALIGA,2026,Cucho Hernández,Colombia,Offence,Betis,12,3,2,0,2026-12-07
 LALIGA,2026,Gabriel Jesus,Brazil,Offence,Barcelona,13,3,1,0,2026-12-07
 LALIGA,2026,Pablo Duran,Spain,Offence,Celta,14,3,0,0,2026-12-07
+LALIGA,2026,Youssouf Fofana,France,Midfield,Sevilla,12,3,3,0,2026-12-07
 LALIGA,2026,Anthony Gordon,England,Offence,Barcelona,16,3,5,0,2026-12-07
 LALIGA,2026,Yan Diomandé,Ivory Coast,Offence,Real Madrid,16,3,3,0,2026-12-07
 LALIGA,2026,Gonçalo Guedes,Portugal,Offence,Sociedad,15,3,1,0,2026-12-07
 LALIGA,2026,Isco,Spain,Midfield,Betis,15,3,2,1,2026-12-07
-LALIGA,2026,Félix Correia,Portugal,Offence,Sevilla,11,3,2,0,2026-12-07
+LALIGA,2026,Félix Correia,Portugal,Offence,Sevilla,12,3,3,0,2026-12-07
 LALIGA,2026,Mikel Oyarzabal,Spain,Offence,Sociedad,15,3,5,0,2026-12-07
+LALIGA,2026,Ruben Vargas,Switzerland,Offence,Sevilla,9,3,0,0,2026-12-07
+LALIGA,2026,Peque,Spain,Offence,Sevilla,14,2,1,1,2026-12-07
 LALIGA,2026,Nicolas Pépé,Ivory Coast,Offence,Villarreal,12,2,1,0,2026-12-07
 LALIGA,2026,Aitor Paredes Casamichana,Spain,Defence,Ath Bilbao,14,2,0,0,2026-12-07
 LALIGA,2026,Marc Pubill,Spain,Defence,Ath Madrid,14,2,0,0,2026-12-07
@@ -166,7 +169,6 @@ LALIGA,2026,Oihan Sancet,Spain,Midfield,Ath Bilbao,11,2,0,0,2026-12-07
 LALIGA,2026,Carlos Dotor,Spain,Midfield,Malaga,13,2,0,0,2026-12-07
 LALIGA,2026,Alberto Moleiro,Spain,Offence,Villarreal,15,2,6,0,2026-12-07
 LALIGA,2026,Germán Valera,Spain,Offence,Elche,15,2,2,0,2026-12-07
-LALIGA,2026,Youssouf Fofana,France,Midfield,Sevilla,11,2,3,0,2026-12-07
 LALIGA,2026,Antonio Rüdiger,Germany,Defence,Real Madrid,16,2,0,0,2026-12-07
 LALIGA,2026,Ayoze Pérez,Spain,Offence,Villarreal,15,2,3,0,2026-12-07
 LALIGA,2026,Mario Soriano,Spain,Midfield,La Coruna,15,2,2,0,2026-12-07
@@ -176,7 +178,7 @@ LALIGA,2026,Dani Olmo,Spain,Midfield,Barcelona,13,2,4,0,2026-12-07
 LALIGA,2026,Karl Etta Eyong,Cameroon,Offence,Levante,10,2,1,0,2026-12-07
 LALIGA,2026,Pepelu,Spain,Midfield,Valencia,15,2,0,2,2026-12-07
 LALIGA,2026,Julián Álvarez,Argentina,Offence,Ath Madrid,12,2,6,0,2026-12-07
-LALIGA,2026,Kike Salas,Spain,Defence,Sevilla,12,2,0,0,2026-12-07
+LALIGA,2026,Kike Salas,Spain,Defence,Sevilla,13,2,1,0,2026-12-07
 LALIGA,2026,Tajon Buchanan,Canada,Offence,Villarreal,13,2,0,0,2026-12-07
 LALIGA,2026,Carlos Romero,Spain,Defence,Villarreal,13,2,0,0,2026-12-07
 LALIGA,2026,Ángel Pérez,Spain,Defence,Alaves,14,2,4,0,2026-12-07
@@ -185,20 +187,18 @@ LALIGA,2026,Arnaut Danjuma,Netherlands,Offence,Valencia,14,2,1,0,2026-12-07
 LALIGA,2026,Nahuel Tenaglia,Argentina,Defence,Alaves,15,1,0,0,2026-12-07
 LALIGA,2026,Mikel Rodríguez,Spain,Midfield,Alaves,3,1,0,0,2026-12-07
 LALIGA,2026,Jon Guridi,Spain,Midfield,Sevilla,13,1,0,1,2026-12-07
-LALIGA,2026,Peque,Spain,Offence,Sevilla,13,1,1,1,2026-12-07
 LALIGA,2026,Andrés Martín,Spain,Offence,Santander,6,1,0,1,2026-12-07
 LALIGA,2026,Sergio Martínez,Spain,Midfield,Santander,4,1,0,0,2026-12-07
 LALIGA,2026,Tyrhys Dolan,England,Offence,Espanol,15,1,1,0,2026-12-07
 LALIGA,2026,Marc Aguado,Spain,Midfield,Elche,11,1,0,0,2026-12-07
 LALIGA,2026,Oso,Spain,Offence,Sevilla,2,1,1,0,2026-12-07
-LALIGA,2026,Chidera Ejuke,Nigeria,Offence,Sevilla,14,1,0,0,2026-12-07
+LALIGA,2026,Chidera Ejuke,Nigeria,Offence,Sevilla,15,1,2,0,2026-12-07
 LALIGA,2026,Álex Calatrava,Spain,Midfield,Espanol,11,1,0,0,2026-12-07
-LALIGA,2026,Chupete,Spain,Offence,Malaga,14,1,0,1,2026-12-07
+LALIGA,2026,Chupete,Spain,Offence,Malaga,15,1,0,1,2026-12-07
 LALIGA,2026,Iago Aspas,Spain,Offence,Celta,14,1,1,0,2026-12-07
 LALIGA,2026,Kike Barja,Spain,Offence,Osasuna,14,1,0,0,2026-12-07
 LALIGA,2026,Enzo Bardeli,France,Midfield,Levante,12,1,1,0,2026-12-07
 LALIGA,2026,Jon Olasagasti,Spain,Midfield,Levante,15,1,2,0,2026-12-07
-LALIGA,2026,Ademola Lookman,England,Offence,Ath Madrid,12,1,0,0,2026-12-07
 SERIEA,2026,Donyell Malen,Netherlands,Offence,Roma,13,13,3,0,2026-12-07
 SERIEA,2026,Gustavo Varela,Portugal,Offence,Monza,13,12,1,3,2026-12-07
 SERIEA,2026,Nikola Krstović,Montenegro,Offence,Atalanta,14,9,2,0,2026-12-07
@@ -209,20 +209,20 @@ SERIEA,2026,Anastasios Douvikas,Greece,Offence,Como,14,7,0,0,2026-12-07
 SERIEA,2026,Alphadjo Cisse,Italy,Midfield,Milan,14,6,0,0,2026-12-07
 SERIEA,2026,Adrien Rabiot,France,Midfield,Milan,12,6,6,0,2026-12-07
 SERIEA,2026,Milutin Osmajić,Montenegro,Offence,Genoa,13,6,1,0,2026-12-07
+SERIEA,2026,Mateo Pellegrino,Argentina,Offence,Fiorentina,14,6,0,0,2026-12-07
 SERIEA,2026,Tijjani Noslin,Netherlands,Offence,Lazio,14,6,5,0,2026-12-07
 SERIEA,2026,Che Adams,Scotland,Offence,Torino,12,5,0,0,2026-12-07
 SERIEA,2026,Davide Frattesi,Italy,Midfield,Lazio,14,5,0,0,2026-12-07
 SERIEA,2026,Matias Soule,Argentina,Offence,Roma,14,5,3,0,2026-12-07
 SERIEA,2026,Rodrigo Mora,Portugal,Midfield,Roma,14,5,1,0,2026-12-07
 SERIEA,2026,Lautaro Martínez,Argentina,Offence,Inter,9,5,2,0,2026-12-07
-SERIEA,2026,Daniel Maldini,Italy,Midfield,Cagliari,13,5,0,1,2026-12-07
+SERIEA,2026,Daniel Maldini,Italy,Midfield,Cagliari,14,5,1,1,2026-12-07
 SERIEA,2026,Giacomo Calò,Italy,Midfield,Frosinone,14,5,1,1,2026-12-07
 SERIEA,2026,Christian Pulisic,USA,Offence,Milan,14,5,1,0,2026-12-07
 SERIEA,2026,Gustav Isaksen,Denmark,Offence,Lazio,14,5,2,0,2026-12-07
 SERIEA,2026,Kevin De Bruyne,Belgium,Midfield,Napoli,12,4,1,1,2026-12-07
 SERIEA,2026,Nico Paz,Argentina,Midfield,Como,14,4,4,0,2026-12-07
-SERIEA,2026,Mateo Pellegrino,Argentina,Offence,Fiorentina,13,4,0,0,2026-12-07
-SERIEA,2026,Franco Mastantuono,Argentina,Offence,Fiorentina,13,4,0,0,2026-12-07
+SERIEA,2026,Franco Mastantuono,Argentina,Offence,Fiorentina,14,4,0,0,2026-12-07
 SERIEA,2026,Diego Moreira,Belgium,Midfield,Milan,12,4,4,0,2026-12-07
 SERIEA,2026,Tomáš Bobček,Slovakia,Offence,Frosinone,12,4,1,0,2026-12-07
 SERIEA,2026,Hakan Çalhanoğlu,Turkey,Midfield,Inter,10,3,0,1,2026-12-07
@@ -247,34 +247,35 @@ SERIEA,2026,Scott McTominay,Scotland,Midfield,Napoli,11,3,0,0,2026-12-07
 SERIEA,2026,Eljif Elmas,North Macedonia,Midfield,Atalanta,13,3,1,0,2026-12-07
 SERIEA,2026,Samuel Mbangula,Belgium,Offence,Bologna,11,3,0,0,2026-12-07
 SERIEA,2026,Charles De Ketelaere,Belgium,Midfield,Atalanta,14,3,3,0,2026-12-07
-SERIEA,2026,Alieu Njie,Sweden,Offence,Fiorentina,13,3,2,0,2026-12-07
+SERIEA,2026,Alieu Njie,Sweden,Offence,Fiorentina,14,3,2,0,2026-12-07
 SERIEA,2026,Nick Woltemade,Germany,Offence,Juventus,12,3,1,0,2026-12-07
 SERIEA,2026,Hassane Kamara,Ivory Coast,Defence,Udinese,14,2,2,0,2026-12-07
 SERIEA,2026,Piotr Zieliński,Poland,Midfield,Inter,13,2,2,1,2026-12-07
 SERIEA,2026,Tiago Gabriel,Portugal,Defence,Lecce,11,2,1,0,2026-12-07
-SERIEA,2026,Cas Odenthal,Netherlands,Defence,Sassuolo,13,2,0,0,2026-12-07
-SERIEA,2026,Domenico Berardi,Italy,Offence,Sassuolo,11,2,0,0,2026-12-07
+SERIEA,2026,Cas Odenthal,Netherlands,Defence,Sassuolo,14,2,0,0,2026-12-07
+SERIEA,2026,Domenico Berardi,Italy,Offence,Sassuolo,12,2,1,0,2026-12-07
 SERIEA,2026,Teun Koopmeiners,Netherlands,Midfield,Juventus,14,2,1,0,2026-12-07
 SERIEA,2026,Assane Diao,Senegal,Offence,Como,8,2,1,0,2026-12-07
 SERIEA,2026,Matteo Politano,Italy,Offence,Napoli,14,2,3,0,2026-12-07
 SERIEA,2026,Éderson,Brazil,Midfield,Atalanta,14,2,0,1,2026-12-07
 SERIEA,2026,Mario Hermoso,Spain,Defence,Roma,14,2,0,0,2026-12-07
-SERIEA,2026,Akor Adams,Nigeria,Offence,Venezia,13,2,0,0,2026-12-07
-SERIEA,2026,Antoine Hainaut,France,Defence,Venezia,13,2,2,0,2026-12-07
+SERIEA,2026,Akor Adams,Nigeria,Offence,Venezia,14,2,0,0,2026-12-07
+SERIEA,2026,Antoine Hainaut,France,Defence,Venezia,14,2,3,0,2026-12-07
 SERIEA,2026,Lassana Coulibaly,Mali,Midfield,Lecce,11,2,2,0,2026-12-07
 SERIEA,2026,Ricardo Mangas,Portugal,Defence,Monza,14,2,3,0,2026-12-07
-SERIEA,2026,Sebastiano Esposito,Italy,Offence,Sassuolo,11,2,2,0,2026-12-07
+SERIEA,2026,Sebastiano Esposito,Italy,Offence,Sassuolo,12,2,2,0,2026-12-07
 SERIEA,2026,Edon Zhegrova,Kosovo,Offence,Juventus,13,2,3,0,2026-12-07
+SERIEA,2026,Kieron Bowie,Scotland,Offence,Sassuolo,14,2,0,0,2026-12-07
 SERIEA,2026,José Romero,Argentina,Offence,Parma,12,2,0,0,2026-12-07
 SERIEA,2026,Carlos Augusto Lobaton,Brazil,Defence,Inter,14,2,2,0,2026-12-07
 SERIEA,2026,Ange-Yoan Bonny,Ivory Coast,Offence,Inter,12,2,0,0,2026-12-07
 SERIEA,2026,Sandro Kulenović,Croatia,Offence,Torino,14,2,0,0,2026-12-07
 SERIEA,2026,Manu Koné,France,Midfield,Roma,10,2,1,0,2026-12-07
-SERIEA,2026,Álex Jiménez,Spain,Defence,Fiorentina,13,2,2,0,2026-12-07
+SERIEA,2026,Álex Jiménez,Spain,Defence,Fiorentina,14,2,3,0,2026-12-07
 SERIEA,2026,Riccardo Orsolini,Italy,Offence,Bologna,9,2,0,1,2026-12-07
 SERIEA,2026,Andrea Pinamonti,Italy,Offence,Lazio,12,2,1,0,2026-12-07
 SERIEA,2026,Randal Kolo Muani,France,Offence,Juventus,13,2,2,1,2026-12-07
-SERIEA,2026,Kristian Thorstvedt,Norway,Midfield,Sassuolo,12,2,0,0,2026-12-07
+SERIEA,2026,Kristian Thorstvedt,Norway,Midfield,Sassuolo,13,2,0,0,2026-12-07
 SERIEA,2026,Santiago Castro,Argentina,Offence,Roma,14,2,2,0,2026-12-07
 SERIEA,2026,Emanuele Lulli,Italy,Defence,Roma,14,2,2,0,2026-12-07
 SERIEA,2026,Konan N'Dri,Ivory Coast,Offence,Lecce,14,2,0,0,2026-12-07
@@ -285,20 +286,19 @@ SERIEA,2026,Kenneth Taylor,Netherlands,Midfield,Lazio,12,2,2,0,2026-12-07
 SERIEA,2026,Romano Schmid,Austria,Midfield,Frosinone,14,2,4,0,2026-12-07
 SERIEA,2026,Mikael Egill Ellertsson,Iceland,Midfield,Genoa,14,2,1,0,2026-12-07
 SERIEA,2026,Romano Floriani,Italy,Defence,Lazio,14,2,0,0,2026-12-07
-SERIEA,2026,M'Bala Nzola,Angola,Offence,Cagliari,7,2,0,1,2026-12-07
+SERIEA,2026,M'Bala Nzola,Angola,Offence,Cagliari,8,2,0,1,2026-12-07
 SERIEA,2026,Daniel Birligea,Romania,Offence,Frosinone,10,2,0,0,2026-12-07
 SERIEA,2026,Nicolò Zaniolo,Italy,Offence,Udinese,9,2,1,0,2026-12-07
 SERIEA,2026,Lucas Da Cunha,France,Midfield,Como,14,2,0,1,2026-12-07
 SERIEA,2026,Farés Ghedjemis,Algeria,Offence,Frosinone,12,2,4,0,2026-12-07
 SERIEA,2026,Kerim Alajbegović,Bosnia-Herzegovina,Offence,Juventus,14,2,1,0,2026-12-07
 SERIEA,2026,Jérémie Boga,Ivory Coast,Offence,Juventus,11,2,0,0,2026-12-07
-SERIEA,2026,Armand Lauriente,France,Offence,Sassuolo,13,2,1,0,2026-12-07
+SERIEA,2026,Armand Lauriente,France,Offence,Sassuolo,14,2,1,0,2026-12-07
+SERIEA,2026,Michel Adopo,France,Midfield,Cagliari,14,2,2,0,2026-12-07
 SERIEA,2026,Ardon Jasari,Switzerland,Midfield,Milan,14,2,0,0,2026-12-07
+SERIEA,2026,Andrea Adorante,Italy,Offence,Venezia,2,2,0,0,2026-12-07
 SERIEA,2026,Yann Aurel Bisseck,Germany,Defence,Inter,14,1,1,0,2026-12-07
 SERIEA,2026,Antonio Vergara,Italy,Midfield,Napoli,10,1,0,0,2026-12-07
-SERIEA,2026,Alessandro Romano,Switzerland,Midfield,Cagliari,13,1,0,0,2026-12-07
-SERIEA,2026,Olaf Gorter,Netherlands,Midfield,Lecce,14,1,1,0,2026-12-07
-SERIEA,2026,Giacomo Raspadori,Italy,Offence,Atalanta,7,1,0,0,2026-12-07
 BUNDESLIGA,2026,Patrik Schick,Czech Republic,Offence,Leverkusen,12,13,2,2,2026-12-07
 BUNDESLIGA,2026,Niclas Füllkrug,Germany,Offence,Werder Bremen,12,11,1,3,2026-12-07
 BUNDESLIGA,2026,Phillip Tietz,Germany,Offence,Mainz,12,8,0,0,2026-12-07
