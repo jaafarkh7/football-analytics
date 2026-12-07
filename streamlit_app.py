@@ -103,6 +103,22 @@ a.fixture-link:hover .fixture {{ border-color: {GOLD}; }}
 .stat .k {{ color: {GREY}; font-size: .9rem; }}
 .stat .v {{ font-family: {DISPLAY}; font-weight: 700; font-size: 2rem; color: {GOLD}; line-height: 1.1; }}
 .stat .d {{ font-size: .92rem; }}
+.missing {{ border: 1px solid {LINE}; border-radius: 10px; padding: .6rem 1rem .8rem; }}
+.mlegend {{ display: flex; align-items: center; gap: .45rem; font-size: .88rem; padding: .3rem 0 .6rem; flex-wrap: wrap; }}
+.mrow {{ display: grid; grid-template-columns: minmax(150px, 220px) 1fr auto; align-items: center; gap: 1rem;
+         padding: .45rem 0; border-top: 1px solid rgba(237,239,230,.07); }}
+.mteam {{ display: flex; align-items: center; gap: .5rem; font-family: {DISPLAY}; font-weight: 600; font-size: 1.1rem; }}
+.mdots {{ display: flex; flex-wrap: wrap; gap: 6px; }}
+.mnum {{ font-size: .9rem; color: {GREY}; white-space: nowrap; font-variant-numeric: tabular-nums; }}
+.mnum b {{ color: {CHALK}; font-family: {DISPLAY}; font-size: 1.05rem; }}
+.dot {{ display: inline-block; width: 15px; height: 15px; border-radius: 50%; flex: none; }}
+.dot.out {{ background: {ORANGE}; }}
+.dot.doubt {{ border: 2.5px solid {GOLD}; box-sizing: border-box; }}
+@media (max-width: 640px) {{
+  .mrow {{ grid-template-columns: 1fr auto; }}
+  .mdots {{ grid-column: 1 / -1; grid-row: 2; }}
+  .mhint {{ display: none; }}
+}}
 .hero-copy {{ font-size: 1.12rem; color: {CHALK}; max-width: 62ch; margin: .2rem 0 1.4rem; }}
 </style>
 """
@@ -249,10 +265,10 @@ def fixture_box(q, link: bool = True, big: bool = False) -> str:
         f"<div style='width:{q.p_home:.1%};background:{BLUE}'></div>"
         f"<div style='width:{q.p_draw:.1%};background:{GREY}'></div>"
         f"<div style='width:{q.p_away:.1%};background:{ORANGE}'></div></div>"
-        f"<div class='nums'><span class='ph'><b>{q.p_home:.0%}</b> win</span>"
-        f"<span class='pd'>draw <b>{q.p_draw:.0%}</b></span>"
-        f"<span class='pa'>win <b>{q.p_away:.0%}</b></span></div>"
-        + (f"<div class='likely'>Likeliest score {q.top_score}</div>" if isinstance(q.top_score, str) else "")
+        f"<div class='nums'><span class='ph'>Win <b>{q.p_home:.0%}</b></span>"
+        f"<span class='pd'>Draw <b>{q.p_draw:.0%}</b></span>"
+        f"<span class='pa'>Win <b>{q.p_away:.0%}</b></span></div>"
+        + (f"<div class='likely'>Predicted score {q.top_score}</div>" if isinstance(q.top_score, str) else "")
         + "</div>"
         f"<div class='team away'><div class='crest'>{crest(q.away_team, size)}</div>{q.away_team}"
         f"<span class='side'>AWAY</span></div></div>")
@@ -331,7 +347,7 @@ def home() -> None:
     c[1].metric("Results called right", f"{t.right.mean():.0%}", help="The most likely outcome happened.")
     gap = both.log_loss.mean() - both.market_log_loss.mean()
     c[2].metric("Gap to the bookmakers", f"{abs(gap):.3f}",
-                delta="bookmakers ahead" if gap > 0 else "model ahead", delta_color="off",
+                delta="Bookmakers ahead" if gap > 0 else "Model ahead", delta_color="off",
                 help=f"Difference in log loss on the {len(both)} matches with odds. Beating bookmakers is very "
                      "hard; a small gap means the model prices matches almost as well as the market.")
     best = xg_res[xg_res.model.str.startswith("Shared features (logistic)")].iloc[0]
@@ -401,8 +417,8 @@ def forecasts() -> None:
             p=("p", "mean"), hit=("hit", "mean"), n=("hit", "size"))
         fig = go.Figure()
         fig.add_trace(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", line=dict(color=GREY, dash="dot"),
-                                 name="perfect"))
-        fig.add_trace(go.Scatter(x=cal.p, y=cal.hit, mode="markers+lines", name="our forecasts",
+                                 name="Perfect"))
+        fig.add_trace(go.Scatter(x=cal.p, y=cal.hit, mode="markers+lines", name="Our forecasts",
                                  marker=dict(size=np.clip(cal.n / cal.n.max() * 30, 8, 30), color=GOLD),
                                  line=dict(color=GOLD), text=[f"{n} outcomes" for n in cal.n],
                                  hovertemplate="said %{x:.0%} · happened %{y:.0%}<br>%{text}<extra></extra>"))
@@ -433,7 +449,7 @@ def forecasts() -> None:
         st.dataframe(show[["date", "league", "match", "p_home", "p_draw", "p_away", "top_score"]], hide_index=True,
                      width="stretch", column_config={
                          "date": st.column_config.DateColumn("Date", format="ddd D MMM"),
-                         "league": "Competition", "match": "Match", "top_score": "Likeliest score",
+                         "league": "Competition", "match": "Match", "top_score": "Predicted score",
                          **{c: st.column_config.ProgressColumn(n, format="%.0f%%", min_value=0, max_value=100)
                             for c, n in (("p_home", "Home win"), ("p_draw", "Draw"), ("p_away", "Away win"))}})
 
@@ -584,9 +600,9 @@ def league_stats_page() -> None:
         for team, s_ in d.iterrows():
             fig.add_trace(go.Scatter(x=[s_.away, s_.home], y=[team, team], mode="lines",
                                      line=dict(color=LINE, width=3), showlegend=False, hoverinfo="skip"))
-        fig.add_trace(go.Scatter(x=d.home, y=d.index, mode="markers", name="at home",
+        fig.add_trace(go.Scatter(x=d.home, y=d.index, mode="markers", name="At home",
                                  marker=dict(size=12, color=BLUE)))
-        fig.add_trace(go.Scatter(x=d.away, y=d.index, mode="markers", name="away", marker=dict(size=12, color=ORANGE)))
+        fig.add_trace(go.Scatter(x=d.away, y=d.index, mode="markers", name="Away", marker=dict(size=12, color=ORANGE)))
         fig.update_xaxes(range=[-0.1, 3.1], title="Points per game")
         chart(layout(fig, 560))
 
@@ -605,10 +621,10 @@ def league_stats_page() -> None:
         st.caption("Points won from behind at half-time, and points thrown away from half-time leads.")
         hh = h.sort_values("comeback - collapse")
         fig = go.Figure()
-        fig.add_trace(go.Bar(y=hh.index, x=hh["points from losing at HT"], orientation="h", name="won from behind",
+        fig.add_trace(go.Bar(y=hh.index, x=hh["points from losing at HT"], orientation="h", name="Won from behind",
                              marker_color=BLUE))
         fig.add_trace(go.Bar(y=hh.index, x=-hh["points dropped from winning at HT"], orientation="h",
-                             name="thrown away", marker_color=ORANGE,
+                             name="Thrown away", marker_color=ORANGE,
                              customdata=hh["points dropped from winning at HT"],
                              hovertemplate="%{y}: %{customdata} points thrown away<extra></extra>"))
         fig.update_layout(barmode="relative")
@@ -719,8 +735,8 @@ def teams_page() -> None:
     t = tm.timing(goals, team)
     if t is not None and t.to_numpy().sum():
         fig = go.Figure()
-        fig.add_trace(go.Bar(x=t.index, y=t.scored, name="scored", marker_color=BLUE))
-        fig.add_trace(go.Bar(x=t.index, y=t.conceded, name="conceded", marker_color=ORANGE))
+        fig.add_trace(go.Bar(x=t.index, y=t.scored, name="Scored", marker_color=BLUE))
+        fig.add_trace(go.Bar(x=t.index, y=t.conceded, name="Conceded", marker_color=ORANGE))
         fig.update_layout(barmode="group")
         fig.update_xaxes(title="Minute of the goal")
         fig.update_yaxes(title="Goals")
@@ -733,10 +749,10 @@ def teams_page() -> None:
         h = tm.halves(m)
         if h:
             fig = go.Figure()
-            fig.add_trace(go.Bar(x=["1st half", "2nd half"], y=[h["scored_1st"], h["scored_2nd"]], name="scored",
+            fig.add_trace(go.Bar(x=["1st half", "2nd half"], y=[h["scored_1st"], h["scored_2nd"]], name="Scored",
                                  marker_color=BLUE))
             fig.add_trace(go.Bar(x=["1st half", "2nd half"], y=[h["conceded_1st"], h["conceded_2nd"]],
-                                 name="conceded", marker_color=ORANGE))
+                                 name="Conceded", marker_color=ORANGE))
             fig.update_layout(barmode="group")
             chart(layout(fig, 340))
             st.caption(f"Led at half-time {h['led_at_ht']} times and won {h['led_at_ht_and_won']} of them. "
@@ -761,9 +777,9 @@ def teams_page() -> None:
         fig.add_trace(go.Bar(x=lab, y=x.xg_for, name="xG for", marker_color=BLUE))
         fig.add_trace(go.Bar(x=lab, y=-x.xg_against, name="xG against", marker_color=ORANGE,
                              customdata=x.xg_against, hovertemplate="%{customdata:.2f}<extra>xG against</extra>"))
-        fig.add_trace(go.Scatter(x=lab, y=x.goals_for, mode="markers", name="goals scored",
+        fig.add_trace(go.Scatter(x=lab, y=x.goals_for, mode="markers", name="Goals scored",
                                  marker=dict(color=GOLD, size=10, symbol="diamond")))
-        fig.add_trace(go.Scatter(x=lab, y=-x.goals_against, mode="markers", name="goals conceded",
+        fig.add_trace(go.Scatter(x=lab, y=-x.goals_against, mode="markers", name="Goals conceded",
                                  marker=dict(color="white", size=9, symbol="diamond")))
         fig.update_layout(barmode="relative")
         fig.update_yaxes(title="above 0: for · below 0: against")
@@ -816,7 +832,7 @@ def teams_page() -> None:
                                     "xa": st.column_config.NumberColumn("xA", format="%.1f")})
 
     st.markdown("##### Every match")
-    show = m.assign(where=m.venue.map({"home": "home", "away": "away"}),
+    show = m.assign(where=m.venue.map({"home": "Home", "away": "Away"}),
                     score=m.gf.astype(str) + "–" + m.ga.astype(str))
     cols = ["date", "where", "opponent", "result", "score"]
     if m.ht_gf.notna().any():
@@ -847,7 +863,7 @@ def teams_page() -> None:
                 win, draw, lose = (q.p_home, q.p_draw, q.p_away) if home else (q.p_away, q.p_draw, q.p_home)
                 st.markdown(f"**[{'vs' if home else 'at'} {q.away_team if home else q.home_team}]"
                             f"(preview?match={q.match_id})** · {pd.Timestamp(q.date):%a %d %b}  \n"
-                            f"win {win:.0%} · draw {draw:.0%} · lose {lose:.0%}")
+                            f"Win {win:.0%} · Draw {draw:.0%} · Lose {lose:.0%}")
         with right:
             st.markdown("##### Season outlook")
             if sm.empty:
@@ -999,7 +1015,7 @@ def preview_page() -> None:
     if pd.notna(q.get("xg_home")):
         c[0].metric("Expected goals", f"{q.xg_home:.1f} – {q.xg_away:.1f}", help="Goals our model expects each side to score.")
     if isinstance(q.top_score, str):
-        c[1].metric("Likeliest score", q.top_score,
+        c[1].metric("Predicted score", q.top_score,
                     help=f"{q.top_score_p:.0%} chance" if pd.notna(q.get("top_score_p")) else None)
     if pd.notna(q.get("p_over25")):
         c[2].metric("Over 2.5 goals", f"{q.p_over25:.0%}")
@@ -1084,6 +1100,25 @@ def injury_list(rows: pd.DataFrame) -> str:
     return "".join(lines)
 
 
+def missing_strip(d: pd.DataFrame, order: list[str]) -> str:
+    """One row per club: crest, name, a dot per missing player (filled = out, ring = doubtful), counts."""
+    from html import escape
+    rows = []
+    for team in order:
+        t = d[d.team == team].sort_values("minutes", ascending=False)
+        dots = "".join(
+            f"<span class='dot {r.kind}' title='{escape(str(r.player))}: "
+            f"{escape(r.news) if isinstance(r.news, str) and r.news else ('out' if r.kind == 'out' else 'doubtful')}'>"
+            f"</span>" for r in t.sort_values("kind", key=lambda k: k.map({"out": 0, "doubt": 1})).itertuples())
+        n_out, n_doubt = int((t.kind == "out").sum()), int((t.kind == "doubt").sum())
+        counts = f"<b>{n_out}</b> out" + (f" · <b>{n_doubt}</b> doubtful" if n_doubt else "")
+        rows.append(f"<div class='mrow'><div class='mteam'>{crest(team, 22)}<span>{escape(team)}</span></div>"
+                    f"<div class='mdots'>{dots}</div><div class='mnum'>{counts}</div></div>")
+    legend = (f"<div class='mlegend'><span class='dot out'></span> Out <span class='dot doubt'></span> Doubtful"
+              f"<span class='mhint' style='color:{GREY}'>Hover a dot for the player and the reason</span></div>")
+    return f"<div class='missing'>{legend}{''.join(rows)}</div>"
+
+
 def injuries_page() -> None:
     st.title("Injuries")
     inj = injuries()
@@ -1091,26 +1126,24 @@ def injuries_page() -> None:
     if not have:
         st.info("Injury news appears here after the bot's next morning run.")
         return
-    league = st.segmented_control("League", have, default=have[0], format_func=lambda l: INJURY_LEAGUES[l],
+    league = st.segmented_control("League", have, default=param("league", have), format_func=lambda l: INJURY_LEAGUES[l],
                                   key="inj_league") or have[0]
+    set_params(league=league)
     d = inj[inj.league == league]
     counts = d.groupby("team").kind.value_counts().unstack(fill_value=0).reindex(columns=["out", "doubt"],
                                                                                     fill_value=0)
-    counts = counts.sort_values(["out", "doubt"], ascending=False)
-    fig = go.Figure()
-    fig.add_trace(go.Bar(y=counts.index[::-1], x=counts.out[::-1], orientation="h", name="out", marker_color=ORANGE))
-    fig.add_trace(go.Bar(y=counts.index[::-1], x=counts.doubt[::-1], orientation="h", name="doubtful",
-                         marker_color=GOLD))
-    fig.update_layout(barmode="stack")
-    fig.update_xaxes(title="Players", dtick=1)
-    st.markdown("##### Who's missing the most")
-    chart(layout(fig, 30 * len(counts) + 120))
+    counts = counts.assign(total=counts.out + counts.doubt).sort_values(["out", "total"], ascending=False)
+
     st.markdown("##### Every club")
     cols = st.columns(2)
     for i, team in enumerate(counts.index):
         with cols[i % 2]:
-            st.markdown(f"<div class='stat'><div class='v' style='color:{CHALK};font-size:1.5rem'>{team}</div>"
+            st.markdown(f"<div class='stat'><div class='v' style='color:{CHALK};font-size:1.5rem;display:flex;"
+                        f"align-items:center;gap:.5rem'>{crest(team, 28)}{team}</div>"
                         f"{injury_list(d[d.team == team])}</div>", unsafe_allow_html=True)
+
+    st.markdown("##### Who's missing the most")
+    st.markdown(missing_strip(d, list(counts.index)), unsafe_allow_html=True)
     src = "the official Fantasy Premier League feed" if league == "EPL" else "API-Football"
     st.caption(f"Injuries and suspensions from {src}, updated {d.fetched_at.max():%d %b %H:%M} UTC. "
                "Clubs not listed have nobody reported out or doubtful.")
@@ -1263,12 +1296,12 @@ def power_page() -> None:
         w, dr, l = neutral_forecast(gap, oc)
         st.markdown(
             f"<div class='board' style='padding:.2rem 0'><div class='fixture'>"
-            f"<div class='team home'>{a}<span class='meta'>rating {ra:.0f}</span></div>"
+            f"<div class='team home'>{a}<span class='meta'>Rating {ra:.0f}</span></div>"
             f"<div class='mid'><div class='bar'><div style='width:{w:.1%};background:{BLUE}'></div>"
             f"<div style='width:{dr:.1%};background:{GREY}'></div><div style='width:{l:.1%};background:{ORANGE}'></div>"
-            f"</div><div class='nums'><span><b>{w:.0%}</b></span><span>draw <b>{dr:.0%}</b></span>"
+            f"</div><div class='nums'><span><b>{w:.0%}</b></span><span>Draw <b>{dr:.0%}</b></span>"
             f"<span><b>{l:.0%}</b></span></div></div>"
-            f"<div class='team'>{b}<span class='meta'>rating {rb:.0f}</span></div></div></div>",
+            f"<div class='team'>{b}<span class='meta'>Rating {rb:.0f}</span></div></div></div>",
             unsafe_allow_html=True)
         st.caption("From the same model as our Champions League forecasts, which is scored in public on the "
                    "Track record page.")
