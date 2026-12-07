@@ -12,3 +12,5 @@ pillow>=10.0
 fonttools>=4.40
 arabic-reshaper>=3.0   # only used if Pillow lacks raqm
 python-bidi>=0.4       # only used if Pillow lacks raqm
+streamlit>=1.40
+plotly>=5.20

@@ -7,3 +7,4 @@ __pycache__/
 reports/cards/
 .env*
 reports/match_reports/
+reports/lebanon/

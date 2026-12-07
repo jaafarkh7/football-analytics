@@ -1,0 +1,68 @@
+# Lebanese Premier League 2026/27: one line per match, then run
+#     python -m fa.lebanon.data load 2026
+# Loading again is safe: matches already stored are replaced, not doubled.
+#
+#   date       | home  score  away             | half-time | home scorers          | away scorers
+#   2026-12-06 | Al Ahed 2-1 Nejmeh            | 1-0       | Haidar 23, Haidar 67p | Choka 80
+#
+# Only the date and the result are required; leave a part out if you don't have it:
+#   2026-12-07 | Safa 0-0 Tripoli
+# p = penalty, og = own goal (put it with the team it counted FOR). 90+3 is fine.
+# Write each team exactly the same way every time.
+
+# Three opening-round results, worked out from the table (goals for and against match exactly).
+# Date and which side was at home are NOT confirmed: please check and correct.
+2026-10-04 | Nejmeh 2-0 Akhaa Ahli Aley
+2026-10-04 | Al Ansar 2-1 Sagesse
+2026-10-04 | Tadamon Sour 1-0 Shabab Al Sahel
+
+# From Futbol24, checked against its table on 7 Dec 2026 (no half-times or scorers yet).
+2026-10-08 | Safa 2-1 Riyadi Abbasiyah
+2026-10-09 | Tripoli 1-1 Al Ahed
+2026-10-09 | Jwaya 3-0 Al Mabarra
+2026-10-12 | Shabab Al Sahel 0-3 Safa
+2026-10-12 | Nejmeh 3-3 Tadamon Sour
+2026-10-13 | Tripoli 2-0 Akhaa Ahli Aley
+2026-10-13 | Jwaya 3-0 Sagesse
+2026-10-13 | Al Ahed 1-0 Al Mabarra
+2026-10-17 | Tadamon Sour 4-1 Akhaa Ahli Aley
+2026-10-17 | Sagesse 1-1 Al Ahed
+2026-10-18 | Al Mabarra 0-3 Tripoli
+2026-10-18 | Riyadi Abbasiyah 1-2 Jwaya
+2026-10-23 | Tripoli 1-2 Tadamon Sour
+2026-10-23 | Al Ahed 1-0 Riyadi Abbasiyah
+2026-10-24 | Akhaa Ahli Aley 1-2 Safa
+2026-10-24 | Jwaya 2-0 Shabab Al Sahel
+2026-10-24 | Sagesse 0-1 Al Mabarra
+2026-10-30 | Tadamon Sour 0-2 Safa
+2026-10-30 | Shabab Al Sahel 0-0 Al Ahed
+2026-10-31 | Akhaa Ahli Aley 1-1 Al Ansar
+2026-10-31 | Sagesse 2-1 Tripoli
+2026-11-01 | Al Mabarra 1-1 Riyadi Abbasiyah
+2026-11-01 | Jwaya 0-0 Nejmeh
+2026-11-06 | Riyadi Abbasiyah 0-0 Sagesse
+2026-11-07 | Al Mabarra 0-1 Shabab Al Sahel
+2026-11-07 | Akhaa Ahli Aley 1-0 Jwaya
+2026-11-07 | Safa 4-0 Tripoli
+2026-11-08 | Tadamon Sour 3-4 Al Ansar
+2026-11-08 | Al Ahed 0-2 Nejmeh
+2026-11-20 | Sagesse 1-1 Shabab Al Sahel
+2026-11-21 | Nejmeh 1-0 Al Mabarra
+2026-11-21 | Akhaa Ahli Aley 0-1 Al Ahed
+2026-11-21 | Safa 1-1 Al Ansar
+2026-11-22 | Tripoli 0-0 Riyadi Abbasiyah
+2026-11-22 | Tadamon Sour 0-5 Jwaya
+2026-11-25 | Shabab Al Sahel 0-1 Al Ansar
+2026-11-25 | Safa 0-1 Nejmeh
+2026-11-27 | Tadamon Sour 2-1 Al Ahed
+2026-11-28 | Al Mabarra 2-0 Akhaa Ahli Aley
+2026-11-29 | Nejmeh 1-1 Sagesse
+2026-11-29 | Riyadi Abbasiyah 1-1 Shabab Al Sahel
+2026-11-29 | Jwaya 2-4 Safa
+2026-11-29 | Al Ansar 5-1 Tripoli
+2026-12-03 | Shabab Al Sahel 2-1 Tripoli
+2026-12-03 | Nejmeh 4-1 Riyadi Abbasiyah
+2026-12-03 | Al Ansar 1-0 Jwaya
+2026-12-04 | Al Mabarra 0-1 Tadamon Sour
+2026-12-04 | Al Ahed 2-2 Safa
+2026-12-05 | Sagesse 0-0 Akhaa Ahli Aley

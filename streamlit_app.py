@@ -1,0 +1,359 @@
+"""Pitch Analytic: the project as an interactive dashboard.
+
+    streamlit run streamlit_app.py
+
+Reads only what the repository already holds (records/, reports/, assets/), so the hosted
+copy updates itself every time the daily bot commits.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+
+GOLD, BLUE, ORANGE, GREEN, GREY = "#e9ff5c", "#7cc4ff", "#ff7a59", "#5fd08a", "#9aa1a9"
+BG, PANEL, LINE = "#0b0f14", "#121a23", "#2a3440"
+LEAGUES = {"EPL": "Premier League", "LALIGA": "La Liga", "SERIEA": "Serie A", "BUNDESLIGA": "Bundesliga",
+           "LIGUE1": "Ligue 1", "UCL": "Champions League"}
+TELEGRAM = "https://t.me/pitchanalytic"
+GITHUB = "https://github.com/jaafarkh7/football-analytics"
+
+st.set_page_config(page_title="Pitch Analytic", page_icon="⚽", layout="wide")
+
+
+def layout(fig: go.Figure, height: int = 460) -> go.Figure:
+    fig.update_layout(height=height, paper_bgcolor=BG, plot_bgcolor=BG, font=dict(color="#f2f2ee"),
+                      margin=dict(l=10, r=10, t=40, b=10), legend=dict(orientation="h", y=1.08))
+    fig.update_xaxes(gridcolor=LINE, zerolinecolor=LINE)
+    fig.update_yaxes(gridcolor=LINE, zerolinecolor=LINE)
+    return fig
+
+
+# ---------------- data ----------------
+
+@st.cache_data(ttl=3600)
+def track_record() -> pd.DataFrame:
+    t = pd.read_csv(ROOT / "reports" / "track_record_matches.csv", parse_dates=["date"])
+    probs = t[["p_home", "p_draw", "p_away"]].to_numpy()
+    idx = t.result.map({"H": 0, "D": 1, "A": 2}).to_numpy()
+    t["p_actual"] = probs[np.arange(len(t)), idx]
+    t["log_loss"] = -np.log(np.clip(t.p_actual, 1e-9, 1))
+    t["right"] = probs.argmax(axis=1) == idx
+    m = t[["market_home", "market_draw", "market_away"]].to_numpy(dtype=float)
+    t["market_log_loss"] = -np.log(np.clip(m[np.arange(len(t)), idx], 1e-9, 1))
+    return t.sort_values("date")
+
+
+@st.cache_data(ttl=3600)
+def upcoming() -> pd.DataFrame:
+    f = pd.read_csv(ROOT / "records" / "forecasts.csv", parse_dates=["date"])
+    f = f.sort_values("created_at").drop_duplicates("match_id", keep="last")
+    today = pd.Timestamp.now(tz="Asia/Beirut").normalize().tz_localize(None)
+    return f[f.date >= today].sort_values(["date", "league"])
+
+
+@st.cache_data(ttl=3600)
+def season_sims() -> pd.DataFrame:
+    s = pd.read_csv(ROOT / "records" / "season_sims.csv")
+    latest = s.groupby("league").as_of.transform("max")
+    return s[s.as_of == latest]
+
+
+@st.cache_resource
+def xg_model():
+    from fa.models import xg_lite
+    shots = xg_lite.load_training()
+    out = xg_lite.fit(shots)
+    return xg_lite.load_model(), out["results"], out["best"], shots
+
+
+# ---------------- pages ----------------
+
+def home() -> None:
+    st.title("Pitch Analytic")
+    st.markdown("Football analytics built from scratch: match forecasts that are saved before kickoff and "
+                "scored in public, an expected-goals model trained on 32,000 shots, and numbers on a league "
+                "nobody else covers, the Lebanese Premier League.")
+    t = track_record()
+    clubs = t[t.model == "blend_v1"]
+    both = t.dropna(subset=["market_home"])
+    xg_res = xg_model()[1]
+    c = st.columns(4)
+    c[0].metric("Forecasts scored", f"{len(t)}", help="Saved before kickoff, scored after full time.")
+    c[1].metric("Results called right", f"{t.right.mean():.0%}", help="The most likely outcome happened.")
+    gap = both.log_loss.mean() - both.market_log_loss.mean()
+    c[2].metric("Gap to the bookmakers", f"{abs(gap):.3f}",
+                delta="bookmakers ahead" if gap > 0 else "model ahead", delta_color="off",
+                help=f"Difference in log loss on the {len(both)} matches with odds. Beating bookmakers is very "
+                     "hard; a small gap means the model prices matches almost as well as the market.")
+    best = xg_res[xg_res.model.str.startswith("Shared features (logistic)")].iloc[0]
+    c[3].metric("xG model AUC (test)", f"{best['test AUC']:.3f}",
+                help="How well it ranks good chances above bad ones on the 2022 World Cup and Euro 2024. "
+                     "StatsBomb's own model: 0.804.")
+    st.markdown("#### What's inside")
+    st.markdown(
+        "- **Forecasts & track record**: every prediction, how it did, and how it compares with the market.\n"
+        "- **xG model**: pick a spot on the pitch and see what a shot from there is worth.\n"
+        "- **Lebanese league**: attack, defence, clean sheets and home form for the 2026/27 season.\n"
+        "- **Season simulations**: title, top-four and relegation chances from 10,000 simulated seasons.")
+    st.markdown(f"Daily posts on [Telegram]({TELEGRAM}) · code and methods on [GitHub]({GITHUB}). "
+                "Analysis, not betting advice.")
+    st.caption(f"Track record from {clubs.date.min():%d %b %Y} to {t.date.max():%d %b %Y}. "
+               "The data on this site updates itself after each daily run.")
+
+
+def forecasts() -> None:
+    st.title("Forecasts & track record")
+    t = track_record()
+    st.markdown("Every forecast is committed to GitHub **before kickoff** and scored after full time. "
+                "Nothing is removed afterwards.")
+    leagues = ["All"] + [l for l in LEAGUES if l in set(t.league)]
+    pick = st.segmented_control("Competition", leagues, default="All", format_func=lambda l: LEAGUES.get(l, l))
+    d = t if pick in (None, "All") else t[t.league == pick]
+    if d.empty:
+        st.info("No scored matches yet.")
+        return
+    c = st.columns(3)
+    c[0].metric("Matches scored", len(d))
+    c[1].metric("Results called right", f"{d.right.mean():.0%}")
+    c[2].metric("Log loss (lower is better)", f"{d.log_loss.mean():.3f}", help="Guessing 1/3 each scores 1.099.",
+                delta=f"{d.log_loss.mean() - np.log(3):+.3f} vs guessing", delta_color="inverse")
+
+    left, right = st.columns(2)
+    with left:
+        st.markdown("##### Running log loss: us, the market, guessing")
+        d = d.reset_index(drop=True)
+        fig = go.Figure()
+        odds = d[d.market_home.notna()].reset_index(drop=True)
+        fig.add_trace(go.Scatter(x=d.index + 1, y=d.log_loss.expanding().mean(), name="Our model, all matches",
+                                 line=dict(color=GOLD, width=3)))
+        if len(odds):
+            fig.add_trace(go.Scatter(x=odds.index + 1, y=odds.log_loss.expanding().mean(),
+                                     name="Our model, matches with odds", line=dict(color=GOLD, width=1.5, dash="dot")))
+            fig.add_trace(go.Scatter(x=odds.index + 1, y=odds.market_log_loss.expanding().mean(),
+                                     name="Betting market", line=dict(color=BLUE, width=2)))
+        fig.add_hline(y=np.log(3), line=dict(color=GREY, dash="dot"), annotation_text="guessing 1/3 each")
+        fig.update_xaxes(title="Matches scored", range=[10, len(d) + 2])
+        fig.update_yaxes(title="Average log loss (lower is better)", range=[0.75, 1.15])
+        st.plotly_chart(layout(fig), width="stretch")
+    with right:
+        st.markdown("##### Calibration: when we say 60%, does it happen 60% of the time?")
+        probs = d[["p_home", "p_draw", "p_away"]].to_numpy().ravel()
+        hit = np.stack([d.result == "H", d.result == "D", d.result == "A"], axis=1).ravel()
+        bins = pd.cut(probs, [0, .15, .25, .35, .45, .55, .7, 1])
+        cal = pd.DataFrame({"p": probs, "hit": hit, "bin": bins}).groupby("bin", observed=True).agg(
+            p=("p", "mean"), hit=("hit", "mean"), n=("hit", "size"))
+        fig = go.Figure()
+        fig.add_trace(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", line=dict(color=GREY, dash="dot"),
+                                 name="perfect"))
+        fig.add_trace(go.Scatter(x=cal.p, y=cal.hit, mode="markers+lines", name="our forecasts",
+                                 marker=dict(size=np.clip(cal.n / cal.n.max() * 30, 8, 30), color=GOLD),
+                                 line=dict(color=GOLD), text=[f"{n} outcomes" for n in cal.n],
+                                 hovertemplate="said %{x:.0%} · happened %{y:.0%}<br>%{text}<extra></extra>"))
+        fig.update_xaxes(title="Forecast probability", tickformat=".0%", range=[0, 1])
+        fig.update_yaxes(title="How often it happened", tickformat=".0%", range=[0, 1])
+        st.plotly_chart(layout(fig), width="stretch")
+
+    st.markdown("##### By competition")
+    by = t.groupby("league").agg(matches=("log_loss", "size"), log_loss=("log_loss", "mean"),
+                                 right=("right", "mean")).sort_values("log_loss")
+    by.index = by.index.map(lambda l: LEAGUES.get(l, l))
+    by["right"] *= 100
+    st.dataframe(by, column_config={
+        "matches": "Matches", "log_loss": st.column_config.NumberColumn("Log loss", format="%.3f"),
+        "right": st.column_config.ProgressColumn("Results right", format="%.0f%%", min_value=0, max_value=100)},
+        width="stretch")
+
+    st.markdown("##### Upcoming forecasts")
+    u = upcoming()
+    if pick not in (None, "All"):
+        u = u[u.league == pick]
+    if u.empty:
+        st.info("No upcoming forecasts saved yet.")
+    else:
+        show = u.assign(match=u.home_team + " vs " + u.away_team,
+                        league=u.league.map(lambda l: LEAGUES.get(l, l)),
+                        p_home=u.p_home * 100, p_draw=u.p_draw * 100, p_away=u.p_away * 100)
+        st.dataframe(show[["date", "league", "match", "p_home", "p_draw", "p_away", "top_score"]], hide_index=True,
+                     width="stretch", column_config={
+                         "date": st.column_config.DateColumn("Date", format="ddd D MMM"),
+                         "league": "Competition", "match": "Match", "top_score": "Likeliest score",
+                         **{c: st.column_config.ProgressColumn(n, format="%.0f%%", min_value=0, max_value=100)
+                            for c, n in (("p_home", "Home win"), ("p_draw", "Draw"), ("p_away", "Away win"))}})
+
+
+def xg_page() -> None:
+    st.title("Expected goals (xG)")
+    model, res, best, shots = xg_model()
+    st.markdown("xG is the chance that a shot becomes a goal. This model learned it from **32,000 shots** "
+                "in StatsBomb's free data, then was tested once on the 2022 World Cup and Euro 2024. "
+                "Move the shot around the pitch:")
+    left, right = st.columns([3, 2])
+    with right:
+        dist_y = st.slider("Distance from goal line (yards)", 1.0, 40.0, 11.0, 0.5)
+        across = st.slider("Across the pitch (yards from the centre, + = right)", -30.0, 30.0, 0.0, 0.5)
+        body = st.segmented_control("Body part", ["Foot", "Head", "Other"], default="Foot")
+        situation = st.selectbox("Situation", ["OpenPlay", "FromCorner", "SetPiece", "DirectFreekick", "Penalty"],
+                                 format_func=lambda s: {"OpenPlay": "Open play", "FromCorner": "After a corner",
+                                                        "SetPiece": "After a free kick",
+                                                        "DirectFreekick": "Direct free kick",
+                                                        "Penalty": "Penalty"}[s])
+        last = st.selectbox("What came before", ["Pass", "Cross", "Throughball", "TakeOn", "None"],
+                            format_func=lambda a: {"Pass": "A pass", "Cross": "A cross", "Throughball":
+                                                   "A through ball", "TakeOn": "A dribble",
+                                                   "None": "Nothing (rebound, loose ball...)"}[a])
+    from fa.events.statsbomb import angle, distance
+    x, y = 120 - dist_y, 40 + across
+    if situation == "Penalty":
+        x, y = 108.0, 40.0
+    shot = pd.DataFrame([{"x": x, "y": y, "distance": distance(x, y), "angle": angle(x, y), "body": body or "Foot",
+                          "situation": situation, "last_action": last}])
+    p = float(model.predict(shot)[0])
+
+    # xG over the attacking half for these settings
+    gx, gy = np.linspace(80, 119.5, 80), np.linspace(0.5, 79.5, 80)
+    X, Y = np.meshgrid(gx, gy)
+    grid = pd.DataFrame({"x": X.ravel(), "y": Y.ravel()})
+    grid["distance"] = [distance(a, b) for a, b in zip(grid.x, grid.y)]
+    grid["angle"] = [angle(a, b) for a, b in zip(grid.x, grid.y)]
+    grid = grid.assign(body=body or "Foot", situation="OpenPlay" if situation == "Penalty" else situation,
+                       last_action=last)
+    Z = model.predict(grid).reshape(X.shape)
+    with left:
+        # goal at the top: across the pitch on x, distance from the goal line on y
+        fig = go.Figure(go.Heatmap(x=gy, y=120 - gx, z=Z.T, zmin=0, zmax=0.6,
+                                   colorscale=[[0, PANEL], [0.15, "#264653"], [0.4, BLUE], [1, GOLD]],
+                                   colorbar=dict(title="xG", tickformat=".0%"),
+                                   hovertemplate="xG %{z:.0%}<extra></extra>"))
+        for a, b, c_, d_ in ((18, 62, 0, 18), (30, 50, 0, 6)):          # penalty box, six-yard box
+            fig.add_shape(type="rect", x0=a, x1=b, y0=c_, y1=d_, line=dict(color="white", width=1.5))
+        fig.add_shape(type="line", x0=36, x1=44, y0=0, y1=0, line=dict(color=GOLD, width=6))
+        fig.add_trace(go.Scatter(x=[40], y=[12], mode="markers", marker=dict(color="white", size=5),
+                                 hoverinfo="skip", showlegend=False))
+        fig.add_trace(go.Scatter(x=[y], y=[120 - x], mode="markers", showlegend=False,
+                                 marker=dict(size=22, color=ORANGE, line=dict(color="white", width=2)),
+                                 hovertemplate=f"this shot: {p:.0%}<extra></extra>"))
+        fig.update_xaxes(range=[0, 80], visible=False)
+        fig.update_yaxes(range=[40, 0], visible=False, scaleanchor="x")
+        st.plotly_chart(layout(fig, 560), width="stretch")
+    with right:
+        st.metric("xG of this shot", f"{p:.2f}", help="Scored about this often by shots like it.")
+        st.caption(f"Roughly **1 in {max(1, round(1 / p))}** shots like this go in." if p > 0 else "")
+
+    st.markdown("##### How good is it?")
+    show = res.copy()
+    show["model"] = show.model.str.replace("Shared features", "Our model")
+    st.dataframe(show[["model", "test log loss", "test Brier", "test AUC"]], hide_index=True, width="stretch",
+                 column_config={"model": "Model",
+                                "test log loss": st.column_config.NumberColumn("Test log loss ↓", format="%.4f"),
+                                "test Brier": st.column_config.NumberColumn("Test Brier ↓", format="%.4f"),
+                                "test AUC": st.column_config.NumberColumn("Test AUC", format="%.3f")})
+    st.caption(f"Chosen on validation data before the test: {best.replace('Shared features', 'our model')}. "
+               "StatsBomb's own xG also sees where the goalkeeper and defenders were, which ours doesn't. "
+               "Data: StatsBomb open data.")
+
+
+def lebanon_page() -> None:
+    from fa.lebanon import stats
+    from fa.lebanon.data import load_events, load_results
+    st.title("Lebanese Premier League")
+    r_all = load_results()
+    if r_all.empty:
+        st.info("No Lebanese results stored yet.")
+        return
+    seasons = sorted(r_all.season.unique(), reverse=True)
+    season = st.selectbox("Season", seasons, format_func=lambda s: f"{s}/{str(s + 1)[2:]}")
+    r, e = load_results(season), load_events(season)
+    summ = stats.league_summary(r)
+    c = st.columns(4)
+    c[0].metric("Matches", summ["matches"])
+    c[1].metric("Goals per match", f"{summ['goals per match']:.2f}")
+    c[2].metric("Home wins", f"{summ['home wins %']:.0f}%")
+    c[3].metric("Draws", f"{summ['draws %']:.0f}%")
+
+    t = stats.table(r)
+    st.markdown("##### Table")
+    form = t.form.map(lambda f: " ".join({"W": "🟢", "D": "⚪", "L": "🔴"}[c] for c in f))
+    st.dataframe(t[["P", "W", "D", "L", "GF", "GA", "GD", "Pts"]].assign(**{"Last 5": form}).rename_axis("Team"),
+                 width="stretch", height=35 * (len(t) + 1) + 3)
+
+    a = stats.attack_defence(r)
+    left, right = st.columns(2)
+    with left:
+        st.markdown("##### Attack vs defence")
+        fig = go.Figure(go.Scatter(x=a["GF/G"], y=a["GA/G"], mode="markers+text", text=a.index,
+                                   textposition="top center", marker=dict(size=14, color=GOLD),
+                                   hovertemplate="%{text}<br>scored %{x:.2f} · conceded %{y:.2f} per game"
+                                                 "<extra></extra>"))
+        fig.add_vline(x=a["GF/G"].mean(), line=dict(color=LINE))
+        fig.add_hline(y=a["GA/G"].mean(), line=dict(color=LINE))
+        fig.update_xaxes(title="Goals scored per game")
+        fig.update_yaxes(title="Goals conceded per game (fewer = higher)", autorange="reversed")
+        st.plotly_chart(layout(fig, 520), width="stretch")
+    with right:
+        st.markdown("##### Home vs away (points per game)")
+        hm, aw = stats.table(r, "home").PPG, stats.table(r, "away").PPG
+        d = pd.DataFrame({"home": hm, "away": aw}).reindex(t.index).fillna(0)[::-1]
+        fig = go.Figure()
+        for team, s in d.iterrows():
+            fig.add_trace(go.Scatter(x=[s.away, s.home], y=[team, team], mode="lines",
+                                     line=dict(color=LINE, width=3), showlegend=False, hoverinfo="skip"))
+        fig.add_trace(go.Scatter(x=d.home, y=d.index, mode="markers", name="at home",
+                                 marker=dict(size=13, color=BLUE)))
+        fig.add_trace(go.Scatter(x=d.away, y=d.index, mode="markers", name="away", marker=dict(size=13, color=ORANGE)))
+        fig.update_xaxes(range=[-0.1, 3.1], title="Points per game")
+        st.plotly_chart(layout(fig, 520), width="stretch")
+
+    st.markdown("##### Clean sheets, blanks and goals in games")
+    st.dataframe(a[["P", "GF/G", "GA/G", "clean sheets", "failed to score", "both scored %", "3+ goals %"]]
+                 .rename_axis("Team"), width="stretch", height=35 * (len(a) + 1) + 3, column_config={
+                     "clean sheets": "Clean sheets", "failed to score": "Failed to score",
+                     "GF/G": st.column_config.NumberColumn("Scored / game", format="%.2f"),
+                     "GA/G": st.column_config.NumberColumn("Conceded / game", format="%.2f"),
+                     "both scored %": st.column_config.NumberColumn("Both scored", format="%.0f%%"),
+                     "3+ goals %": st.column_config.NumberColumn("3+ goals", format="%.0f%%")})
+    sc = stats.top_scorers(e, r)
+    if len(sc):
+        st.markdown("##### Top scorers")
+        st.dataframe(sc, hide_index=True, width="stretch")
+    st.caption("Data: league results (typed in and checked against the official table). "
+               "No forecasts here, just what happened.")
+
+
+def sims_page() -> None:
+    st.title("Season simulations")
+    s = season_sims()
+    leagues = [l for l in LEAGUES if l in set(s.league)]
+    pick = st.segmented_control("League", leagues, default=leagues[0], format_func=lambda l: LEAGUES[l])
+    d = s[s.league == (pick or leagues[0])].sort_values("exp_points", ascending=False).copy()
+    for c in ("p_title", "p_top4", "p_relegation"):
+        d[c] = d[c] * 100
+    st.markdown(f"The rest of the season played out **10,000 times** with our match model, as of "
+                f"{pd.Timestamp(d.as_of.iloc[0]):%d %b %Y}.")
+    st.dataframe(d[["team", "played", "points", "exp_points", "p_title", "p_top4", "p_relegation"]],
+                 hide_index=True, width="stretch", height=740, column_config={
+                     "team": "Team", "played": "Played", "points": "Points now",
+                     "exp_points": st.column_config.NumberColumn("Expected final points", format="%.1f"),
+                     "p_title": st.column_config.ProgressColumn("Title", format="%.0f%%", min_value=0, max_value=100),
+                     "p_top4": st.column_config.ProgressColumn("Top four", format="%.0f%%", min_value=0,
+                                                               max_value=100),
+                     "p_relegation": st.column_config.ProgressColumn("Relegation", format="%.0f%%", min_value=0,
+                                                                     max_value=100)})
+
+
+nav = st.navigation([st.Page(home, title="Home", icon="🏠", default=True),
+                     st.Page(forecasts, title="Forecasts & track record", icon="📈", url_path="forecasts"),
+                     st.Page(xg_page, title="xG model", icon="🎯", url_path="xg"),
+                     st.Page(lebanon_page, title="Lebanese league", icon="🇱🇧", url_path="lebanon"),
+                     st.Page(sims_page, title="Season simulations", icon="🎲", url_path="simulations")])
+with st.sidebar:
+    st.markdown(f"[Telegram]({TELEGRAM}) · [GitHub]({GITHUB})")
+    st.caption("Analysis, not betting advice.")
+nav.run()

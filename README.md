@@ -392,6 +392,46 @@ one request at a time, caches finished matches, and credits Understat on every s
 **Licence:** anything published from this data must credit StatsBomb and show their logo
 (StatsBomb media pack). The slides carry the credit line; add the logo before posting.
 
+## Dashboard
+
+`streamlit_app.py` is the whole project as one interactive site: forecasts and their public
+track record (running log loss against the betting market, calibration), the xG model (move a
+shot around the pitch and see its value, plus the honest test results), the Lebanese league,
+and season simulations. It reads only files in this repository, so the hosted copy updates
+itself whenever the daily bot commits.
+
+```bash
+streamlit run streamlit_app.py        # locally, at http://localhost:8501
+```
+
+Hosted free on Streamlit Community Cloud: share.streamlit.io → New app → this repository,
+branch `main`, file `streamlit_app.py`.
+
+## Lebanese Premier League in numbers
+
+No forecasts here: tables and analysis from results, half-time scores, goals and cards.
+
+```bash
+python -m fa.lebanon.data probe             # league id, seasons, what your API-Football plan allows
+python -m fa.lebanon.data import 2025       # a whole season (~10 of the 100 free daily requests)
+python -m fa.lebanon.data template 2026    # season file to type results into: records/lebanon/season_2026.txt
+python -m fa.lebanon.data load 2026        # load it (all lines checked first; safe to repeat)
+python -m fa.lebanon.stats 2025             # every table in the terminal
+python -m fa.lebanon.cards 2025             # slides -> reports/lebanon/2025/
+```
+
+The data lives in `records/lebanon/results.csv` and `events.csv`, committed like the
+other records. API-Football's free plan covers past seasons; the current one needs a paid
+plan or results typed in with `add` (left of `|` = home scorers; `p` = penalty, `og` = own
+goal, listed under the team it counted for). Imported goals are checked against each
+score; sources differ on which side an own goal is listed under, so those are swapped
+when that makes a match add up.
+
+Slides: the table with last-five form; attack vs defence (goals scored and conceded per
+game); clean sheets and blanks; top scorers with their share of their team's goals; when
+the goals come (15-minute spells, scored and conceded); after half-time (points won from
+behind, points thrown away from leads); home vs away points per game.
+
 ## Layout
 
 ```
@@ -436,6 +476,9 @@ src/fa/
   models/xg_lite.py      xG from the details StatsBomb and Understat share
   events/understat.py    this season's shots (Understat), xG check, expected points
   events/xg_posts.py     daily xG reports + Monday expected-points table for Telegram
+  lebanon/data.py        Lebanese league results, goals, cards (API-Football or typed in)
+  lebanon/stats.py       tables, attack/defence, halves, streaks, scorers, goal timing
+  lebanon/cards.py       Lebanese league slides
 tests/                   unit tests (incl. no-look-ahead checks)
 ```
 
