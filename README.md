@@ -395,8 +395,9 @@ one request at a time, caches finished matches, and credits Understat on every s
 ## Dashboard
 
 `streamlit_app.py` is the whole project as one interactive site: forecasts and their public
-track record (running log loss against the betting market, calibration), the xG model (move a
-shot around the pitch and see its value, plus the honest test results), the Lebanese league,
+track record (running log loss against the betting market, calibration), league stats for the
+top five leagues and Lebanon (attack, defence, shooting, comebacks), the xG model (move a
+shot around the pitch and see its value, plus the honest test results)
 and season simulations. It reads only files in this repository, so the hosted copy updates
 itself whenever the daily bot commits.
 

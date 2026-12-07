@@ -1,4 +1,5 @@
-"""Lebanese Premier League in numbers: who scores, who concedes, who finishes strong.
+"""League stats from results: who scores, who concedes, who finishes strong.
+Written for the Lebanese Premier League, used for every league on the dashboard.
 
     python -m fa.lebanon.stats 2025          # print every table for 2025/26
 
@@ -142,6 +143,30 @@ def discipline(events: pd.DataFrame, results: pd.DataFrame) -> pd.DataFrame:
                         "red": g.kind.apply(lambda s: (s == "red").sum())})
     out["cards per game"] = (out.yellow + out.red) / played.reindex(out.index)
     return out.sort_values("cards per game", ascending=False)
+
+
+def shooting(results: pd.DataFrame) -> pd.DataFrame:
+    """Shots and shots on target per game, for and against, and how many become goals.
+    Only for leagues whose results carry shot counts (empty otherwise)."""
+    need = ["home_shots", "away_shots", "home_sot", "away_sot"]
+    if not set(need) <= set(results.columns):
+        return pd.DataFrame()
+    r = results.dropna(subset=need)
+    if r.empty:
+        return pd.DataFrame()
+    home = pd.DataFrame({"team": r.home, "gf": r.home_goals, "ga": r.away_goals, "sf": r.home_shots,
+                         "sa": r.away_shots, "tf": r.home_sot, "ta": r.away_sot})
+    away = pd.DataFrame({"team": r.away, "gf": r.away_goals, "ga": r.home_goals, "sf": r.away_shots,
+                         "sa": r.home_shots, "tf": r.away_sot, "ta": r.home_sot})
+    g = pd.concat([home, away]).groupby("team")
+    s = g.sum()
+    out = pd.DataFrame({"P": g.size(), "shots/G": s.sf / g.size(), "shots against/G": s.sa / g.size(),
+                        "on target/G": s.tf / g.size(), "on target against/G": s.ta / g.size(),
+                        "accuracy %": 100 * s.tf / s.sf.where(s.sf > 0),
+                        "conversion %": 100 * s.gf / s.sf.where(s.sf > 0),
+                        "keeper saves %": 100 * (1 - s.ga / s.ta.where(s.ta > 0))})
+    out["shot share %"] = 100 * s.sf / (s.sf + s.sa)
+    return out.sort_values("shot share %", ascending=False)
 
 
 def league_summary(results: pd.DataFrame) -> dict:

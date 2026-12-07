@@ -17,6 +17,8 @@ import argparse
 import io
 import time
 
+from pathlib import Path
+
 import duckdb
 import numpy as np
 import pandas as pd
@@ -223,6 +225,23 @@ def validate(df: pd.DataFrame) -> None:
         assert overround.between(0.95, 1.30).mean() > 0.99, "odds look corrupted"
 
 
+CURRENT_CSV = Path(__file__).resolve().parents[3] / "records" / "results_current.csv"
+CURRENT_COLS = {"league": "league", "season": "season", "date": "date", "home_team": "home",
+                "away_team": "away", "home_goals": "home_goals", "away_goals": "away_goals",
+                "ht_home_goals": "ht_home", "ht_away_goals": "ht_away", "home_shots": "home_shots",
+                "away_shots": "away_shots", "home_sot": "home_sot", "away_sot": "away_sot"}
+
+
+def export_current(df: pd.DataFrame, season: int) -> Path:
+    """This season's results as a small CSV in records/, so the dashboard (which only sees
+    the repository, not the database) can show league stats."""
+    cur = df[df.season == season][list(CURRENT_COLS)].rename(columns=CURRENT_COLS)
+    cur = cur.assign(date=pd.to_datetime(cur.date).dt.strftime("%Y-%m-%d")).sort_values(["league", "date", "home"])
+    CURRENT_CSV.parent.mkdir(parents=True, exist_ok=True)
+    cur.to_csv(CURRENT_CSV, index=False)
+    return CURRENT_CSV
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--source", choices=FETCHERS, default="football-data")
@@ -252,7 +271,9 @@ def main() -> None:
                ROUND(AVG((home_sot IS NOT NULL)::INT) * 100, 1) AS with_shots_pct
         FROM matches GROUP BY league ORDER BY league""").df()
     con.close()
-    print(f"\nSaved {len(df)} matches to {DB_PATH}\n")
+    print(f"\nSaved {len(df)} matches to {DB_PATH}")
+    path = export_current(df, args.last_season)
+    print(f"This season's results -> {path}\n")
     print(summary.to_string(index=False))
 
 

@@ -160,3 +160,29 @@ def test_season_file_rejects_bad_lines_and_loads_nothing(store_dir):
     msg = str(err.value)
     assert "line 2" in msg and "line 3" in msg and "line 4" in msg and "line 1" not in msg
     assert data.load_results(2026).empty
+
+
+def test_shooting_stats():
+    r = SEASON.assign(home_shots=[10, 8, 12, 9, 15, 6], away_shots=[5, 8, 7, 11, 4, 14],
+                      home_sot=[4, 2, 6, 3, 5, 1], away_sot=[2, 3, 3, 5, 1, 6])
+    s = stats.shooting(r)
+    # Ahed: shots 10 + 7 + 11 + 15 = 43 for, 5 + 12 + 9 + 4 = 30 against, 5 goals from 43 shots
+    assert s.loc["Ahed", "shots/G"] == pytest.approx(43 / 4)
+    assert s.loc["Ahed", "shot share %"] == pytest.approx(100 * 43 / 73)
+    assert s.loc["Ahed", "conversion %"] == pytest.approx(100 * 6 / 43)
+    assert stats.shooting(SEASON).empty                               # Lebanon: no shot counts
+
+
+def test_export_current_results(monkeypatch, tmp_path):
+    from fa.data import load_results as lr
+    monkeypatch.setattr(lr, "CURRENT_CSV", tmp_path / "results_current.csv")
+    df = pd.DataFrame({"match_id": ["a", "b"], "league": ["EPL", "EPL"], "season": [2025, 2026],
+                       "date": pd.to_datetime(["2026-03-01", "2026-09-01"]), "home_team": ["X", "Y"],
+                       "away_team": ["Y", "X"], "home_goals": [1, 2], "away_goals": [0, 2],
+                       "ht_home_goals": [1, 0], "ht_away_goals": [0, 1], "home_shots": [10, 12],
+                       "away_shots": [5, 9], "home_sot": [4, 5], "away_sot": [1, 3]})
+    path = lr.export_current(df, 2026)
+    out = pd.read_csv(path)
+    assert len(out) == 1 and out.iloc[0].home == "Y" and out.iloc[0].date == "2026-09-01"
+    assert {"ht_home", "home_shots", "away_sot"} <= set(out.columns)
+    assert len(stats.table(out)) == 2

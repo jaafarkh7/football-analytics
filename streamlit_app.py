@@ -101,7 +101,8 @@ def home() -> None:
     st.markdown(
         "- **Forecasts & track record**: every prediction, how it did, and how it compares with the market.\n"
         "- **xG model**: pick a spot on the pitch and see what a shot from there is worth.\n"
-        "- **Lebanese league**: attack, defence, clean sheets and home form for the 2026/27 season.\n"
+        "- **League stats**: attack, defence, shooting, comebacks and home form for the top five leagues "
+        "and the Lebanese Premier League.\n"
         "- **Season simulations**: title, top-four and relegation chances from 10,000 simulated seasons.")
     st.markdown(f"Daily posts on [Telegram]({TELEGRAM}) · code and methods on [GitHub]({GITHUB}). "
                 "Analysis, not betting advice.")
@@ -260,23 +261,48 @@ def xg_page() -> None:
                "Data: StatsBomb open data.")
 
 
-def lebanon_page() -> None:
+STATS_LEAGUES = {"EPL": "Premier League", "LALIGA": "La Liga", "SERIEA": "Serie A", "BUNDESLIGA": "Bundesliga",
+                 "LIGUE1": "Ligue 1", "LEBANON": "Lebanese Premier League"}
+
+
+@st.cache_data(ttl=3600)
+def current_results() -> pd.DataFrame:
+    path = ROOT / "records" / "results_current.csv"
+    return pd.read_csv(path) if path.exists() else pd.DataFrame()
+
+
+def league_stats_page() -> None:
     from fa.lebanon import stats
     from fa.lebanon.data import load_events, load_results
-    st.title("Lebanese Premier League")
-    r_all = load_results()
-    if r_all.empty:
-        st.info("No Lebanese results stored yet.")
+    st.title("League stats")
+    cur = current_results()
+    have = [l for l in STATS_LEAGUES if l == "LEBANON" or (len(cur) and l in set(cur.league))]
+    pick = st.segmented_control("League", have, default=have[0], format_func=lambda l: STATS_LEAGUES[l]) or have[0]
+    events = pd.DataFrame(columns=["kind"])
+    if pick == "LEBANON":
+        r_all = load_results()
+        if r_all.empty:
+            st.info("No Lebanese results stored yet.")
+            return
+        seasons = sorted(r_all.season.unique(), reverse=True)
+        season = st.selectbox("Season", seasons, format_func=lambda s: f"{s}/{str(s + 1)[2:]}")
+        r, events = load_results(season), load_events(season)
+        source = "League results, typed in and checked against the official table."
+    else:
+        r = cur[cur.league == pick].reset_index(drop=True)
+        season = int(r.season.iloc[0])
+        source = "Results, half-time scores and shots: football-data.co.uk."
+    if r.empty:
+        st.info("No results yet this season.")
         return
-    seasons = sorted(r_all.season.unique(), reverse=True)
-    season = st.selectbox("Season", seasons, format_func=lambda s: f"{s}/{str(s + 1)[2:]}")
-    r, e = load_results(season), load_events(season)
+    st.caption(f"{STATS_LEAGUES[pick]} {season}/{str(season + 1)[2:]} · {len(r)} matches. "
+               "No forecasts here, just what happened.")
     summ = stats.league_summary(r)
     c = st.columns(4)
-    c[0].metric("Matches", summ["matches"])
-    c[1].metric("Goals per match", f"{summ['goals per match']:.2f}")
-    c[2].metric("Home wins", f"{summ['home wins %']:.0f}%")
-    c[3].metric("Draws", f"{summ['draws %']:.0f}%")
+    c[0].metric("Goals per match", f"{summ['goals per match']:.2f}")
+    c[1].metric("Home wins", f"{summ['home wins %']:.0f}%")
+    c[2].metric("Draws", f"{summ['draws %']:.0f}%")
+    c[3].metric("Both teams scored", f"{summ['both scored %']:.0f}%")
 
     t = stats.table(r)
     st.markdown("##### Table")
@@ -289,27 +315,28 @@ def lebanon_page() -> None:
     with left:
         st.markdown("##### Attack vs defence")
         fig = go.Figure(go.Scatter(x=a["GF/G"], y=a["GA/G"], mode="markers+text", text=a.index,
-                                   textposition="top center", marker=dict(size=14, color=GOLD),
+                                   textposition="top center", marker=dict(size=13, color=GOLD),
+                                   textfont=dict(size=11),
                                    hovertemplate="%{text}<br>scored %{x:.2f} · conceded %{y:.2f} per game"
                                                  "<extra></extra>"))
         fig.add_vline(x=a["GF/G"].mean(), line=dict(color=LINE))
         fig.add_hline(y=a["GA/G"].mean(), line=dict(color=LINE))
         fig.update_xaxes(title="Goals scored per game")
         fig.update_yaxes(title="Goals conceded per game (fewer = higher)", autorange="reversed")
-        st.plotly_chart(layout(fig, 520), width="stretch")
+        st.plotly_chart(layout(fig, 560), width="stretch")
     with right:
         st.markdown("##### Home vs away (points per game)")
         hm, aw = stats.table(r, "home").PPG, stats.table(r, "away").PPG
         d = pd.DataFrame({"home": hm, "away": aw}).reindex(t.index).fillna(0)[::-1]
         fig = go.Figure()
-        for team, s in d.iterrows():
-            fig.add_trace(go.Scatter(x=[s.away, s.home], y=[team, team], mode="lines",
+        for team, s_ in d.iterrows():
+            fig.add_trace(go.Scatter(x=[s_.away, s_.home], y=[team, team], mode="lines",
                                      line=dict(color=LINE, width=3), showlegend=False, hoverinfo="skip"))
         fig.add_trace(go.Scatter(x=d.home, y=d.index, mode="markers", name="at home",
-                                 marker=dict(size=13, color=BLUE)))
-        fig.add_trace(go.Scatter(x=d.away, y=d.index, mode="markers", name="away", marker=dict(size=13, color=ORANGE)))
+                                 marker=dict(size=12, color=BLUE)))
+        fig.add_trace(go.Scatter(x=d.away, y=d.index, mode="markers", name="away", marker=dict(size=12, color=ORANGE)))
         fig.update_xaxes(range=[-0.1, 3.1], title="Points per game")
-        st.plotly_chart(layout(fig, 520), width="stretch")
+        st.plotly_chart(layout(fig, 560), width="stretch")
 
     st.markdown("##### Clean sheets, blanks and goals in games")
     st.dataframe(a[["P", "GF/G", "GA/G", "clean sheets", "failed to score", "both scored %", "3+ goals %"]]
@@ -319,12 +346,58 @@ def lebanon_page() -> None:
                      "GA/G": st.column_config.NumberColumn("Conceded / game", format="%.2f"),
                      "both scored %": st.column_config.NumberColumn("Both scored", format="%.0f%%"),
                      "3+ goals %": st.column_config.NumberColumn("3+ goals", format="%.0f%%")})
-    sc = stats.top_scorers(e, r)
+
+    h = stats.halves(r)
+    if len(h):
+        st.markdown("##### After half-time")
+        st.caption("Points won from behind at half-time, and points thrown away from half-time leads.")
+        hh = h.sort_values("comeback - collapse")
+        fig = go.Figure()
+        fig.add_trace(go.Bar(y=hh.index, x=hh["points from losing at HT"], orientation="h", name="won from behind",
+                             marker_color=BLUE))
+        fig.add_trace(go.Bar(y=hh.index, x=-hh["points dropped from winning at HT"], orientation="h",
+                             name="thrown away", marker_color=ORANGE,
+                             customdata=hh["points dropped from winning at HT"],
+                             hovertemplate="%{y}: %{customdata} points thrown away<extra></extra>"))
+        fig.update_layout(barmode="relative")
+        top = int(max(hh["points from losing at HT"].max(), hh["points dropped from winning at HT"].max(), 1))
+        ticks = list(range(-top, top + 1, max(1, top // 4)))
+        fig.update_xaxes(title="← points thrown away · points won from behind →", tickvals=ticks,
+                         ticktext=[str(abs(v)) for v in ticks])
+        st.plotly_chart(layout(fig, 35 * len(hh) + 120), width="stretch")
+
+    sh = stats.shooting(r)
+    if len(sh):
+        st.markdown("##### Shooting")
+        left, right = st.columns(2)
+        with left:
+            fig = go.Figure(go.Scatter(x=sh["shots/G"], y=sh["conversion %"], mode="markers+text", text=sh.index,
+                                       textposition="top center", textfont=dict(size=11),
+                                       marker=dict(size=13, color=GOLD),
+                                       hovertemplate="%{text}<br>%{x:.1f} shots a game · %{y:.0f}% scored"
+                                                     "<extra></extra>"))
+            fig.add_vline(x=sh["shots/G"].mean(), line=dict(color=LINE))
+            fig.add_hline(y=sh["conversion %"].mean(), line=dict(color=LINE))
+            fig.update_xaxes(title="Shots per game")
+            fig.update_yaxes(title="Shots that become goals (%)")
+            st.plotly_chart(layout(fig, 520), width="stretch")
+        with right:
+            st.caption("Volume vs finishing. Right = shoot a lot; higher = clinical. A team high up on few "
+                       "shots is often riding hot finishing, which rarely lasts.")
+            st.dataframe(sh[["shot share %", "shots/G", "on target/G", "conversion %", "keeper saves %"]]
+                         .rename_axis("Team"), width="stretch", height=35 * (len(sh) + 1) + 3, column_config={
+                             "shot share %": st.column_config.ProgressColumn("Shot share", format="%.0f%%",
+                                                                             min_value=0, max_value=100),
+                             "shots/G": st.column_config.NumberColumn("Shots / game", format="%.1f"),
+                             "on target/G": st.column_config.NumberColumn("On target / game", format="%.1f"),
+                             "conversion %": st.column_config.NumberColumn("Conversion", format="%.0f%%"),
+                             "keeper saves %": st.column_config.NumberColumn("Saves", format="%.0f%%")})
+
+    sc = stats.top_scorers(events, r) if len(events) else pd.DataFrame()
     if len(sc):
         st.markdown("##### Top scorers")
         st.dataframe(sc, hide_index=True, width="stretch")
-    st.caption("Data: league results (typed in and checked against the official table). "
-               "No forecasts here, just what happened.")
+    st.caption("Data: " + source)
 
 
 def sims_page() -> None:
@@ -351,7 +424,7 @@ def sims_page() -> None:
 nav = st.navigation([st.Page(home, title="Home", icon="🏠", default=True),
                      st.Page(forecasts, title="Forecasts & track record", icon="📈", url_path="forecasts"),
                      st.Page(xg_page, title="xG model", icon="🎯", url_path="xg"),
-                     st.Page(lebanon_page, title="Lebanese league", icon="🇱🇧", url_path="lebanon"),
+                     st.Page(league_stats_page, title="League stats", icon="📊", url_path="leagues"),
                      st.Page(sims_page, title="Season simulations", icon="🎲", url_path="simulations")])
 with st.sidebar:
     st.markdown(f"[Telegram]({TELEGRAM}) · [GitHub]({GITHUB})")
