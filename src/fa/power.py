@@ -43,7 +43,12 @@ def compute(matches: pd.DataFrame, cl_hist: pd.DataFrame, cl_recent: pd.DataFram
     h["date"] = pd.to_datetime(h.date)
 
     last = h.groupby("team").date.max()
-    active = last[last >= as_of - pd.Timedelta(days=ACTIVE_DAYS)].index
+    # This season's top-flight clubs, plus outside clubs with a recent European game. A club
+    # relegated last May still has a rating but is no longer in the league, so it's left out.
+    season = int(matches[matches.date < as_of].season.max())
+    now_in = set(matches[matches.season == season].home_team) | set(matches[matches.season == season].away_team)
+    recent = set(last[last >= as_of - pd.Timedelta(days=ACTIVE_DAYS)].index)
+    active = [t for t in recent if t in now_in or club_league.get(t) is None]
     month_ago = h[h.date <= as_of - pd.Timedelta(days=30)].groupby("team").rating.last()
     cur = pd.DataFrame({"team": active, "rating": [ratings[t] for t in active]})
     cur["league"] = [club_league.get(t) or "OTHER" for t in cur.team]
