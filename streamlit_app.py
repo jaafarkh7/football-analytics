@@ -18,11 +18,15 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-# A floodlit pitch at night: turf, chalk lines, floodlight amber. Blue = home / for, pink = away / against.
+# A floodlit pitch at night: turf background, chalk-white text and lines.
 BG, PANEL, LINE = "#0E1A14", "#15261D", "#2C4236"          # night turf, lit turf, chalk line at distance
 CHALK, GREY = "#EDEFE6", "#93A39A"
-GOLD = "#F2B134"                                            # floodlight amber, the one accent
-BLUE, ORANGE, GREEN = "#8EC5FF", "#F27B9B", "#6FD08C"       # home/for, away/against, win
+GOLD = "#F2C14E"                                            # trophy gold: winning, the one accent
+# Colour psychology: blue = home (stability), orange = away (energy; blue/orange is the most
+# colour-blind-safe pair), green / red = good / bad and win / loss (traffic lights, as in every
+# football app), gold = caution for doubtful players as well as the accent.
+BLUE, ORANGE = "#5AA9FF", "#FF8F3F"                         # home, away
+GREEN, RED = "#3DDC84", "#FF5C5C"                           # good / win / for, bad / loss / against
 FONT, DISPLAY = "Barlow, sans-serif", "'Barlow Condensed', 'Arial Narrow', sans-serif"
 LEAGUES = {"EPL": "Premier League", "LALIGA": "La Liga", "SERIEA": "Serie A", "BUNDESLIGA": "Bundesliga",
            "LIGUE1": "Ligue 1", "UCL": "Champions League"}
@@ -112,7 +116,7 @@ a.fixture-link:hover .fixture {{ border-color: {GOLD}; }}
 .mnum {{ font-size: .9rem; color: {GREY}; white-space: nowrap; font-variant-numeric: tabular-nums; }}
 .mnum b {{ color: {CHALK}; font-family: {DISPLAY}; font-size: 1.05rem; }}
 .dot {{ display: inline-block; width: 15px; height: 15px; border-radius: 50%; flex: none; }}
-.dot.out {{ background: {ORANGE}; }}
+.dot.out {{ background: {RED}; }}
 .dot.doubt {{ border: 2.5px solid {GOLD}; box-sizing: border-box; }}
 @media (max-width: 640px) {{
   .mrow {{ grid-template-columns: 1fr auto; }}
@@ -483,7 +487,7 @@ def xg_page() -> None:
         fig.add_trace(go.Scatter(x=[40], y=[12], mode="markers", marker=dict(color="white", size=5),
                                  hoverinfo="skip", showlegend=False))
         fig.add_trace(go.Scatter(x=[y], y=[120 - x], mode="markers", showlegend=False,
-                                 marker=dict(size=22, color=ORANGE, line=dict(color="white", width=2)),
+                                 marker=dict(size=22, color=RED, line=dict(color="white", width=2)),
                                  hovertemplate=f"this shot: {p:.0%}<extra></extra>"))
         fig.update_xaxes(range=[0, 80], visible=False)
         fig.update_yaxes(range=[40, 0], visible=False, scaleanchor="x")
@@ -599,9 +603,9 @@ def league_stats_page() -> None:
         hh = h.sort_values("comeback - collapse")
         fig = go.Figure()
         fig.add_trace(go.Bar(y=hh.index, x=hh["points from losing at HT"], orientation="h", name="Won from behind",
-                             marker_color=BLUE))
+                             marker_color=GREEN))
         fig.add_trace(go.Bar(y=hh.index, x=-hh["points dropped from winning at HT"], orientation="h",
-                             name="Thrown away", marker_color=ORANGE,
+                             name="Thrown away", marker_color=RED,
                              customdata=hh["points dropped from winning at HT"],
                              hovertemplate="%{y}: %{customdata} points thrown away<extra></extra>"))
         fig.update_layout(barmode="relative")
@@ -712,8 +716,8 @@ def teams_page() -> None:
     t = tm.timing(goals, team)
     if t is not None and t.to_numpy().sum():
         fig = go.Figure()
-        fig.add_trace(go.Bar(x=t.index, y=t.scored, name="Scored", marker_color=BLUE))
-        fig.add_trace(go.Bar(x=t.index, y=t.conceded, name="Conceded", marker_color=ORANGE))
+        fig.add_trace(go.Bar(x=t.index, y=t.scored, name="Scored", marker_color=GREEN))
+        fig.add_trace(go.Bar(x=t.index, y=t.conceded, name="Conceded", marker_color=RED))
         fig.update_layout(barmode="group")
         fig.update_xaxes(title="Minute of the goal")
         fig.update_yaxes(title="Goals")
@@ -727,9 +731,9 @@ def teams_page() -> None:
         if h:
             fig = go.Figure()
             fig.add_trace(go.Bar(x=["1st half", "2nd half"], y=[h["scored_1st"], h["scored_2nd"]], name="Scored",
-                                 marker_color=BLUE))
+                                 marker_color=GREEN))
             fig.add_trace(go.Bar(x=["1st half", "2nd half"], y=[h["conceded_1st"], h["conceded_2nd"]],
-                                 name="Conceded", marker_color=ORANGE))
+                                 name="Conceded", marker_color=RED))
             fig.update_layout(barmode="group")
             chart(layout(fig, 340))
             st.caption(f"Led at half-time {h['led_at_ht']} times and won {h['led_at_ht_and_won']} of them. "
@@ -751,8 +755,8 @@ def teams_page() -> None:
         lab = x.apply(lambda q: f"{'vs' if q.venue == 'home' else '@'} {q.opponent}<br>{pd.Timestamp(q.date):%d %b}",
                       axis=1)
         fig = go.Figure()
-        fig.add_trace(go.Bar(x=lab, y=x.xg_for, name="xG for", marker_color=BLUE))
-        fig.add_trace(go.Bar(x=lab, y=-x.xg_against, name="xG against", marker_color=ORANGE,
+        fig.add_trace(go.Bar(x=lab, y=x.xg_for, name="xG for", marker_color=GREEN))
+        fig.add_trace(go.Bar(x=lab, y=-x.xg_against, name="xG against", marker_color=RED,
                              customdata=x.xg_against, hovertemplate="%{customdata:.2f}<extra>xG against</extra>"))
         fig.add_trace(go.Scatter(x=lab, y=x.goals_for, mode="markers", name="Goals scored",
                                  marker=dict(color=GOLD, size=10, symbol="diamond")))
@@ -967,7 +971,7 @@ def form_lines(results: pd.DataFrame, team: str, n: int = 5) -> str:
     if results.empty or team not in set(results.home) | set(results.away):
         return f"<span style='color:{GREY}'>No league results for {team} this season.</span>"
     m = tm.matches(results, team).tail(n)[::-1]
-    col = {"W": GREEN, "D": GREY, "L": ORANGE}
+    col = {"W": GREEN, "D": GREY, "L": RED}
     return "".join(f"<div style='padding:.2rem 0'><b style='color:{col[r.result]}'>{r.result}</b> "
                    f"{r.gf}–{r.ga} {'vs' if r.venue == 'home' else 'at'} {r.opponent} "
                    f"<span style='color:{GREY}'>{pd.Timestamp(r.date):%d %b}</span></div>" for r in m.itertuples())
@@ -1066,7 +1070,7 @@ def injuries() -> pd.DataFrame:
 def injury_list(rows: pd.DataFrame) -> str:
     """Out first, then doubtful; each with the reason as the club or league published it."""
     lines = []
-    for kind, label, colour in (("out", "Out", ORANGE), ("doubt", "Doubtful", GOLD)):
+    for kind, label, colour in (("out", "Out", RED), ("doubt", "Doubtful", GOLD)):
         k = rows[rows.kind == kind].sort_values("minutes", ascending=False)
         for r in k.itertuples():
             said = isinstance(r.news, str) and "chance" in r.news
@@ -1136,7 +1140,7 @@ def sims_history() -> pd.DataFrame:
 
 
 def race_chart(h: pd.DataFrame, col: str, teams: list[str], height: int = 420) -> go.Figure:
-    palette = [GOLD, BLUE, ORANGE, GREEN, "#C9A7FF", "#7FE0D6", "#F7D488", "#9FB7A8"]
+    palette = [GOLD, BLUE, ORANGE, GREEN, "#C9A7FF", "#7FE0D6", RED, "#9FB7A8"]
     fig = go.Figure()
     for i, t in enumerate(teams):
         d = h[h.team == t].sort_values("as_of")
