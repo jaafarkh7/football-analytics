@@ -188,6 +188,7 @@ def track_record() -> pd.DataFrame:
     t["right"] = probs.argmax(axis=1) == idx
     m = t[["market_home", "market_draw", "market_away"]].to_numpy(dtype=float)
     t["market_log_loss"] = -np.log(np.clip(m[np.arange(len(t)), idx], 1e-9, 1))
+    t["market_right"] = np.where(np.isnan(m).any(axis=1), np.nan, (np.nan_to_num(m).argmax(axis=1) == idx))
     return t.sort_values("date")
 
 
@@ -311,8 +312,7 @@ def home() -> None:
                 wins = pd.concat([wins, week[week.result == "D"].nsmallest(4 - len(wins), "p_actual")])
             for r in wins.itertuples():
                 st.markdown(f"- {_upset_line(r)} ({LEAGUES.get(r.league, r.league)})")
-            st.caption(f"Our model's week: {week.right.mean():.0%} of {len(week)} results called right "
-                       f"(log loss {week.log_loss.mean():.3f}; guessing scores {np.log(3):.3f}).")
+            st.caption(f"Our week: {week.right.mean():.0%} of {len(week)} results called right.")
     with right:
         st.markdown("##### In form")
         from fa.data.scorers import recent_form
@@ -338,40 +338,19 @@ def home() -> None:
             else:
                 st.caption("Top scorers appear after the bot's next morning run.")
 
-    st.markdown("##### The project in numbers")
-    clubs = t[t.model == "blend_v1"]
-    both = t.dropna(subset=["market_home"])
-    xg_res = xg_model()[1]
-    c = st.columns(4)
-    c[0].metric("Forecasts scored", f"{len(t)}", help="Saved before kickoff, scored after full time.")
-    c[1].metric("Results called right", f"{t.right.mean():.0%}", help="The most likely outcome happened.")
-    gap = both.log_loss.mean() - both.market_log_loss.mean()
-    c[2].metric("Gap to the bookmakers", f"{abs(gap):.3f}",
-                delta="Bookmakers ahead" if gap > 0 else "Model ahead", delta_color="off",
-                help=f"Difference in log loss on the {len(both)} matches with odds. Beating bookmakers is very "
-                     "hard; a small gap means the model prices matches almost as well as the market.")
-    best = xg_res[xg_res.model.str.startswith("Shared features (logistic)")].iloc[0]
-    c[3].metric("xG model AUC (test)", f"{best['test AUC']:.3f}",
-                help="How well it ranks good chances above bad ones on the 2022 World Cup and Euro 2024. "
-                     "StatsBomb's own model: 0.804.")
-    st.markdown("##### What's inside")
-    st.markdown(
-        "- **Forecasts & track record**: every prediction, how it did, and how it compares with the market.\n"
-        "- **League stats**: attack, defence, shooting, comebacks and home form for the top five leagues "
-        "and the Lebanese Premier League.\n"
-        "- **Match previews**: forecast, form, injuries and head to head for every upcoming match.\n"
-        "- **Teams**: every team's season: when they score and concede, their best and worst games, xG, "
-        "top scorers, next matches.\n"
-        "- **Players**: top scorers, assists, and chances taken and created (xG and xA).\n"
-        "- **Injuries**: who's out or doubtful at every club, with the reason.\n"
-        "- **xG model**: pick a spot on the pitch and see what a shot from there is worth.\n"
-        "- **Power rankings**: every club in Europe's top five leagues on one scale, and who would win any match.\n"
-        "- **Season simulations**: the title, top-four and relegation races week by week, and where each team "
-        "could finish.")
-    st.markdown(f"Daily posts on [Telegram]({TELEGRAM}) · code and methods on [GitHub]({GITHUB}). "
+    st.markdown("##### Our record")
+    both = t.dropna(subset=["market_right"])
+    c = st.columns(3)
+    c[0].metric("Forecasts scored", f"{len(t)}", help="Saved before kickoff, checked after full time. "
+                "Nothing is deleted afterwards.")
+    c[1].metric("We called it right", f"{both.right.mean():.0%}",
+                help=f"How often our favourite won, on the {len(both)} matches that also had bookmakers' odds.")
+    c[2].metric("Bookmakers called it right", f"{both.market_right.mean():.0%}",
+                help="How often the bookmakers' favourite won, on the same matches. They're the toughest "
+                     "benchmark there is.")
+    st.markdown(f"Daily posts on [Telegram]({TELEGRAM}) · how it's built on [GitHub]({GITHUB}). "
                 "Analysis, not betting advice.")
-    st.caption(f"Track record from {clubs.date.min():%d %b %Y} to {t.date.max():%d %b %Y}. "
-               "Everything here updates itself after the bot's morning run.")
+    st.caption("Everything here updates itself after the bot's morning run.")
 
 
 def forecasts() -> None:
@@ -385,31 +364,32 @@ def forecasts() -> None:
     if d.empty:
         st.info("No scored matches yet.")
         return
+    both = d.dropna(subset=["market_right"])
     c = st.columns(3)
     c[0].metric("Matches scored", len(d))
-    c[1].metric("Results called right", f"{d.right.mean():.0%}")
-    c[2].metric("Log loss (lower is better)", f"{d.log_loss.mean():.3f}", help="Guessing 1/3 each scores 1.099.",
-                delta=f"{d.log_loss.mean() - np.log(3):+.3f} vs guessing", delta_color="inverse")
+    c[1].metric("We called it right", f"{d.right.mean():.0%}", help="How often our favourite won.")
+    if len(both):
+        c[2].metric("Bookmakers called it right", f"{both.market_right.mean():.0%}",
+                    help=f"On the {len(both)} of these matches that had odds. Our record on those same matches: "
+                         f"{both.right.mean():.0%}.")
 
     left, right = st.columns(2)
     with left:
-        st.markdown("##### Running log loss: us, the market, guessing")
-        d = d.reset_index(drop=True)
+        st.markdown("##### Called right over time: us and the bookmakers")
+        odds = d.dropna(subset=["market_right"]).reset_index(drop=True)
         fig = go.Figure()
-        odds = d[d.market_home.notna()].reset_index(drop=True)
-        fig.add_trace(go.Scatter(x=d.index + 1, y=d.log_loss.expanding().mean(), name="Our model, all matches",
-                                 line=dict(color=GOLD, width=3)))
-        if len(odds):
-            fig.add_trace(go.Scatter(x=odds.index + 1, y=odds.log_loss.expanding().mean(),
-                                     name="Our model, matches with odds", line=dict(color=GOLD, width=1.5, dash="dot")))
-            fig.add_trace(go.Scatter(x=odds.index + 1, y=odds.market_log_loss.expanding().mean(),
-                                     name="Betting market", line=dict(color=BLUE, width=2)))
-        fig.add_hline(y=np.log(3), line=dict(color=GREY, dash="dot"), annotation_text="guessing 1/3 each")
-        fig.update_xaxes(title="Matches scored", range=[10, len(d) + 2])
-        fig.update_yaxes(title="Average log loss (lower is better)", range=[0.75, 1.15])
+        fig.add_trace(go.Scatter(x=odds.index + 1, y=odds.right.astype(float).expanding().mean() * 100,
+                                 name="Us", line=dict(color=GOLD, width=3),
+                                 hovertemplate="%{y:.0f}% after %{x} matches<extra>Us</extra>"))
+        fig.add_trace(go.Scatter(x=odds.index + 1, y=odds.market_right.astype(float).expanding().mean() * 100,
+                                 name="Bookmakers", line=dict(color=BLUE, width=2),
+                                 hovertemplate="%{y:.0f}% after %{x} matches<extra>Bookmakers</extra>"))
+        fig.add_hline(y=100 / 3, line=dict(color=GREY, dash="dot"), annotation_text="Pure guessing")
+        fig.update_xaxes(title="Matches", range=[10, max(len(odds), 11) + 2])
+        fig.update_yaxes(title="Results called right", ticksuffix="%", range=[20, 80])
         chart(layout(fig))
     with right:
-        st.markdown("##### Calibration: when we say 60%, does it happen 60% of the time?")
+        st.markdown("##### When we say 60%, does it happen 60% of the time?")
         probs = d[["p_home", "p_draw", "p_away"]].to_numpy().ravel()
         hit = np.stack([d.result == "H", d.result == "D", d.result == "A"], axis=1).ravel()
         bins = pd.cut(probs, [0, .15, .25, .35, .45, .55, .7, 1])
@@ -417,7 +397,7 @@ def forecasts() -> None:
             p=("p", "mean"), hit=("hit", "mean"), n=("hit", "size"))
         fig = go.Figure()
         fig.add_trace(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", line=dict(color=GREY, dash="dot"),
-                                 name="Perfect"))
+                                 name="Spot on"))
         fig.add_trace(go.Scatter(x=cal.p, y=cal.hit, mode="markers+lines", name="Our forecasts",
                                  marker=dict(size=np.clip(cal.n / cal.n.max() * 30, 8, 30), color=GOLD),
                                  line=dict(color=GOLD), text=[f"{n} outcomes" for n in cal.n],
@@ -427,12 +407,12 @@ def forecasts() -> None:
         chart(layout(fig))
 
     st.markdown("##### By competition")
-    by = t.groupby("league").agg(matches=("log_loss", "size"), log_loss=("log_loss", "mean"),
-                                 right=("right", "mean")).sort_values("log_loss")
-    by.index = by.index.map(lambda l: LEAGUES.get(l, l))
+    by = t.groupby("league").agg(matches=("right", "size"), right=("right", "mean")).sort_values("right",
+                                                                                              ascending=False)
+    by.index = by.index.map(lambda l: LEAGUES.get(l, l)).rename("Competition")
     by["right"] *= 100
     st.dataframe(by, column_config={
-        "matches": "Matches", "log_loss": st.column_config.NumberColumn("Log loss", format="%.3f"),
+        "matches": "Matches",
         "right": st.column_config.ProgressColumn("Results right", format="%.0f%%", min_value=0, max_value=100)},
         width="stretch")
 
@@ -445,7 +425,8 @@ def forecasts() -> None:
     else:
         show = u.assign(match=u.home_team + " vs " + u.away_team,
                         league=u.league.map(lambda l: LEAGUES.get(l, l)),
-                        p_home=u.p_home * 100, p_draw=u.p_draw * 100, p_away=u.p_away * 100)
+                        p_home=u.p_home * 100, p_draw=u.p_draw * 100, p_away=u.p_away * 100,
+                        top_score=u.top_score.fillna("–"))
         st.dataframe(show[["date", "league", "match", "p_home", "p_draw", "p_away", "top_score"]], hide_index=True,
                      width="stretch", column_config={
                          "date": st.column_config.DateColumn("Date", format="ddd D MMM"),
@@ -457,8 +438,7 @@ def forecasts() -> None:
 def xg_page() -> None:
     st.title("Expected goals (xG)")
     model, res, best, shots = xg_model()
-    st.markdown("xG is the chance that a shot becomes a goal. This model learned it from **32,000 shots** "
-                "in StatsBomb's free data, then was tested once on the 2022 World Cup and Euro 2024. "
+    st.markdown("xG is the chance that a shot becomes a goal. Our model learned it from **32,000 real shots**. "
                 "Move the shot around the pitch:")
     left, right = st.columns([3, 2])
     with right:
@@ -513,16 +493,13 @@ def xg_page() -> None:
         st.caption(f"Roughly **1 in {max(1, round(1 / p))}** shots like this go in." if p > 0 else "")
 
     st.markdown("##### How good is it?")
-    show = res.copy()
-    show["model"] = show.model.str.replace("Shared features", "Our model")
-    st.dataframe(show[["model", "test log loss", "test Brier", "test AUC"]], hide_index=True, width="stretch",
-                 column_config={"model": "Model",
-                                "test log loss": st.column_config.NumberColumn("Test log loss ↓", format="%.4f"),
-                                "test Brier": st.column_config.NumberColumn("Test Brier ↓", format="%.4f"),
-                                "test AUC": st.column_config.NumberColumn("Test AUC", format="%.3f")})
-    st.caption(f"Chosen on validation data before the test: {best.replace('Shared features', 'our model')}. "
-               "StatsBomb's own xG also sees where the goalkeeper and defenders were, which ours doesn't. "
-               "Data: StatsBomb open data.")
+    ours = res[res.model == best].iloc[0]["test AUC"]
+    pro = res[res.model.str.startswith("StatsBomb")].iloc[0]["test AUC"]
+    st.markdown(f"We tested it on 2,834 shots from the 2022 World Cup and Euro 2024, which it had never seen. "
+                f"Shown a goal and a miss, it gave the goal the higher xG **{ours:.0%}** of the time. "
+                f"StatsBomb's professional model does it **{pro:.0%}** of the time, and it also knows where the "
+                "goalkeeper and defenders were; ours only sees the shot.")
+    st.caption("Shot data: StatsBomb open data.")
 
 
 STATS_LEAGUES = {"EPL": "Premier League", "LALIGA": "La Liga", "SERIEA": "Serie A", "BUNDESLIGA": "Bundesliga",
