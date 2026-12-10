@@ -1,15 +1,15 @@
-# Track record · updated 2026-12-09
+# Track record · updated 2026-12-10
 
 Every forecast here was saved *before* kickoff and scored afterwards. Only the latest pre-kickoff forecast per match counts; nothing is excluded after the fact.
 
-Scored matches: **310** · forecasts waiting for results: 58
+Scored matches: **319** · forecasts waiting for results: 49
 
 ## Overall
 
 | Model | Matches | Log loss ↓ | RPS ↓ | Result right | Exact score | Over 2.5 right | Both score right |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | League model (Dixon–Coles + Elo) | 265 | 0.9772 | 0.2055 | 54% | 11% | 56% | 58% |
-| Champions League model (cross-league Elo) | 45 | 0.9595 | 0.1979 | 58% | — | — | — |
+| Champions League model (cross-league Elo) | 54 | 1.0053 | 0.2086 | 54% | — | — | — |
 
 For reference: guessing 1/3 each gives log loss 1.0986. Over a full season our test-season log loss was ~0.99 and the market's ~0.98. With few matches, expect big swings: one weekend says almost nothing.
 
@@ -20,7 +20,7 @@ For reference: guessing 1/3 each gives log loss 1.0986. Over a full season our t
 | Model | 196 | 0.9740 | 54% |
 | Market | 196 | 0.9654 | 54% |
 
-Model minus market: +0.0087 (95% interval [-0.0063, +0.0246]).
+Model minus market: +0.0086 (95% interval [-0.0063, +0.0238]).
 
 ## By competition
 
@@ -31,7 +31,7 @@ Model minus market: +0.0087 (95% interval [-0.0063, +0.0246]).
 | LALIGA | 52 | 0.9643 | 56% |
 | LIGUE1 | 48 | 0.9768 | 56% |
 | SERIEA | 60 | 0.9238 | 57% |
-| UCL | 45 | 0.9595 | 58% |
+| UCL | 54 | 1.0053 | 54% |
 
 ## By week
 
@@ -42,7 +42,7 @@ Model minus market: +0.0087 (95% interval [-0.0063, +0.0246]).
 | 2026-11-16 | 45 | 0.9862 | 56% |
 | 2026-11-23 | 66 | 1.0260 | 52% |
 | 2026-11-30 | 60 | 1.0284 | 47% |
-| 2026-12-07 | 12 | 1.1918 | 50% |
+| 2026-12-07 | 21 | 1.2100 | 43% |
 
 ## Calibration (all outcomes)
 
@@ -50,10 +50,10 @@ When the model says X%, does it happen about X% of the time?
 
 | Predicted | Happened | Outcomes |
 |---:|---:|---:|
-| 15% | 14% | 161 |
-| 27% | 27% | 487 |
-| 49% | 48% | 202 |
-| 68% | 75% | 76 |
+| 15% | 14% | 163 |
+| 27% | 27% | 503 |
+| 49% | 48% | 210 |
+| 68% | 74% | 77 |
 | 86% | 50% | 4 |
 
 ## Biggest surprises
