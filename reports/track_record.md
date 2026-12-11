@@ -1,8 +1,8 @@
-# Track record · updated 2026-12-10
+# Track record · updated 2026-12-11
 
 Every forecast here was saved *before* kickoff and scored afterwards. Only the latest pre-kickoff forecast per match counts; nothing is excluded after the fact.
 
-Scored matches: **319** · forecasts waiting for results: 49
+Scored matches: **319** · forecasts waiting for results: 52
 
 ## Overall
 
@@ -20,7 +20,7 @@ For reference: guessing 1/3 each gives log loss 1.0986. Over a full season our t
 | Model | 196 | 0.9740 | 54% |
 | Market | 196 | 0.9654 | 54% |
 
-Model minus market: +0.0087 (95% interval [-0.0066, +0.0242]).
+Model minus market: +0.0088 (95% interval [-0.0071, +0.0247]).
 
 ## By competition
 
