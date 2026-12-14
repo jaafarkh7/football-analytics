@@ -87,6 +87,12 @@ a.fixture-link:hover .fixture {{ border-color: {GOLD}; }}
 .fixture .meta {{ display: block; font-family: Barlow, sans-serif; font-weight: 500; font-size: .8rem; color: {GREY}; }}
 .fixture .ph {{ color: {BLUE}; }} .fixture .pd {{ color: {GREY}; }} .fixture .pa {{ color: {ORANGE}; }}
 .fixture .likely {{ font-size: .8rem; color: {GREY}; margin-top: .3rem; }}
+.fixture.result .final {{ font-family: {DISPLAY}; font-weight: 700; font-size: clamp(2rem, 4vw, 2.6rem);
+                          line-height: 1; color: {CHALK}; margin: .15rem 0 .4rem; font-variant-numeric: tabular-nums; }}
+.fixture.result .final span {{ color: {GREY}; margin: 0 .35rem; }}
+.fixture .pred {{ font-size: .85rem; color: {GREY}; margin-top: .15rem; }}
+.fixture .pred b {{ color: {CHALK}; font-weight: 600; }}
+.fixture .tick {{ font-weight: 600; margin-left: .3rem; white-space: nowrap; }}
 .fixture.big .team {{ font-size: clamp(1.5rem, 3.6vw, 2.3rem); }}
 .fixture.big {{ padding: 1.3rem 1.4rem; }}
 .fixture .bar {{ display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: {LINE}; }}
@@ -282,6 +288,44 @@ def fixture_box(q, link: bool = True, big: bool = False) -> str:
     return body
 
 
+def our_pick(r) -> tuple[str, float, bool]:
+    """(what we said, its chance, whether it happened) for a scored match."""
+    probs = {"H": r.p_home, "D": r.p_draw, "A": r.p_away}
+    k = max(probs, key=probs.get)
+    label = {"H": f"{r.home_team} win", "D": "Draw", "A": f"{r.away_team} win"}[k]
+    return label, probs[k], k == r.result
+
+
+def exact_right(r) -> bool | None:
+    if not isinstance(r.top_score, str) or "-" not in r.top_score:
+        return None
+    return r.top_score.replace(" ", "") == f"{int(r.home_goals)}-{int(r.away_goals)}"
+
+
+def verdict(ok: bool | None) -> str:
+    if ok is None:
+        return ""
+    return (f"<span class='tick' style='color:{GREEN}'>✓ Right</span>" if ok
+            else f"<span class='tick' style='color:{RED}'>✗ Wrong</span>")
+
+
+def result_box(r) -> str:
+    """A finished match: the real score, then what we predicted, each marked right or wrong."""
+    label, p, ok = our_pick(r)
+    ex = exact_right(r)
+    score_line = (f"<div class='pred'>Predicted score <b>{r.top_score}</b> {verdict(ex)}</div>"
+                  if ex is not None else "")
+    return (
+        f"<div class='fixture result'>"
+        f"<div class='team home'><div class='crest'>{crest(r.home_team, 34)}</div>{r.home_team}"
+        f"<span class='side'>HOME</span></div>"
+        f"<div class='mid'><div class='when'>{LEAGUES.get(r.league, r.league)} · {pd.Timestamp(r.date):%a %d %b}</div>"
+        f"<div class='final'>{int(r.home_goals)}<span>–</span>{int(r.away_goals)}</div>"
+        f"<div class='pred'>We said <b>{label}</b> ({p:.0%}) {verdict(ok)}</div>{score_line}</div>"
+        f"<div class='team away'><div class='crest'>{crest(r.away_team, 34)}</div>{r.away_team}"
+        f"<span class='side'>AWAY</span></div></div>")
+
+
 def scoreboard(picks: pd.DataFrame) -> str:
     rows = "".join(fixture_box(q) for q in picks.itertuples())
     return (f"<div class='board'>{PITCH_LINES}<div class='board-head'><div class='board-title'>Matches to watch</div>"
@@ -302,6 +346,18 @@ def home() -> None:
         st.caption("Forecasts for the coming days appear here after the bot's morning run.")
     else:
         st.markdown(scoreboard(picks), unsafe_allow_html=True)
+
+    done = track_record()
+    if len(done):
+        # simply the most recent matches, right or wrong: no picking the ones that flatter us
+        latest = done.sort_values(["date", "league", "home_team"], ascending=[False, True, True]).head(6)
+        n_right = sum(our_pick(r)[2] for r in latest.itertuples())
+        rows = "".join(result_box(r) for r in latest.itertuples())
+        st.markdown(f"<div class='board'><div class='board-head'><div class='board-title'>Latest results</div>"
+                    f"<span>Final scores and what we predicted before kickoff. {n_right} of {len(latest)} "
+                    f"called right.</span></div><div class='fixtures'>{rows}</div></div>",
+                    unsafe_allow_html=True)
+        st.markdown("[Every result and our full record](forecasts)")
 
     t = track_record()
     week = t[t.date >= t.date.max() - pd.Timedelta(days=7)]
@@ -369,7 +425,12 @@ def forecasts() -> None:
         st.info("No scored matches yet.")
         return
     both = d.dropna(subset=["market_right"])
-    c = st.columns(3)
+    exact = [exact_right(r) for r in d.itertuples()]
+    exact = [e for e in exact if e is not None]
+    c = st.columns(4)
+    c[3].metric("Exact score right", f"{np.mean(exact):.0%}" if exact else "–",
+                help="How often our predicted score was the exact final score. Even the best models get this "
+                     "about 1 time in 10: football is low-scoring and random.")
     c[0].metric("Matches scored", len(d))
     c[1].metric("We called it right", f"{d.right.mean():.0%}", help="How often our favourite won.")
     if len(both):
@@ -419,6 +480,20 @@ def forecasts() -> None:
         "matches": "Matches",
         "right": st.column_config.ProgressColumn("Results right", format="%.0f%%", min_value=0, max_value=100)},
         width="stretch")
+
+    st.markdown("##### Every result")
+    rows = []
+    for r in d.sort_values("date", ascending=False).itertuples():
+        label, p, ok = our_pick(r)
+        ex = exact_right(r)
+        rows.append({"Date": r.date, "Competition": LEAGUES.get(r.league, r.league),
+                     "Match": f"{r.home_team} vs {r.away_team}", "Score": f"{int(r.home_goals)}–{int(r.away_goals)}",
+                     "We said": f"{label} ({p:.0%})", "Pick": "✓" if ok else "✗",
+                     "Predicted score": r.top_score if isinstance(r.top_score, str) else "–",
+                     "Exact": "" if ex is None else ("✓" if ex else "✗")})
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", height=420,
+                 column_config={"Date": st.column_config.DateColumn(format="ddd D MMM")})
+    st.caption("Our pick is the outcome we gave the highest chance before kickoff.")
 
     st.markdown("##### Upcoming forecasts")
     u = upcoming()
