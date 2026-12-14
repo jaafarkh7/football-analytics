@@ -42,7 +42,7 @@ CARD_COLORS = {YELLOW_CARD: "#F2C230", RED_CARD: "#D23B2E"}
 # ---------------- data ----------------
 
 def review_rows(matches: pd.DataFrame, forecasts: pd.DataFrame, now: pd.Timestamp,
-                skip_ids: set[str] = frozenset(), days: int = 3) -> pd.DataFrame:
+                skip_ids: set[str] = frozenset(), days: int = 4) -> pd.DataFrame:
     """Played matches of the last `days` days that we forecast before kickoff and that
     have shot data, with the forecast, the result and the deserved probabilities."""
     from fa.score import attach_results, eligible_forecasts

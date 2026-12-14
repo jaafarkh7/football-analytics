@@ -204,6 +204,54 @@ def load(source: str, last_season: int, leagues: list[str]) -> pd.DataFrame:
     return df
 
 
+def api_results(season: int, leagues: list[str], today: pd.Timestamp | None = None) -> pd.DataFrame:
+    """This season's finished league matches from football-data.org (5 requests). It has
+    scores and half-time scores within hours of full time, but no shots or odds."""
+    from fa.data.fixtures_api import COMPETITIONS, TEAM_MAP_PATH, get_client, matches_to_frame
+    tm = pd.read_csv(TEAM_MAP_PATH).dropna(subset=["our_name"])         # committed, no database needed
+    id_map = {int(i): (lg, n) for i, lg, n in zip(tm.id, tm.league, tm.our_name)}
+    client = get_client()
+    today = today or pd.Timestamp.now().normalize()
+    frames = []
+    for league, code in COMPETITIONS.items():
+        if league == "UCL" or league not in leagues:
+            continue
+        payload = client.get(f"/competitions/{code}/matches", status="FINISHED",
+                             dateFrom=f"{season}-07-01", dateTo=f"{today:%Y-%m-%d}")
+        fx = matches_to_frame(payload, league, id_map, statuses={"FINISHED"})
+        if len(fx):
+            fx = fx[(fx.home_league == league) & (fx.away_league == league)].dropna(subset=["home_goals"])
+        frames.append(fx)
+    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+
+
+def top_up(df: pd.DataFrame, api: pd.DataFrame, season: int) -> pd.DataFrame:
+    """Add the API's finished matches that football-data.co.uk hasn't published yet. A pairing
+    plays at each ground once a season, so (league, home, away) identifies a match even if the two
+    sources date it a day apart. Once the co.uk file has the match, its row (with shots and odds)
+    is the one kept and the API row is no longer added."""
+    if api.empty:
+        return df
+    have = set(zip(df[df.season == season].league, df[df.season == season].home_team,
+                   df[df.season == season].away_team))
+    new = api[[k not in have for k in zip(api.league, api.home_team, api.away_team)]]
+    if new.empty:
+        return df
+    rows = pd.DataFrame({"date": pd.to_datetime(new.date), "home_team": new.home_team,
+                         "away_team": new.away_team, "home_goals": new.home_goals.astype(int),
+                         "away_goals": new.away_goals.astype(int), "league": new.league, "season": season,
+                         "ht_home_goals": pd.to_numeric(new.ht_home, errors="coerce"),
+                         "ht_away_goals": pd.to_numeric(new.ht_away, errors="coerce"),
+                         "source": "football-data.org"})
+    for c in ("odds_home", "odds_draw", "odds_away", "home_shots", "away_shots", "home_sot", "away_sot"):
+        rows[c] = np.nan
+    out = pd.concat([df, rows], ignore_index=True)
+    out["result"] = [_result(h, a) for h, a in zip(out.home_goals, out.away_goals)]
+    out["match_id"] = (out.league + "_" + out.date.dt.strftime("%Y%m%d") + "_"
+                       + out.home_team.str.replace(" ", "") + "_" + out.away_team.str.replace(" ", ""))
+    return out.drop_duplicates("match_id").sort_values(["date", "league"]).reset_index(drop=True)
+
+
 def validate(df: pd.DataFrame) -> None:
     """Cheap sanity checks: catch broken downloads before they poison a model."""
     assert df.match_id.is_unique, "duplicate matches"
@@ -245,6 +293,8 @@ def export_current(df: pd.DataFrame, season: int) -> Path:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--source", choices=FETCHERS, default="football-data")
+    p.add_argument("--no-api", action="store_true",
+                   help="don't top up recent results from football-data.org")
     p.add_argument("--last-season", type=int, default=2026,
                    help="starting year of the last season to fetch (current season included)")
     p.add_argument("--leagues", nargs="+", default=list(LEAGUES))
@@ -252,6 +302,13 @@ def main() -> None:
 
     print(f"Downloading from {args.source} ...")
     df = load(args.source, args.last_season, args.leagues)
+    if not args.no_api:
+        try:                                    # scores the co.uk files haven't caught up with yet
+            before = len(df)
+            df = top_up(df, api_results(args.last_season, args.leagues), args.last_season)
+            print(f"  + {len(df) - before} recent results from football-data.org (not yet on football-data.co.uk)")
+        except (Exception, SystemExit) as e:
+            print(f"  (football-data.org top-up skipped: {type(e).__name__}: {str(e)[:100]})")
     validate(df)
 
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)

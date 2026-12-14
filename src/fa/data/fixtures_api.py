@@ -133,6 +133,8 @@ def matches_to_frame(payload: dict, league: str, id_map: dict[int, tuple[str, st
                      "home_league": h_league, "away_league": a_league,
                      "stage": m.get("stage"), "matchday": m.get("matchday"),
                      "home_goals": ft.get("home"), "away_goals": ft.get("away"),
+                     "ht_home": (score.get("halfTime") or {}).get("home"),
+                     "ht_away": (score.get("halfTime") or {}).get("away"),
                      "duration": score.get("duration")})
     return pd.DataFrame(rows)
 

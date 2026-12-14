@@ -167,6 +167,7 @@ odds) or `--source openfootball` (results only). Without odds, the bookmaker bas
 |---|---|---|
 | [football-data.co.uk](https://www.football-data.co.uk) | Results + market odds, 2014-15 → now | Default. Check their terms before any commercial use. |
 | [GitHub mirror](https://github.com/datasets/football-datasets) | Results + shots | Fallback copy of football-data.co.uk, no odds. |
+| [football-data.org](https://www.football-data.org) API | This season's scores + half-time, within hours | Top-up only: fills in matches football-data.co.uk hasn't published yet (no shots or odds), so results are scored the morning after. Skip with `--no-api`. |
 | [openfootball](https://github.com/openfootball/football.json) | Results only | Fallback. 2024-25 La Liga and Serie A each miss ~10 matches. |
 
 Table `matches`: one row per match (`league, season, date, home_team, away_team,
