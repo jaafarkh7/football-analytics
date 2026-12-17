@@ -1,4 +1,4 @@
-# Track record · updated 2026-12-16
+# Track record · updated 2026-12-17
 
 Every forecast here was saved *before* kickoff and scored afterwards. Only the latest pre-kickoff forecast per match counts; nothing is excluded after the fact.
 
@@ -20,7 +20,7 @@ For reference: guessing 1/3 each gives log loss 1.0986. Over a full season our t
 | Model | 240 | 0.9908 | 52% |
 | Market | 240 | 0.9856 | 50% |
 
-Model minus market: +0.0052 (95% interval [-0.0110, +0.0205]).
+Model minus market: +0.0050 (95% interval [-0.0109, +0.0202]).
 
 ## By competition
 
