@@ -1,14 +1,14 @@
-# Track record · updated 2026-12-20
+# Track record · updated 2026-12-21
 
 Every forecast here was saved *before* kickoff and scored afterwards. Only the latest pre-kickoff forecast per match counts; nothing is excluded after the fact.
 
-Scored matches: **387** · forecasts waiting for results: 30
+Scored matches: **404** · forecasts waiting for results: 13
 
 ## Overall
 
 | Model | Matches | Log loss ↓ | RPS ↓ | Result right | Exact score | Over 2.5 right | Both score right |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| League model (Dixon–Coles + Elo) | 333 | 0.9868 | 0.2067 | 53% | 9% | 59% | 57% |
+| League model (Dixon–Coles + Elo) | 350 | 0.9782 | 0.2050 | 54% | 10% | 59% | 58% |
 | Champions League model (cross-league Elo) | 54 | 1.0053 | 0.2086 | 54% | — | — | — |
 
 For reference: guessing 1/3 each gives log loss 1.0986. Over a full season our test-season log loss was ~0.99 and the market's ~0.98. With few matches, expect big swings: one weekend says almost nothing.
@@ -17,20 +17,20 @@ For reference: guessing 1/3 each gives log loss 1.0986. Over a full season our t
 
 | | Matches | Log loss ↓ | Result right |
 |---|---:|---:|---:|
-| Model | 257 | 0.9881 | 52% |
-| Market | 257 | 0.9801 | 51% |
+| Model | 274 | 0.9770 | 54% |
+| Market | 274 | 0.9698 | 52% |
 
-Model minus market: +0.0081 (95% interval [-0.0072, +0.0230]).
+Model minus market: +0.0071 (95% interval [-0.0081, +0.0214]).
 
 ## By competition
 
 | Competition | Matches | Log loss ↓ | Result right |
 |---|---:|---:|---:|
-| BUNDESLIGA | 60 | 0.9752 | 53% |
-| EPL | 75 | 1.0383 | 48% |
-| LALIGA | 66 | 0.9554 | 55% |
+| BUNDESLIGA | 63 | 0.9695 | 56% |
+| EPL | 79 | 1.0207 | 49% |
+| LALIGA | 71 | 0.9337 | 58% |
 | LIGUE1 | 57 | 0.9983 | 54% |
-| SERIEA | 75 | 0.9636 | 53% |
+| SERIEA | 80 | 0.9681 | 54% |
 | UCL | 54 | 1.0053 | 54% |
 
 ## By week
@@ -43,7 +43,7 @@ Model minus market: +0.0081 (95% interval [-0.0072, +0.0230]).
 | 2026-11-23 | 66 | 1.0260 | 52% |
 | 2026-11-30 | 60 | 1.0284 | 47% |
 | 2026-12-07 | 65 | 1.1164 | 42% |
-| 2026-12-14 | 24 | 0.9371 | 58% |
+| 2026-12-14 | 41 | 0.8840 | 68% |
 
 ## Calibration (all outcomes)
 
@@ -51,10 +51,10 @@ When the model says X%, does it happen about X% of the time?
 
 | Predicted | Happened | Outcomes |
 |---:|---:|---:|
-| 15% | 15% | 198 |
-| 27% | 27% | 616 |
-| 49% | 48% | 247 |
-| 68% | 70% | 94 |
+| 15% | 15% | 203 |
+| 27% | 27% | 649 |
+| 49% | 49% | 256 |
+| 68% | 71% | 98 |
 | 85% | 67% | 6 |
 
 ## Biggest surprises

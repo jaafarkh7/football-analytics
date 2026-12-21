@@ -1,10 +1,4 @@
 pair,date,league,home,away,home_goals,away_goals
-Alaves | Elche,2026-05-09,LALIGA,Elche,Alaves,1,1
-Alaves | Elche,2025-10-05,LALIGA,Alaves,Elche,3,1
-Alaves | Elche,2022-02-05,LALIGA,Elche,Alaves,3,1
-Alaves | Elche,2021-10-26,LALIGA,Alaves,Elche,1,0
-Alaves | Elche,2021-05-11,LALIGA,Elche,Alaves,0,2
-Alaves | Elche,2020-10-18,LALIGA,Alaves,Elche,0,2
 Arsenal | Crystal Palace,2026-05-24,EPL,Crystal Palace,Arsenal,1,2
 Arsenal | Crystal Palace,2025-10-26,EPL,Arsenal,Crystal Palace,1,0
 Arsenal | Crystal Palace,2025-04-23,EPL,Arsenal,Crystal Palace,2,2
@@ -29,30 +23,6 @@ Arsenal | Crystal Palace,2016-04-17,EPL,Arsenal,Crystal Palace,1,1
 Arsenal | Crystal Palace,2015-08-16,EPL,Crystal Palace,Arsenal,1,2
 Arsenal | Crystal Palace,2015-02-21,EPL,Crystal Palace,Arsenal,1,2
 Arsenal | Crystal Palace,2014-08-16,EPL,Arsenal,Crystal Palace,2,1
-Arsenal | Man United,2026-01-25,EPL,Arsenal,Man United,2,3
-Arsenal | Man United,2025-08-17,EPL,Man United,Arsenal,0,1
-Arsenal | Man United,2025-03-09,EPL,Man United,Arsenal,1,1
-Arsenal | Man United,2024-12-04,EPL,Arsenal,Man United,2,0
-Arsenal | Man United,2024-05-12,EPL,Man United,Arsenal,0,1
-Arsenal | Man United,2023-09-03,EPL,Arsenal,Man United,3,1
-Arsenal | Man United,2023-01-22,EPL,Arsenal,Man United,3,2
-Arsenal | Man United,2022-09-04,EPL,Man United,Arsenal,3,1
-Arsenal | Man United,2022-04-23,EPL,Arsenal,Man United,3,1
-Arsenal | Man United,2021-12-02,EPL,Man United,Arsenal,3,2
-Arsenal | Man United,2021-01-30,EPL,Arsenal,Man United,0,0
-Arsenal | Man United,2020-11-01,EPL,Man United,Arsenal,0,1
-Arsenal | Man United,2020-01-01,EPL,Arsenal,Man United,2,0
-Arsenal | Man United,2019-09-30,EPL,Man United,Arsenal,1,1
-Arsenal | Man United,2019-03-10,EPL,Arsenal,Man United,2,0
-Arsenal | Man United,2018-12-05,EPL,Man United,Arsenal,2,2
-Arsenal | Man United,2018-04-29,EPL,Man United,Arsenal,2,1
-Arsenal | Man United,2017-12-02,EPL,Arsenal,Man United,1,3
-Arsenal | Man United,2017-05-07,EPL,Arsenal,Man United,2,0
-Arsenal | Man United,2016-11-19,EPL,Man United,Arsenal,1,1
-Arsenal | Man United,2016-02-28,EPL,Man United,Arsenal,3,2
-Arsenal | Man United,2015-10-04,EPL,Arsenal,Man United,3,0
-Arsenal | Man United,2015-05-17,EPL,Man United,Arsenal,1,1
-Arsenal | Man United,2014-11-22,EPL,Arsenal,Man United,1,2
 Aston Villa | Chelsea,2026-03-04,EPL,Aston Villa,Chelsea,1,4
 Aston Villa | Chelsea,2025-12-27,EPL,Chelsea,Aston Villa,1,2
 Aston Villa | Chelsea,2025-02-22,EPL,Aston Villa,Chelsea,2,1
@@ -79,30 +49,6 @@ Aston Villa | Leeds,2022-03-10,EPL,Leeds,Aston Villa,0,3
 Aston Villa | Leeds,2022-02-09,EPL,Aston Villa,Leeds,3,3
 Aston Villa | Leeds,2021-02-27,EPL,Leeds,Aston Villa,0,1
 Aston Villa | Leeds,2020-10-23,EPL,Aston Villa,Leeds,0,3
-Atalanta | Napoli,2026-02-22,SERIEA,Atalanta,Napoli,2,1
-Atalanta | Napoli,2025-11-22,SERIEA,Napoli,Atalanta,3,1
-Atalanta | Napoli,2025-01-18,SERIEA,Atalanta,Napoli,2,3
-Atalanta | Napoli,2024-11-03,SERIEA,Napoli,Atalanta,0,3
-Atalanta | Napoli,2024-03-30,SERIEA,Napoli,Atalanta,0,3
-Atalanta | Napoli,2023-11-25,SERIEA,Atalanta,Napoli,1,2
-Atalanta | Napoli,2023-03-11,SERIEA,Napoli,Atalanta,2,0
-Atalanta | Napoli,2022-11-05,SERIEA,Atalanta,Napoli,1,2
-Atalanta | Napoli,2022-04-03,SERIEA,Atalanta,Napoli,1,3
-Atalanta | Napoli,2021-12-04,SERIEA,Napoli,Atalanta,2,3
-Atalanta | Napoli,2021-02-21,SERIEA,Atalanta,Napoli,4,2
-Atalanta | Napoli,2020-10-17,SERIEA,Napoli,Atalanta,4,1
-Atalanta | Napoli,2020-07-02,SERIEA,Atalanta,Napoli,2,0
-Atalanta | Napoli,2019-10-30,SERIEA,Napoli,Atalanta,2,2
-Atalanta | Napoli,2019-04-22,SERIEA,Napoli,Atalanta,1,2
-Atalanta | Napoli,2018-12-03,SERIEA,Atalanta,Napoli,1,2
-Atalanta | Napoli,2018-01-21,SERIEA,Atalanta,Napoli,0,1
-Atalanta | Napoli,2017-08-27,SERIEA,Napoli,Atalanta,3,1
-Atalanta | Napoli,2017-02-25,SERIEA,Napoli,Atalanta,0,2
-Atalanta | Napoli,2016-10-02,SERIEA,Atalanta,Napoli,1,0
-Atalanta | Napoli,2016-05-02,SERIEA,Napoli,Atalanta,2,1
-Atalanta | Napoli,2015-12-20,SERIEA,Atalanta,Napoli,1,3
-Atalanta | Napoli,2015-03-22,SERIEA,Napoli,Atalanta,1,1
-Atalanta | Napoli,2014-10-29,SERIEA,Atalanta,Napoli,1,1
 Ath Bilbao | Betis,2026-03-22,LALIGA,Ath Bilbao,Betis,2,1
 Ath Bilbao | Betis,2025-08-31,LALIGA,Betis,Ath Bilbao,1,2
 Ath Bilbao | Betis,2025-02-02,LALIGA,Betis,Ath Bilbao,2,2
@@ -125,52 +71,6 @@ Ath Bilbao | Betis,2017-04-27,LALIGA,Ath Bilbao,Betis,2,1
 Ath Bilbao | Betis,2016-12-11,LALIGA,Betis,Ath Bilbao,1,0
 Ath Bilbao | Betis,2016-03-13,LALIGA,Ath Bilbao,Betis,3,1
 Ath Bilbao | Betis,2015-11-01,LALIGA,Betis,Ath Bilbao,1,3
-Ath Madrid | Celta,2026-05-09,LALIGA,Ath Madrid,Celta,0,1
-Ath Madrid | Celta,2025-10-05,LALIGA,Celta,Ath Madrid,1,1
-Ath Madrid | Celta,2025-02-15,LALIGA,Ath Madrid,Celta,1,1
-Ath Madrid | Celta,2024-09-26,LALIGA,Celta,Ath Madrid,0,1
-Ath Madrid | Celta,2024-05-12,LALIGA,Ath Madrid,Celta,1,0
-Ath Madrid | Celta,2023-10-21,LALIGA,Celta,Ath Madrid,0,3
-Ath Madrid | Celta,2023-02-12,LALIGA,Celta,Ath Madrid,0,1
-Ath Madrid | Celta,2022-09-10,LALIGA,Ath Madrid,Celta,4,1
-Ath Madrid | Celta,2022-02-26,LALIGA,Ath Madrid,Celta,2,0
-Ath Madrid | Celta,2021-08-15,LALIGA,Celta,Ath Madrid,1,2
-Ath Madrid | Celta,2021-02-08,LALIGA,Ath Madrid,Celta,2,2
-Ath Madrid | Celta,2020-10-17,LALIGA,Celta,Ath Madrid,0,2
-Ath Madrid | Celta,2020-07-07,LALIGA,Celta,Ath Madrid,1,1
-Ath Madrid | Celta,2019-09-21,LALIGA,Ath Madrid,Celta,0,0
-Ath Madrid | Celta,2019-04-13,LALIGA,Ath Madrid,Celta,2,0
-Ath Madrid | Celta,2018-09-01,LALIGA,Celta,Ath Madrid,2,0
-Ath Madrid | Celta,2018-03-11,LALIGA,Ath Madrid,Celta,3,0
-Ath Madrid | Celta,2017-10-22,LALIGA,Celta,Ath Madrid,0,1
-Ath Madrid | Celta,2017-02-12,LALIGA,Ath Madrid,Celta,3,2
-Ath Madrid | Celta,2016-09-10,LALIGA,Celta,Ath Madrid,0,4
-Ath Madrid | Celta,2016-05-14,LALIGA,Ath Madrid,Celta,2,0
-Ath Madrid | Celta,2016-01-10,LALIGA,Celta,Ath Madrid,0,2
-Ath Madrid | Celta,2015-02-15,LALIGA,Celta,Ath Madrid,2,0
-Ath Madrid | Celta,2014-09-20,LALIGA,Ath Madrid,Celta,2,2
-Bologna | Fiorentina,2026-01-18,SERIEA,Bologna,Fiorentina,1,2
-Bologna | Fiorentina,2025-10-26,SERIEA,Fiorentina,Bologna,2,2
-Bologna | Fiorentina,2025-05-18,SERIEA,Fiorentina,Bologna,3,2
-Bologna | Fiorentina,2024-12-15,SERIEA,Bologna,Fiorentina,1,0
-Bologna | Fiorentina,2024-02-14,SERIEA,Bologna,Fiorentina,2,0
-Bologna | Fiorentina,2023-11-12,SERIEA,Fiorentina,Bologna,2,1
-Bologna | Fiorentina,2023-02-05,SERIEA,Fiorentina,Bologna,1,2
-Bologna | Fiorentina,2022-09-11,SERIEA,Bologna,Fiorentina,2,1
-Bologna | Fiorentina,2022-03-13,SERIEA,Fiorentina,Bologna,1,0
-Bologna | Fiorentina,2021-12-05,SERIEA,Bologna,Fiorentina,2,3
-Bologna | Fiorentina,2021-05-02,SERIEA,Bologna,Fiorentina,3,3
-Bologna | Fiorentina,2021-01-03,SERIEA,Fiorentina,Bologna,0,0
-Bologna | Fiorentina,2020-07-29,SERIEA,Fiorentina,Bologna,4,0
-Bologna | Fiorentina,2020-01-06,SERIEA,Bologna,Fiorentina,1,1
-Bologna | Fiorentina,2019-04-14,SERIEA,Fiorentina,Bologna,0,0
-Bologna | Fiorentina,2018-11-25,SERIEA,Bologna,Fiorentina,0,0
-Bologna | Fiorentina,2018-02-04,SERIEA,Bologna,Fiorentina,1,2
-Bologna | Fiorentina,2017-09-16,SERIEA,Fiorentina,Bologna,2,1
-Bologna | Fiorentina,2017-04-02,SERIEA,Fiorentina,Bologna,1,0
-Bologna | Fiorentina,2016-10-29,SERIEA,Bologna,Fiorentina,0,1
-Bologna | Fiorentina,2016-02-06,SERIEA,Bologna,Fiorentina,1,1
-Bologna | Fiorentina,2015-09-23,SERIEA,Fiorentina,Bologna,2,0
 Bournemouth | Tottenham,2026-01-07,EPL,Bournemouth,Tottenham,3,2
 Bournemouth | Tottenham,2025-08-30,EPL,Tottenham,Bournemouth,0,1
 Bournemouth | Tottenham,2025-03-09,EPL,Tottenham,Bournemouth,2,2
@@ -203,44 +103,6 @@ Brighton | Fulham,2021-01-27,EPL,Brighton,Fulham,0,0
 Brighton | Fulham,2020-12-16,EPL,Fulham,Brighton,0,0
 Brighton | Fulham,2019-01-29,EPL,Fulham,Brighton,4,2
 Brighton | Fulham,2018-09-01,EPL,Brighton,Fulham,2,2
-Brighton | Ipswich,2025-01-16,EPL,Ipswich,Brighton,0,2
-Brighton | Ipswich,2024-09-14,EPL,Brighton,Ipswich,0,0
-Cagliari | Torino,2026-05-17,SERIEA,Cagliari,Torino,2,1
-Cagliari | Torino,2025-12-27,SERIEA,Torino,Cagliari,1,2
-Cagliari | Torino,2025-01-24,SERIEA,Torino,Cagliari,2,0
-Cagliari | Torino,2024-10-20,SERIEA,Cagliari,Torino,3,2
-Cagliari | Torino,2024-01-26,SERIEA,Cagliari,Torino,1,2
-Cagliari | Torino,2023-08-21,SERIEA,Torino,Cagliari,0,0
-Cagliari | Torino,2022-02-27,SERIEA,Torino,Cagliari,1,2
-Cagliari | Torino,2021-12-06,SERIEA,Cagliari,Torino,1,1
-Cagliari | Torino,2021-02-19,SERIEA,Cagliari,Torino,0,1
-Cagliari | Torino,2020-10-18,SERIEA,Torino,Cagliari,2,3
-Cagliari | Torino,2020-06-27,SERIEA,Cagliari,Torino,4,2
-Cagliari | Torino,2019-10-27,SERIEA,Torino,Cagliari,1,1
-Cagliari | Torino,2019-04-14,SERIEA,Torino,Cagliari,1,1
-Cagliari | Torino,2018-11-26,SERIEA,Cagliari,Torino,0,0
-Cagliari | Torino,2018-03-31,SERIEA,Cagliari,Torino,0,4
-Cagliari | Torino,2017-10-29,SERIEA,Torino,Cagliari,2,1
-Cagliari | Torino,2017-04-09,SERIEA,Cagliari,Torino,2,3
-Cagliari | Torino,2016-11-05,SERIEA,Torino,Cagliari,5,1
-Cagliari | Torino,2015-02-15,SERIEA,Torino,Cagliari,1,1
-Cagliari | Torino,2014-09-24,SERIEA,Cagliari,Torino,1,2
-Crystal Palace | Sunderland,2026-01-17,EPL,Sunderland,Crystal Palace,2,1
-Crystal Palace | Sunderland,2025-09-13,EPL,Crystal Palace,Sunderland,0,0
-Crystal Palace | Sunderland,2017-02-04,EPL,Crystal Palace,Sunderland,0,4
-Crystal Palace | Sunderland,2016-09-24,EPL,Sunderland,Crystal Palace,2,3
-Crystal Palace | Sunderland,2016-03-01,EPL,Sunderland,Crystal Palace,2,2
-Crystal Palace | Sunderland,2015-11-23,EPL,Crystal Palace,Sunderland,0,1
-Crystal Palace | Sunderland,2015-04-11,EPL,Sunderland,Crystal Palace,1,4
-Crystal Palace | Sunderland,2014-11-03,EPL,Crystal Palace,Sunderland,1,3
-Everton | Nott'm Forest,2025-12-30,EPL,Nott'm Forest,Everton,0,2
-Everton | Nott'm Forest,2025-12-06,EPL,Everton,Nott'm Forest,3,0
-Everton | Nott'm Forest,2025-04-12,EPL,Nott'm Forest,Everton,0,1
-Everton | Nott'm Forest,2024-12-29,EPL,Everton,Nott'm Forest,0,2
-Everton | Nott'm Forest,2024-04-21,EPL,Everton,Nott'm Forest,2,0
-Everton | Nott'm Forest,2023-12-02,EPL,Nott'm Forest,Everton,0,1
-Everton | Nott'm Forest,2023-03-05,EPL,Nott'm Forest,Everton,2,2
-Everton | Nott'm Forest,2022-08-20,EPL,Everton,Nott'm Forest,1,1
 Everton | Sunderland,2026-05-17,EPL,Everton,Sunderland,1,3
 Everton | Sunderland,2025-11-03,EPL,Sunderland,Everton,1,1
 Everton | Sunderland,2017-02-25,EPL,Everton,Sunderland,2,0
@@ -249,108 +111,10 @@ Everton | Sunderland,2016-05-11,EPL,Sunderland,Everton,3,0
 Everton | Sunderland,2015-11-01,EPL,Everton,Sunderland,6,2
 Everton | Sunderland,2015-05-09,EPL,Everton,Sunderland,0,2
 Everton | Sunderland,2014-11-09,EPL,Sunderland,Everton,1,1
-Freiburg | Stuttgart,2026-02-01,BUNDESLIGA,Stuttgart,Freiburg,1,0
-Freiburg | Stuttgart,2025-09-13,BUNDESLIGA,Freiburg,Stuttgart,3,1
-Freiburg | Stuttgart,2025-01-18,BUNDESLIGA,Stuttgart,Freiburg,4,0
-Freiburg | Stuttgart,2024-08-24,BUNDESLIGA,Freiburg,Stuttgart,3,1
-Freiburg | Stuttgart,2024-02-03,BUNDESLIGA,Freiburg,Stuttgart,1,3
-Freiburg | Stuttgart,2023-09-02,BUNDESLIGA,Stuttgart,Freiburg,5,0
-Freiburg | Stuttgart,2023-02-11,BUNDESLIGA,Freiburg,Stuttgart,2,1
-Freiburg | Stuttgart,2022-08-20,BUNDESLIGA,Stuttgart,Freiburg,0,1
-Freiburg | Stuttgart,2022-01-22,BUNDESLIGA,Freiburg,Stuttgart,2,0
-Freiburg | Stuttgart,2021-08-28,BUNDESLIGA,Stuttgart,Freiburg,2,3
-Freiburg | Stuttgart,2021-01-23,BUNDESLIGA,Freiburg,Stuttgart,2,1
-Freiburg | Stuttgart,2020-09-19,BUNDESLIGA,Stuttgart,Freiburg,2,3
-Freiburg | Stuttgart,2019-02-03,BUNDESLIGA,Stuttgart,Freiburg,2,2
-Freiburg | Stuttgart,2018-09-16,BUNDESLIGA,Freiburg,Stuttgart,3,3
-Freiburg | Stuttgart,2018-03-16,BUNDESLIGA,Freiburg,Stuttgart,1,2
-Freiburg | Stuttgart,2017-10-29,BUNDESLIGA,Stuttgart,Freiburg,3,0
-Freiburg | Stuttgart,2015-04-25,BUNDESLIGA,Stuttgart,Freiburg,2,2
-Freiburg | Stuttgart,2014-11-28,BUNDESLIGA,Freiburg,Stuttgart,1,4
-Genoa | Udinese,2026-03-20,SERIEA,Genoa,Udinese,0,2
-Genoa | Udinese,2025-12-08,SERIEA,Udinese,Genoa,1,2
-Genoa | Udinese,2025-04-04,SERIEA,Genoa,Udinese,1,0
-Genoa | Udinese,2024-12-01,SERIEA,Udinese,Genoa,0,2
-Genoa | Udinese,2024-02-24,SERIEA,Genoa,Udinese,2,0
-Genoa | Udinese,2023-10-01,SERIEA,Udinese,Genoa,2,2
-Genoa | Udinese,2022-01-22,SERIEA,Genoa,Udinese,0,0
-Genoa | Udinese,2021-11-28,SERIEA,Udinese,Genoa,0,0
-Genoa | Udinese,2021-03-13,SERIEA,Genoa,Udinese,1,1
-Genoa | Udinese,2020-11-22,SERIEA,Udinese,Genoa,1,0
-Genoa | Udinese,2020-07-05,SERIEA,Udinese,Genoa,2,2
-Genoa | Udinese,2019-11-03,SERIEA,Genoa,Udinese,1,3
-Genoa | Udinese,2019-03-30,SERIEA,Udinese,Genoa,2,0
-Genoa | Udinese,2018-10-28,SERIEA,Genoa,Udinese,2,2
-Genoa | Udinese,2018-01-28,SERIEA,Genoa,Udinese,0,1
-Genoa | Udinese,2017-09-10,SERIEA,Udinese,Genoa,1,0
-Genoa | Udinese,2017-04-09,SERIEA,Udinese,Genoa,3,0
-Genoa | Udinese,2016-11-06,SERIEA,Genoa,Udinese,1,1
-Genoa | Udinese,2016-02-21,SERIEA,Genoa,Udinese,2,1
-Genoa | Udinese,2015-10-04,SERIEA,Udinese,Genoa,1,1
-Genoa | Udinese,2015-04-04,SERIEA,Genoa,Udinese,1,1
-Genoa | Udinese,2014-11-02,SERIEA,Udinese,Genoa,2,4
-Getafe | Levante,2026-04-13,LALIGA,Levante,Getafe,1,0
-Getafe | Levante,2025-09-27,LALIGA,Getafe,Levante,1,1
-Getafe | Levante,2022-02-04,LALIGA,Getafe,Levante,3,0
-Getafe | Levante,2021-10-16,LALIGA,Levante,Getafe,0,0
-Getafe | Levante,2021-05-16,LALIGA,Getafe,Levante,2,1
-Getafe | Levante,2020-12-05,LALIGA,Levante,Getafe,3,0
-Getafe | Levante,2020-07-19,LALIGA,Levante,Getafe,1,0
-Getafe | Levante,2019-12-01,LALIGA,Getafe,Levante,4,0
-Getafe | Levante,2019-02-02,LALIGA,Levante,Getafe,0,0
-Getafe | Levante,2018-10-06,LALIGA,Getafe,Levante,0,1
-Getafe | Levante,2018-03-10,LALIGA,Getafe,Levante,0,1
-Getafe | Levante,2017-10-21,LALIGA,Levante,Getafe,1,1
-Getafe | Levante,2016-02-19,LALIGA,Levante,Getafe,3,0
-Getafe | Levante,2015-09-27,LALIGA,Getafe,Levante,3,0
-Getafe | Levante,2015-04-25,LALIGA,Getafe,Levante,0,1
-Getafe | Levante,2014-12-08,LALIGA,Levante,Getafe,1,1
-Hoffenheim | Union Berlin,2026-01-31,BUNDESLIGA,Hoffenheim,Union Berlin,3,1
-Hoffenheim | Union Berlin,2025-09-13,BUNDESLIGA,Union Berlin,Hoffenheim,2,4
-Hoffenheim | Union Berlin,2025-02-08,BUNDESLIGA,Hoffenheim,Union Berlin,0,4
-Hoffenheim | Union Berlin,2024-09-21,BUNDESLIGA,Union Berlin,Hoffenheim,2,1
-Hoffenheim | Union Berlin,2024-02-17,BUNDESLIGA,Hoffenheim,Union Berlin,0,1
-Hoffenheim | Union Berlin,2023-09-23,BUNDESLIGA,Union Berlin,Hoffenheim,0,2
-Hoffenheim | Union Berlin,2023-05-20,BUNDESLIGA,Hoffenheim,Union Berlin,4,2
-Hoffenheim | Union Berlin,2023-01-21,BUNDESLIGA,Union Berlin,Hoffenheim,3,1
-Hoffenheim | Union Berlin,2022-01-15,BUNDESLIGA,Union Berlin,Hoffenheim,2,1
-Hoffenheim | Union Berlin,2021-08-22,BUNDESLIGA,Hoffenheim,Union Berlin,2,2
-Hoffenheim | Union Berlin,2021-02-28,BUNDESLIGA,Union Berlin,Hoffenheim,1,1
-Hoffenheim | Union Berlin,2020-11-02,BUNDESLIGA,Hoffenheim,Union Berlin,1,3
-Hoffenheim | Union Berlin,2020-06-20,BUNDESLIGA,Hoffenheim,Union Berlin,4,0
-Hoffenheim | Union Berlin,2019-12-17,BUNDESLIGA,Union Berlin,Hoffenheim,0,2
 Hull | Liverpool,2017-02-04,EPL,Hull,Liverpool,2,0
 Hull | Liverpool,2016-09-24,EPL,Liverpool,Hull,5,1
 Hull | Liverpool,2015-04-28,EPL,Hull,Liverpool,1,0
 Hull | Liverpool,2014-10-25,EPL,Liverpool,Hull,0,0
-La Coruna | Real Madrid,2018-01-21,LALIGA,Real Madrid,La Coruna,7,1
-La Coruna | Real Madrid,2017-08-20,LALIGA,La Coruna,Real Madrid,0,3
-La Coruna | Real Madrid,2017-04-26,LALIGA,La Coruna,Real Madrid,2,6
-La Coruna | Real Madrid,2016-12-10,LALIGA,Real Madrid,La Coruna,3,2
-La Coruna | Real Madrid,2016-05-14,LALIGA,La Coruna,Real Madrid,0,2
-La Coruna | Real Madrid,2016-01-09,LALIGA,Real Madrid,La Coruna,5,0
-La Coruna | Real Madrid,2015-02-14,LALIGA,Real Madrid,La Coruna,2,0
-La Coruna | Real Madrid,2014-09-20,LALIGA,La Coruna,Real Madrid,2,8
-M'gladbach | Schalke 04,2023-02-04,BUNDESLIGA,M'gladbach,Schalke 04,0,0
-M'gladbach | Schalke 04,2022-08-13,BUNDESLIGA,Schalke 04,M'gladbach,2,2
-M'gladbach | Schalke 04,2021-03-20,BUNDESLIGA,Schalke 04,M'gladbach,0,3
-M'gladbach | Schalke 04,2020-11-28,BUNDESLIGA,M'gladbach,Schalke 04,4,1
-M'gladbach | Schalke 04,2020-01-17,BUNDESLIGA,Schalke 04,M'gladbach,2,0
-M'gladbach | Schalke 04,2019-08-17,BUNDESLIGA,M'gladbach,Schalke 04,0,0
-M'gladbach | Schalke 04,2019-02-02,BUNDESLIGA,Schalke 04,M'gladbach,0,2
-M'gladbach | Schalke 04,2018-09-15,BUNDESLIGA,M'gladbach,Schalke 04,2,1
-M'gladbach | Schalke 04,2018-04-28,BUNDESLIGA,Schalke 04,M'gladbach,1,1
-M'gladbach | Schalke 04,2017-12-09,BUNDESLIGA,M'gladbach,Schalke 04,1,1
-M'gladbach | Schalke 04,2017-03-04,BUNDESLIGA,M'gladbach,Schalke 04,4,2
-M'gladbach | Schalke 04,2016-10-02,BUNDESLIGA,Schalke 04,M'gladbach,4,0
-M'gladbach | Schalke 04,2016-03-18,BUNDESLIGA,Schalke 04,M'gladbach,2,1
-M'gladbach | Schalke 04,2015-10-25,BUNDESLIGA,M'gladbach,Schalke 04,3,1
-M'gladbach | Schalke 04,2015-02-06,BUNDESLIGA,Schalke 04,M'gladbach,1,0
-M'gladbach | Schalke 04,2014-09-13,BUNDESLIGA,M'gladbach,Schalke 04,4,1
-Malaga | Vallecano,2016-04-20,LALIGA,Malaga,Vallecano,1,1
-Malaga | Vallecano,2015-12-13,LALIGA,Vallecano,Malaga,1,2
-Malaga | Vallecano,2015-03-21,LALIGA,Vallecano,Malaga,1,0
-Malaga | Vallecano,2014-10-26,LALIGA,Malaga,Vallecano,4,0
 Man City | Newcastle,2026-02-21,EPL,Man City,Newcastle,2,1
 Man City | Newcastle,2025-11-22,EPL,Newcastle,Man City,2,1
 Man City | Newcastle,2025-02-15,EPL,Man City,Newcastle,4,0
@@ -381,5 +145,3 @@ Man United | Nott'm Forest,2023-12-30,EPL,Nott'm Forest,Man United,2,1
 Man United | Nott'm Forest,2023-08-26,EPL,Man United,Nott'm Forest,3,2
 Man United | Nott'm Forest,2023-04-16,EPL,Nott'm Forest,Man United,0,2
 Man United | Nott'm Forest,2022-12-27,EPL,Man United,Nott'm Forest,3,0
-Monza | Venezia,2025-04-12,SERIEA,Venezia,Monza,1,0
-Monza | Venezia,2024-10-27,SERIEA,Monza,Venezia,2,2
