@@ -23,6 +23,18 @@ Arsenal | Crystal Palace,2016-04-17,EPL,Arsenal,Crystal Palace,1,1
 Arsenal | Crystal Palace,2015-08-16,EPL,Crystal Palace,Arsenal,1,2
 Arsenal | Crystal Palace,2015-02-21,EPL,Crystal Palace,Arsenal,1,2
 Arsenal | Crystal Palace,2014-08-16,EPL,Arsenal,Crystal Palace,2,1
+Arsenal | Fulham,2026-05-02,EPL,Arsenal,Fulham,3,0
+Arsenal | Fulham,2025-10-18,EPL,Fulham,Arsenal,0,1
+Arsenal | Fulham,2025-04-01,EPL,Arsenal,Fulham,2,1
+Arsenal | Fulham,2024-12-08,EPL,Fulham,Arsenal,1,1
+Arsenal | Fulham,2023-12-31,EPL,Fulham,Arsenal,2,1
+Arsenal | Fulham,2023-08-26,EPL,Arsenal,Fulham,2,2
+Arsenal | Fulham,2023-03-12,EPL,Fulham,Arsenal,0,3
+Arsenal | Fulham,2022-08-27,EPL,Arsenal,Fulham,2,1
+Arsenal | Fulham,2021-04-18,EPL,Arsenal,Fulham,1,1
+Arsenal | Fulham,2020-09-12,EPL,Fulham,Arsenal,0,3
+Arsenal | Fulham,2019-01-01,EPL,Arsenal,Fulham,4,1
+Arsenal | Fulham,2018-10-07,EPL,Fulham,Arsenal,1,5
 Aston Villa | Leeds,2026-02-21,EPL,Aston Villa,Leeds,1,1
 Aston Villa | Leeds,2025-11-23,EPL,Leeds,Aston Villa,1,2
 Aston Villa | Leeds,2023-01-13,EPL,Aston Villa,Leeds,2,1
@@ -31,6 +43,42 @@ Aston Villa | Leeds,2022-03-10,EPL,Leeds,Aston Villa,0,3
 Aston Villa | Leeds,2022-02-09,EPL,Aston Villa,Leeds,3,3
 Aston Villa | Leeds,2021-02-27,EPL,Leeds,Aston Villa,0,1
 Aston Villa | Leeds,2020-10-23,EPL,Aston Villa,Leeds,0,3
+Aston Villa | Liverpool,2026-05-15,EPL,Aston Villa,Liverpool,4,2
+Aston Villa | Liverpool,2025-11-01,EPL,Liverpool,Aston Villa,2,0
+Aston Villa | Liverpool,2025-02-19,EPL,Aston Villa,Liverpool,2,2
+Aston Villa | Liverpool,2024-11-09,EPL,Liverpool,Aston Villa,2,0
+Aston Villa | Liverpool,2024-05-13,EPL,Aston Villa,Liverpool,3,3
+Aston Villa | Liverpool,2023-09-03,EPL,Liverpool,Aston Villa,3,0
+Aston Villa | Liverpool,2023-05-20,EPL,Liverpool,Aston Villa,1,1
+Aston Villa | Liverpool,2022-12-26,EPL,Aston Villa,Liverpool,1,3
+Aston Villa | Liverpool,2022-05-10,EPL,Aston Villa,Liverpool,1,2
+Aston Villa | Liverpool,2021-12-11,EPL,Liverpool,Aston Villa,1,0
+Aston Villa | Liverpool,2021-04-10,EPL,Liverpool,Aston Villa,2,1
+Aston Villa | Liverpool,2020-10-04,EPL,Aston Villa,Liverpool,7,2
+Aston Villa | Liverpool,2020-07-05,EPL,Liverpool,Aston Villa,2,0
+Aston Villa | Liverpool,2019-11-02,EPL,Aston Villa,Liverpool,1,2
+Aston Villa | Liverpool,2016-02-14,EPL,Aston Villa,Liverpool,0,6
+Aston Villa | Liverpool,2015-09-26,EPL,Liverpool,Aston Villa,3,2
+Aston Villa | Liverpool,2015-01-17,EPL,Aston Villa,Liverpool,0,2
+Aston Villa | Liverpool,2014-09-13,EPL,Liverpool,Aston Villa,0,1
+Bournemouth | Crystal Palace,2026-05-03,EPL,Bournemouth,Crystal Palace,3,0
+Bournemouth | Crystal Palace,2025-10-18,EPL,Crystal Palace,Bournemouth,3,3
+Bournemouth | Crystal Palace,2025-04-19,EPL,Crystal Palace,Bournemouth,0,0
+Bournemouth | Crystal Palace,2024-12-26,EPL,Bournemouth,Crystal Palace,0,0
+Bournemouth | Crystal Palace,2024-04-02,EPL,Bournemouth,Crystal Palace,1,0
+Bournemouth | Crystal Palace,2023-12-06,EPL,Crystal Palace,Bournemouth,0,2
+Bournemouth | Crystal Palace,2023-05-13,EPL,Crystal Palace,Bournemouth,2,0
+Bournemouth | Crystal Palace,2022-12-31,EPL,Bournemouth,Crystal Palace,0,2
+Bournemouth | Crystal Palace,2020-06-20,EPL,Bournemouth,Crystal Palace,0,2
+Bournemouth | Crystal Palace,2019-12-03,EPL,Crystal Palace,Bournemouth,1,0
+Bournemouth | Crystal Palace,2019-05-12,EPL,Crystal Palace,Bournemouth,5,3
+Bournemouth | Crystal Palace,2018-10-01,EPL,Bournemouth,Crystal Palace,2,1
+Bournemouth | Crystal Palace,2018-04-07,EPL,Bournemouth,Crystal Palace,2,2
+Bournemouth | Crystal Palace,2017-12-09,EPL,Crystal Palace,Bournemouth,2,2
+Bournemouth | Crystal Palace,2017-01-31,EPL,Bournemouth,Crystal Palace,0,2
+Bournemouth | Crystal Palace,2016-08-27,EPL,Crystal Palace,Bournemouth,1,1
+Bournemouth | Crystal Palace,2016-02-02,EPL,Crystal Palace,Bournemouth,1,2
+Bournemouth | Crystal Palace,2015-12-26,EPL,Bournemouth,Crystal Palace,0,0
 Bournemouth | Tottenham,2026-01-07,EPL,Bournemouth,Tottenham,3,2
 Bournemouth | Tottenham,2025-08-30,EPL,Tottenham,Bournemouth,0,1
 Bournemouth | Tottenham,2025-03-09,EPL,Tottenham,Bournemouth,2,2
@@ -63,6 +111,50 @@ Brighton | Fulham,2021-01-27,EPL,Brighton,Fulham,0,0
 Brighton | Fulham,2020-12-16,EPL,Fulham,Brighton,0,0
 Brighton | Fulham,2019-01-29,EPL,Fulham,Brighton,4,2
 Brighton | Fulham,2018-09-01,EPL,Brighton,Fulham,2,2
+Brighton | Tottenham,2026-04-18,EPL,Tottenham,Brighton,2,2
+Brighton | Tottenham,2025-09-20,EPL,Brighton,Tottenham,2,2
+Brighton | Tottenham,2025-05-25,EPL,Tottenham,Brighton,1,4
+Brighton | Tottenham,2024-10-06,EPL,Brighton,Tottenham,3,2
+Brighton | Tottenham,2024-02-10,EPL,Tottenham,Brighton,2,1
+Brighton | Tottenham,2023-12-28,EPL,Brighton,Tottenham,4,2
+Brighton | Tottenham,2023-04-08,EPL,Tottenham,Brighton,2,1
+Brighton | Tottenham,2022-10-08,EPL,Brighton,Tottenham,0,1
+Brighton | Tottenham,2022-04-16,EPL,Tottenham,Brighton,0,1
+Brighton | Tottenham,2022-03-16,EPL,Brighton,Tottenham,0,2
+Brighton | Tottenham,2021-01-31,EPL,Brighton,Tottenham,1,0
+Brighton | Tottenham,2020-11-01,EPL,Tottenham,Brighton,2,1
+Brighton | Tottenham,2019-12-26,EPL,Tottenham,Brighton,2,1
+Brighton | Tottenham,2019-10-05,EPL,Brighton,Tottenham,3,0
+Brighton | Tottenham,2019-04-23,EPL,Tottenham,Brighton,1,0
+Brighton | Tottenham,2018-09-22,EPL,Brighton,Tottenham,1,2
+Brighton | Tottenham,2018-04-17,EPL,Brighton,Tottenham,1,1
+Brighton | Tottenham,2017-12-13,EPL,Tottenham,Brighton,2,0
+Chelsea | Ipswich,2025-04-13,EPL,Chelsea,Ipswich,2,2
+Chelsea | Ipswich,2024-12-30,EPL,Ipswich,Chelsea,2,0
+Everton | Man City,2026-05-04,EPL,Everton,Man City,3,3
+Everton | Man City,2025-10-18,EPL,Man City,Everton,2,0
+Everton | Man City,2025-04-19,EPL,Everton,Man City,0,2
+Everton | Man City,2024-12-26,EPL,Man City,Everton,1,1
+Everton | Man City,2024-02-10,EPL,Man City,Everton,2,0
+Everton | Man City,2023-12-27,EPL,Everton,Man City,1,3
+Everton | Man City,2023-05-14,EPL,Everton,Man City,0,3
+Everton | Man City,2022-12-31,EPL,Man City,Everton,1,1
+Everton | Man City,2022-02-26,EPL,Everton,Man City,0,1
+Everton | Man City,2021-11-21,EPL,Man City,Everton,3,0
+Everton | Man City,2021-05-23,EPL,Man City,Everton,5,0
+Everton | Man City,2021-02-17,EPL,Everton,Man City,1,3
+Everton | Man City,2020-01-01,EPL,Man City,Everton,2,1
+Everton | Man City,2019-09-28,EPL,Everton,Man City,1,3
+Everton | Man City,2019-02-06,EPL,Everton,Man City,0,2
+Everton | Man City,2018-12-15,EPL,Man City,Everton,3,1
+Everton | Man City,2018-03-31,EPL,Everton,Man City,1,3
+Everton | Man City,2017-08-21,EPL,Man City,Everton,1,1
+Everton | Man City,2017-01-15,EPL,Everton,Man City,4,0
+Everton | Man City,2016-10-15,EPL,Man City,Everton,1,1
+Everton | Man City,2016-01-13,EPL,Man City,Everton,0,0
+Everton | Man City,2015-08-23,EPL,Everton,Man City,0,2
+Everton | Man City,2015-01-10,EPL,Everton,Man City,1,1
+Everton | Man City,2014-12-06,EPL,Man City,Everton,1,0
 Everton | Sunderland,2026-05-17,EPL,Everton,Sunderland,1,3
 Everton | Sunderland,2025-11-03,EPL,Sunderland,Everton,1,1
 Everton | Sunderland,2017-02-25,EPL,Everton,Sunderland,2,0
@@ -105,3 +197,19 @@ Man United | Nott'm Forest,2023-12-30,EPL,Nott'm Forest,Man United,2,1
 Man United | Nott'm Forest,2023-08-26,EPL,Man United,Nott'm Forest,3,2
 Man United | Nott'm Forest,2023-04-16,EPL,Nott'm Forest,Man United,0,2
 Man United | Nott'm Forest,2022-12-27,EPL,Man United,Nott'm Forest,3,0
+Man United | Sunderland,2026-05-09,EPL,Sunderland,Man United,0,0
+Man United | Sunderland,2025-10-04,EPL,Man United,Sunderland,2,0
+Man United | Sunderland,2017-04-09,EPL,Sunderland,Man United,0,3
+Man United | Sunderland,2016-12-26,EPL,Man United,Sunderland,3,1
+Man United | Sunderland,2016-02-13,EPL,Sunderland,Man United,2,1
+Man United | Sunderland,2015-09-26,EPL,Man United,Sunderland,3,0
+Man United | Sunderland,2015-02-28,EPL,Man United,Sunderland,2,0
+Man United | Sunderland,2014-08-24,EPL,Sunderland,Man United,1,1
+Newcastle | Nott'm Forest,2026-05-10,EPL,Nott'm Forest,Newcastle,1,1
+Newcastle | Nott'm Forest,2025-10-05,EPL,Newcastle,Nott'm Forest,2,0
+Newcastle | Nott'm Forest,2025-02-23,EPL,Newcastle,Nott'm Forest,4,3
+Newcastle | Nott'm Forest,2024-11-10,EPL,Nott'm Forest,Newcastle,1,3
+Newcastle | Nott'm Forest,2024-02-10,EPL,Nott'm Forest,Newcastle,2,3
+Newcastle | Nott'm Forest,2023-12-26,EPL,Newcastle,Nott'm Forest,1,3
+Newcastle | Nott'm Forest,2023-03-17,EPL,Nott'm Forest,Newcastle,1,2
+Newcastle | Nott'm Forest,2022-08-06,EPL,Newcastle,Nott'm Forest,2,0
