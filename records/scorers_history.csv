@@ -9599,3 +9599,603 @@ date,competition,player,team,goals,assists
 2026-12-24,UCL,Dominik Szoboszlai,Liverpool,1,1
 2026-12-24,UCL,Suleiman Camara Sanneh,Sl. Bratislava,1,0
 2026-12-24,UCL,Geny Catamo,Sporting CP,1,0
+2026-12-25,EPL,Erling Haaland,Man City,15,0
+2026-12-25,EPL,Dominic Calvert-Lewin,Leeds,9,2
+2026-12-25,EPL,Nicolas Jackson,Aston Villa,9,1
+2026-12-25,EPL,Harvey Barnes,Newcastle,8,3
+2026-12-25,EPL,Alysson,Aston Villa,8,0
+2026-12-25,EPL,Thierno Barry,Everton,7,2
+2026-12-25,EPL,Alexander Isak,Liverpool,7,0
+2026-12-25,EPL,Bruno Fernandes,Man United,7,4
+2026-12-25,EPL,Oliver McBurnie,Hull,7,3
+2026-12-25,EPL,Kai Havertz,Arsenal,6,1
+2026-12-25,EPL,Marcus Tavernier,Bournemouth,6,1
+2026-12-25,EPL,Morgan Rogers,Chelsea,6,2
+2026-12-25,EPL,Pascal Groß,Brighton,6,4
+2026-12-25,EPL,Evanilson,Bournemouth,6,5
+2026-12-25,EPL,Martin Ødegaard,Arsenal,5,1
+2026-12-25,EPL,Keane Lewis-Potter,Brentford,5,1
+2026-12-25,EPL,João Pedro,Chelsea,5,3
+2026-12-25,EPL,Rayan Cherki,Man City,5,2
+2026-12-25,EPL,Bryan Mbeumo,Man United,5,1
+2026-12-25,EPL,Liam Delap,Nott'm Forest,5,0
+2026-12-25,EPL,Jean-Philippe Mateta,Crystal Palace,5,0
+2026-12-25,EPL,Kiernan Dewsbury Hall,Everton,4,1
+2026-12-25,EPL,Cole Palmer,Chelsea,4,3
+2026-12-25,EPL,Dan Ndoye,Nott'm Forest,4,1
+2026-12-25,EPL,Kevin Schade,Brentford,4,0
+2026-12-25,EPL,Mohamed Belloumi,Hull,4,3
+2026-12-25,EPL,Charalampos Kostoulas,Brighton,4,2
+2026-12-25,EPL,Noah Okafor,Leeds,4,0
+2026-12-25,EPL,Jack Rudoni,Coventry,4,3
+2026-12-25,EPL,Diego Gómez,Brighton,4,4
+2026-12-25,EPL,James Maddison,Tottenham,4,0
+2026-12-25,EPL,Rodrigo Muniz,Fulham,4,1
+2026-12-25,EPL,Emanuel Emegha,Chelsea,4,0
+2026-12-25,EPL,Bukayo Saka,Arsenal,3,0
+2026-12-25,EPL,Emersonn,Ipswich,3,1
+2026-12-25,EPL,Vitaly Janelt,Brentford,3,0
+2026-12-25,EPL,Jack Hinshelwood,Brighton,3,0
+2026-12-25,EPL,Cody Gakpo,Liverpool,3,3
+2026-12-25,EPL,Dominik Szoboszlai,Liverpool,3,1
+2026-12-25,EPL,Morgan Gibbs-White,Nott'm Forest,3,4
+2026-12-25,EPL,Víctor Muñoz,Liverpool,3,1
+2026-12-25,EPL,Wilson Isidor,Sunderland,3,0
+2026-12-25,EPL,Pedro Neto,Chelsea,3,5
+2026-12-25,EPL,Leif Davis,Ipswich,3,1
+2026-12-25,EPL,Enzo Le Fée,Sunderland,3,1
+2026-12-25,EPL,Jørgen Strand Larsen,Crystal Palace,3,1
+2026-12-25,EPL,Justin Kluivert,Bournemouth,3,3
+2026-12-25,EPL,Bruno Guimarães,Arsenal,3,0
+2026-12-25,EPL,Yasin Ayari,Brighton,3,1
+2026-12-25,EPL,Thiago,Brentford,3,3
+2026-12-25,EPL,Johan Manzambi,Aston Villa,3,7
+2026-12-25,EPL,Enzo Fernández,Man City,3,1
+2026-12-25,EPL,Brian Brobbey,Sunderland,3,0
+2026-12-25,EPL,Matheus Cunha,Man United,3,2
+2026-12-25,EPL,Yeremi Pino,Crystal Palace,3,3
+2026-12-25,EPL,Dango Ouattara,Brentford,3,3
+2026-12-25,EPL,Tatsuhiro Sakamoto,Coventry,3,0
+2026-12-25,EPL,Florian Wirtz,Liverpool,3,6
+2026-12-25,EPL,Matias Fernandez-Pardo,Newcastle,3,0
+2026-12-25,EPL,Jack Clarke,Ipswich,2,2
+2026-12-25,EPL,Maxim De Cuyper,Brighton,2,5
+2026-12-25,EPL,Anthony Elanga,Newcastle,2,1
+2026-12-25,EPL,Joe Willock,Newcastle,2,1
+2026-12-25,EPL,Joshua King,Fulham,2,1
+2026-12-25,EPL,Malick Yalcouyé,Brighton,2,0
+2026-12-25,EPL,Jayden Bogle,Leeds,2,0
+2026-12-25,EPL,Tyrick Mitchell,Crystal Palace,2,0
+2026-12-25,EPL,Zian Flemming,Ipswich,2,0
+2026-12-25,EPL,Igor Jesus,Nott'm Forest,2,0
+2026-12-25,EPL,Jaidon Anthony,Brentford,2,4
+2026-12-25,EPL,Fabio Carvalho,Brentford,2,1
+2026-12-25,EPL,Jan Paul van Hecke,Tottenham,2,0
+2026-12-25,EPL,Antoine Semenyo,Man City,2,3
+2026-12-25,EPL,Jordan Henderson,Chelsea,2,1
+2026-12-25,EPL,John McGinn,Aston Villa,2,5
+2026-12-25,EPL,Kristoffer Ajer,Brentford,2,0
+2026-12-25,EPL,Dominic Solanke,Tottenham,2,1
+2026-12-25,EPL,Noni Madueke,Arsenal,2,0
+2026-12-25,EPL,Julio Enciso,Ipswich,2,3
+2026-12-25,EPL,Gabriel Magalhães,Arsenal,2,1
+2026-12-25,EPL,Taiwo Awoniyi,Coventry,2,0
+2026-12-25,EPL,Florentino,Ipswich,2,0
+2026-12-25,EPL,Eberechi Eze,Arsenal,2,0
+2026-12-25,EPL,Sean Longstaff,Leeds,2,1
+2026-12-25,EPL,Callum Wilson,Brentford,2,0
+2026-12-25,EPL,João Gomes,Aston Villa,2,2
+2026-12-25,EPL,Brandon Thomas-Asante,Coventry,2,2
+2026-12-25,EPL,Levi Colwill,Chelsea,2,0
+2026-12-25,EPL,Estevao,Chelsea,2,0
+2026-12-25,EPL,Brian Madjo,Aston Villa,2,0
+2026-12-25,EPL,Darío Osorio,Crystal Palace,2,3
+2026-12-25,EPL,Semi Ajayi,Hull,1,0
+2026-12-25,EPL,Nobel Mendy,Hull,1,0
+2026-12-25,EPL,Nilson Angulo,Sunderland,1,1
+2026-12-25,EPL,Anton Stach,Leeds,1,0
+2026-12-25,EPL,Michael Kayode,Brentford,1,1
+2026-12-25,EPL,Marc Guéhi,Man City,1,1
+2026-12-25,EPL,Joško Gvardiol,Man City,1,5
+2026-12-25,EPL,Gonzalo García,Fulham,1,0
+2026-12-25,EPL,Alex Scott,Bournemouth,1,1
+2026-12-25,LALIGA,Raphinha,Barcelona,24,4
+2026-12-25,LALIGA,Kylian Mbappé,Real Madrid,17,4
+2026-12-25,LALIGA,Yassir Zabiri,Santander,13,0
+2026-12-25,LALIGA,Lamine Yamal,Barcelona,12,11
+2026-12-25,LALIGA,Fermín López,Barcelona,10,6
+2026-12-25,LALIGA,Ante Budimir,Osasuna,10,0
+2026-12-25,LALIGA,Roberto Fernández,Espanol,9,1
+2026-12-25,LALIGA,Adrián,Malaga,9,1
+2026-12-25,LALIGA,Georges Mikautadze,Villarreal,8,1
+2026-12-25,LALIGA,Lucas Boyé,Alaves,8,1
+2026-12-25,LALIGA,Alejandro Grimaldo,Ath Madrid,8,2
+2026-12-25,LALIGA,Pierre-Emerick Aubameyang,La Coruna,7,2
+2026-12-25,LALIGA,Álex Baena,Ath Madrid,7,4
+2026-12-25,LALIGA,Sergio Camello,Vallecano,7,2
+2026-12-25,LALIGA,Jude Bellingham,Real Madrid,6,6
+2026-12-25,LALIGA,Luka Sučić,Sociedad,6,0
+2026-12-25,LALIGA,Fer Niño,Elche,6,0
+2026-12-25,LALIGA,Álex Berenguer,Ath Bilbao,6,6
+2026-12-25,LALIGA,Toni Martínez,Alaves,6,0
+2026-12-25,LALIGA,Isaac,Sevilla,5,2
+2026-12-25,LALIGA,Giuliano Simeone,Ath Madrid,5,3
+2026-12-25,LALIGA,Brugui,Levante,5,1
+2026-12-25,LALIGA,Arda Guler,Real Madrid,5,8
+2026-12-25,LALIGA,Jonathan David,Ath Madrid,5,4
+2026-12-25,LALIGA,Gabriel Jesus,Barcelona,5,1
+2026-12-25,LALIGA,Abdessamad Ezzalzouli,Betis,5,0
+2026-12-25,LALIGA,Jorge de Frutos,Vallecano,5,2
+2026-12-25,LALIGA,Mariano Díaz,Alaves,4,5
+2026-12-25,LALIGA,Álvaro García,Vallecano,4,2
+2026-12-25,LALIGA,Pape Gueye,Villarreal,4,1
+2026-12-25,LALIGA,Carlos Espí,Real Madrid,4,0
+2026-12-25,LALIGA,Pablo García,Santander,4,0
+2026-12-25,LALIGA,Orri Oskarsson,Sociedad,4,1
+2026-12-25,LALIGA,Nico Williams,Ath Bilbao,4,2
+2026-12-25,LALIGA,Iván Romero,Levante,4,0
+2026-12-25,LALIGA,Isco,Betis,4,2
+2026-12-25,LALIGA,Mikel Oyarzabal,Sociedad,4,5
+2026-12-25,LALIGA,Ruben Vargas,Sevilla,4,0
+2026-12-25,LALIGA,Nicolas Pépé,Villarreal,3,2
+2026-12-25,LALIGA,Kang-in Lee,Ath Madrid,3,2
+2026-12-25,LALIGA,Rodrigo Riquelme,Betis,3,0
+2026-12-25,LALIGA,Enes Ünal,Getafe,3,1
+2026-12-25,LALIGA,Karim Adeyemi,Barcelona,3,4
+2026-12-25,LALIGA,Vinicius Junior,Real Madrid,3,3
+2026-12-25,LALIGA,Bartra,Betis,3,0
+2026-12-25,LALIGA,Umar Sadiq,Valencia,3,0
+2026-12-25,LALIGA,Roberto Navarro,Ath Bilbao,3,0
+2026-12-25,LALIGA,Oihan Sancet,Ath Bilbao,3,2
+2026-12-25,LALIGA,Canales,Santander,3,1
+2026-12-25,LALIGA,Martin Satriano,Getafe,3,2
+2026-12-25,LALIGA,Iñaki Williams,Ath Bilbao,3,4
+2026-12-25,LALIGA,Ferran Jutglà,Celta,3,0
+2026-12-25,LALIGA,Cucho Hernández,Betis,3,2
+2026-12-25,LALIGA,Pablo Duran,Celta,3,0
+2026-12-25,LALIGA,Youssouf Fofana,Sevilla,3,4
+2026-12-25,LALIGA,Anthony Gordon,Barcelona,3,5
+2026-12-25,LALIGA,Yan Diomandé,Real Madrid,3,3
+2026-12-25,LALIGA,Gonçalo Guedes,Sociedad,3,1
+2026-12-25,LALIGA,Félix Correia,Sevilla,3,3
+2026-12-25,LALIGA,Nsongo Tonfack,La Coruna,3,0
+2026-12-25,LALIGA,Carlos Romero,Villarreal,3,0
+2026-12-25,LALIGA,Arnaut Danjuma,Valencia,3,1
+2026-12-25,LALIGA,Petar Ratkov,Levante,3,1
+2026-12-25,LALIGA,Peque,Sevilla,2,1
+2026-12-25,LALIGA,Aitor Paredes Casamichana,Ath Bilbao,2,0
+2026-12-25,LALIGA,Marc Pubill,Ath Madrid,2,0
+2026-12-25,LALIGA,Gerard Moreno,Villarreal,2,0
+2026-12-25,LALIGA,Buba,Elche,2,0
+2026-12-25,LALIGA,Adrián de la Fuente,Levante,2,2
+2026-12-25,LALIGA,Ander Barrenetxea,Sociedad,2,2
+2026-12-25,LALIGA,Miguel Ángel Sierra,Sevilla,2,0
+2026-12-25,LALIGA,Troy Parrott,Betis,2,1
+2026-12-25,LALIGA,Adrià Pedrosa,Vallecano,2,1
+2026-12-25,LALIGA,João Cancelo,Barcelona,2,3
+2026-12-25,LALIGA,Carlos Dotor,Malaga,2,0
+2026-12-25,LALIGA,Alberto Moleiro,Villarreal,2,7
+2026-12-25,LALIGA,Germán Valera,Elche,2,2
+2026-12-25,LALIGA,Ilaix Moriba,Celta,2,0
+2026-12-25,LALIGA,Antonio Rüdiger,Real Madrid,2,0
+2026-12-25,LALIGA,Ayoze Pérez,Villarreal,2,3
+2026-12-25,LALIGA,Carlos Soler,Sociedad,2,3
+2026-12-25,LALIGA,Mario Soriano,La Coruna,2,2
+2026-12-25,LALIGA,Robbie Ure,Sevilla,2,2
+2026-12-25,LALIGA,Dani Requena,Levante,2,1
+2026-12-25,LALIGA,Dani Olmo,Barcelona,2,4
+2026-12-25,LALIGA,Karl Etta Eyong,Levante,2,1
+2026-12-25,LALIGA,Pepelu,Valencia,2,0
+2026-12-25,LALIGA,Julián Álvarez,Ath Madrid,2,6
+2026-12-25,LALIGA,Kike Salas,Sevilla,2,1
+2026-12-25,LALIGA,Tajon Buchanan,Villarreal,2,0
+2026-12-25,LALIGA,Ángel Pérez,Alaves,2,6
+2026-12-25,LALIGA,Aimar Oroz,Osasuna,2,0
+2026-12-25,LALIGA,Aymeric Laporte,Ath Bilbao,2,0
+2026-12-25,LALIGA,Nelson Deossa,Betis,2,2
+2026-12-25,LALIGA,Nahuel Tenaglia,Alaves,1,0
+2026-12-25,LALIGA,Mikel Rodríguez,Alaves,1,0
+2026-12-25,LALIGA,Jon Guridi,Sevilla,1,1
+2026-12-25,LALIGA,Andrés Martín,Santander,1,0
+2026-12-25,LALIGA,Sergio Martínez,Santander,1,0
+2026-12-25,LALIGA,Tyrhys Dolan,Espanol,1,1
+2026-12-25,SERIEA,Donyell Malen,Roma,14,3
+2026-12-25,SERIEA,Gustavo Varela,Monza,13,1
+2026-12-25,SERIEA,Nikola Krstović,Atalanta,11,2
+2026-12-25,SERIEA,Marcus Thuram-Ulien,Inter,10,3
+2026-12-25,SERIEA,Francesco Esposito,Inter,9,2
+2026-12-25,SERIEA,Antonio Raimondo,Frosinone,9,0
+2026-12-25,SERIEA,Anastasios Douvikas,Como,7,1
+2026-12-25,SERIEA,Mateo Pellegrino,Fiorentina,7,0
+2026-12-25,SERIEA,Lautaro Martínez,Inter,7,5
+2026-12-25,SERIEA,Tijjani Noslin,Lazio,7,5
+2026-12-25,SERIEA,Christian Pulisic,Milan,7,1
+2026-12-25,SERIEA,Alphadjo Cisse,Milan,6,0
+2026-12-25,SERIEA,Adrien Rabiot,Milan,6,6
+2026-12-25,SERIEA,Che Adams,Torino,6,0
+2026-12-25,SERIEA,Davide Frattesi,Lazio,6,1
+2026-12-25,SERIEA,Milutin Osmajić,Genoa,6,1
+2026-12-25,SERIEA,Gustav Isaksen,Lazio,6,4
+2026-12-25,SERIEA,Matias Soule,Roma,5,3
+2026-12-25,SERIEA,Rodrigo Mora,Roma,5,1
+2026-12-25,SERIEA,Nico Paz,Como,5,5
+2026-12-25,SERIEA,Daniel Maldini,Cagliari,5,1
+2026-12-25,SERIEA,Mattia Zaccagni,Lazio,5,7
+2026-12-25,SERIEA,Giacomo Calò,Frosinone,5,2
+2026-12-25,SERIEA,Scott McTominay,Napoli,5,0
+2026-12-25,SERIEA,Nick Woltemade,Juventus,5,1
+2026-12-25,SERIEA,Kevin De Bruyne,Napoli,4,2
+2026-12-25,SERIEA,Rasmus Højlund,Napoli,4,0
+2026-12-25,SERIEA,Franco Mastantuono,Fiorentina,4,0
+2026-12-25,SERIEA,Diego Moreira,Milan,4,4
+2026-12-25,SERIEA,Jacobo Ramón,Como,4,0
+2026-12-25,SERIEA,Nicolò Barella,Inter,4,3
+2026-12-25,SERIEA,Franck Kessié,Atalanta,4,0
+2026-12-25,SERIEA,Kristian Thorstvedt,Sassuolo,4,0
+2026-12-25,SERIEA,Romano Schmid,Frosinone,4,4
+2026-12-25,SERIEA,Eljif Elmas,Atalanta,4,1
+2026-12-25,SERIEA,Tomáš Bobček,Frosinone,4,1
+2026-12-25,SERIEA,Hakan Çalhanoğlu,Inter,3,0
+2026-12-25,SERIEA,Bremer,Juventus,3,1
+2026-12-25,SERIEA,Niccolo Pisilli,Roma,3,0
+2026-12-25,SERIEA,Gonçalo Ramos,Milan,3,2
+2026-12-25,SERIEA,Jurgen Ekkelenkamp,Udinese,3,2
+2026-12-25,SERIEA,Martin Baturina,Como,3,1
+2026-12-25,SERIEA,Rolando Mandragora,Torino,3,2
+2026-12-25,SERIEA,Jay Robinson,Monza,3,1
+2026-12-25,SERIEA,Simone Lontani,Parma,3,0
+2026-12-25,SERIEA,Giorgi Kvernadze,Frosinone,3,4
+2026-12-25,SERIEA,Vasilije Adzic,Sassuolo,3,1
+2026-12-25,SERIEA,Akor Adams,Venezia,3,0
+2026-12-25,SERIEA,Sebastiano Esposito,Sassuolo,3,2
+2026-12-25,SERIEA,Ange-Yoan Bonny,Inter,3,0
+2026-12-25,SERIEA,Federico Bernardeschi,Bologna,3,0
+2026-12-25,SERIEA,Junior Messias,Genoa,3,2
+2026-12-25,SERIEA,Petar Sucic,Inter,3,0
+2026-12-25,SERIEA,Randal Kolo Muani,Juventus,3,2
+2026-12-25,SERIEA,Tommaso Pobega,Bologna,3,0
+2026-12-25,SERIEA,Giovanni Simeone,Torino,3,1
+2026-12-25,SERIEA,Samuel Mbangula,Bologna,3,1
+2026-12-25,SERIEA,Charles De Ketelaere,Atalanta,3,3
+2026-12-25,SERIEA,Alieu Njie,Fiorentina,3,2
+2026-12-25,SERIEA,Nicolò Zaniolo,Udinese,3,1
+2026-12-25,SERIEA,Farés Ghedjemis,Frosinone,3,5
+2026-12-25,SERIEA,Hassane Kamara,Udinese,2,3
+2026-12-25,SERIEA,Piotr Zieliński,Inter,2,2
+2026-12-25,SERIEA,Tiago Gabriel,Lecce,2,1
+2026-12-25,SERIEA,Cas Odenthal,Sassuolo,2,0
+2026-12-25,SERIEA,Domenico Berardi,Sassuolo,2,1
+2026-12-25,SERIEA,Teun Koopmeiners,Juventus,2,1
+2026-12-25,SERIEA,Assane Diao,Como,2,1
+2026-12-25,SERIEA,Matteo Politano,Napoli,2,4
+2026-12-25,SERIEA,Éderson,Atalanta,2,0
+2026-12-25,SERIEA,Mario Hermoso,Roma,2,0
+2026-12-25,SERIEA,Roberto Piccoli,Bologna,2,1
+2026-12-25,SERIEA,Antoine Hainaut,Venezia,2,3
+2026-12-25,SERIEA,Gianluca Scamacca,Atalanta,2,0
+2026-12-25,SERIEA,Lassana Coulibaly,Lecce,2,2
+2026-12-25,SERIEA,Ricardo Mangas,Monza,2,3
+2026-12-25,SERIEA,Edon Zhegrova,Juventus,2,3
+2026-12-25,SERIEA,Kieron Bowie,Sassuolo,2,1
+2026-12-25,SERIEA,José Romero,Parma,2,0
+2026-12-25,SERIEA,James Abankwah,Udinese,2,0
+2026-12-25,SERIEA,Carlos Augusto Lobaton,Inter,2,2
+2026-12-25,SERIEA,Idrissa Guèye,Udinese,2,0
+2026-12-25,SERIEA,Sandro Kulenović,Torino,2,0
+2026-12-25,SERIEA,Manu Koné,Roma,2,1
+2026-12-25,SERIEA,Álex Jiménez,Fiorentina,2,4
+2026-12-25,SERIEA,Francisco Conceição,Juventus,2,2
+2026-12-25,SERIEA,Riccardo Orsolini,Bologna,2,0
+2026-12-25,SERIEA,Andrea Pinamonti,Lazio,2,1
+2026-12-25,SERIEA,Santiago Castro,Roma,2,2
+2026-12-25,SERIEA,Emanuele Lulli,Roma,2,2
+2026-12-25,SERIEA,Konan N'Dri,Lecce,2,1
+2026-12-25,SERIEA,Oliver Nielsen,Lazio,2,0
+2026-12-25,SERIEA,Fisayo Dele-Bashiru,Lazio,2,3
+2026-12-25,SERIEA,Leonardo Balerdi,Roma,2,0
+2026-12-25,SERIEA,Kenneth Taylor,Lazio,2,2
+2026-12-25,SERIEA,Mikael Egill Ellertsson,Genoa,2,1
+2026-12-25,SERIEA,Romano Floriani,Lazio,2,0
+2026-12-25,SERIEA,M'Bala Nzola,Cagliari,2,0
+2026-12-25,SERIEA,Daniel Birligea,Frosinone,2,0
+2026-12-25,SERIEA,Lucas Da Cunha,Como,2,0
+2026-12-25,BUNDESLIGA,Patrik Schick,Leverkusen,14,2
+2026-12-25,BUNDESLIGA,Niclas Füllkrug,Werder Bremen,11,1
+2026-12-25,BUNDESLIGA,Phillip Tietz,Mainz,9,0
+2026-12-25,BUNDESLIGA,Younes Ebnoutalib,Ein Frankfurt,8,2
+2026-12-25,BUNDESLIGA,Igor Matanovic,Freiburg,8,1
+2026-12-25,BUNDESLIGA,Michael Gregoritsch,Augsburg,8,0
+2026-12-25,BUNDESLIGA,Christopher Nkunku,RB Leipzig,8,3
+2026-12-25,BUNDESLIGA,Michael Olise,Bayern Munich,7,3
+2026-12-25,BUNDESLIGA,Said El Mala,FC Koln,7,4
+2026-12-25,BUNDESLIGA,Yuito Suzuki,Freiburg,7,0
+2026-12-25,BUNDESLIGA,Felix Kalu Nmecha,Dortmund,7,0
+2026-12-25,BUNDESLIGA,Jonathan Burkardt,Ein Frankfurt,6,2
+2026-12-25,BUNDESLIGA,Romulo Cruz,RB Leipzig,6,0
+2026-12-25,BUNDESLIGA,Luis Díaz,Bayern Munich,5,1
+2026-12-25,BUNDESLIGA,Antonio Nusa,RB Leipzig,5,8
+2026-12-25,BUNDESLIGA,Adam Daghim,Hoffenheim,5,2
+2026-12-25,BUNDESLIGA,Sehrou Guirassy,Dortmund,5,2
+2026-12-25,BUNDESLIGA,Ermedin Demirovic,Stuttgart,5,1
+2026-12-25,BUNDESLIGA,Maurice Krattenmacher,Elversberg,5,2
+2026-12-25,BUNDESLIGA,Adam Hložek,Hoffenheim,5,1
+2026-12-25,BUNDESLIGA,Stefano Marino,Paderborn,5,0
+2026-12-25,BUNDESLIGA,Francis Onyeka,Elversberg,5,1
+2026-12-25,BUNDESLIGA,Afonso Moreira,Leverkusen,5,2
+2026-12-25,BUNDESLIGA,Dayot Upamecano,Bayern Munich,4,0
+2026-12-25,BUNDESLIGA,Eren Dinkci,Werder Bremen,4,1
+2026-12-25,BUNDESLIGA,Fábio Silva,Dortmund,4,2
+2026-12-25,BUNDESLIGA,Joseph Scally,M'gladbach,4,1
+2026-12-25,BUNDESLIGA,Maximilian Eggestein,Freiburg,4,0
+2026-12-25,BUNDESLIGA,Fabian Rieder,Augsburg,4,6
+2026-12-25,BUNDESLIGA,Harry Kane,Bayern Munich,4,7
+2026-12-25,BUNDESLIGA,Steffen Tigges,Paderborn,4,2
+2026-12-25,BUNDESLIGA,Anthony Caci,Mainz,4,3
+2026-12-25,BUNDESLIGA,Wael Mohya,M'gladbach,4,2
+2026-12-25,BUNDESLIGA,Christoph Baumgartner,RB Leipzig,4,1
+2026-12-25,BUNDESLIGA,Noel Futkeu,Elversberg,4,3
+2026-12-25,BUNDESLIGA,Ridle Baku,RB Leipzig,3,0
+2026-12-25,BUNDESLIGA,Rocco Reitz,RB Leipzig,3,0
+2026-12-25,BUNDESLIGA,Lukas Petkov,Elversberg,3,3
+2026-12-25,BUNDESLIGA,Christian Kofane,Leverkusen,3,0
+2026-12-25,BUNDESLIGA,Anton Kade,Augsburg,3,1
+2026-12-25,BUNDESLIGA,Bilal El Khannouss,Stuttgart,3,1
+2026-12-25,BUNDESLIGA,Nicolás Ezequiel Fernández,Leverkusen,3,0
+2026-12-25,BUNDESLIGA,Ibrahim Maza,Leverkusen,3,5
+2026-12-25,BUNDESLIGA,Ransford Königsdörffer,Mainz,3,0
+2026-12-25,BUNDESLIGA,Robin Fellhauer,Augsburg,3,1
+2026-12-25,BUNDESLIGA,Maximilian Mittelstädt,Stuttgart,3,1
+2026-12-25,BUNDESLIGA,Tidiam Gomis,RB Leipzig,3,4
+2026-12-25,BUNDESLIGA,Miro Muheim,Hamburg,3,1
+2026-12-25,BUNDESLIGA,Nathaniel Brown,Bayern Munich,3,2
+2026-12-25,BUNDESLIGA,Janik Haberer,Union Berlin,3,0
+2026-12-25,BUNDESLIGA,Mikey Moore,FC Koln,3,1
+2026-12-25,BUNDESLIGA,Marius Bülter,FC Koln,3,0
+2026-12-25,BUNDESLIGA,Josha Vagnoman,Stuttgart,2,1
+2026-12-25,BUNDESLIGA,Aleksandar Pavlović,Bayern Munich,2,1
+2026-12-25,BUNDESLIGA,Leopold Querfeld,Union Berlin,2,1
+2026-12-25,BUNDESLIGA,Tim Skarke,Union Berlin,2,1
+2026-12-25,BUNDESLIGA,Cole Campbell,Elversberg,2,0
+2026-12-25,BUNDESLIGA,David Mokwa Ntusu,Elversberg,2,1
+2026-12-25,BUNDESLIGA,Thijs Dallinga,FC Koln,2,0
+2026-12-25,BUNDESLIGA,Rodrigo Ribeiro,Augsburg,2,0
+2026-12-25,BUNDESLIGA,Grischa Prömel,Stuttgart,2,1
+2026-12-25,BUNDESLIGA,Marco Grüll,Werder Bremen,2,6
+2026-12-25,BUNDESLIGA,Tim Lemperle,Hoffenheim,2,1
+2026-12-25,BUNDESLIGA,Hugo Bolin,M'gladbach,2,0
+2026-12-25,BUNDESLIGA,Felix Keidel,Elversberg,2,1
+2026-12-25,BUNDESLIGA,Sheraldo Becker,Mainz,2,4
+2026-12-25,BUNDESLIGA,Alexis Claude Maurice,Augsburg,2,3
+2026-12-25,BUNDESLIGA,Adil Aouchiche,Schalke 04,2,1
+2026-12-25,BUNDESLIGA,Can Uzun,Ein Frankfurt,2,3
+2026-12-25,BUNDESLIGA,Yannik Engelhardt,Freiburg,2,1
+2026-12-25,BUNDESLIGA,Lennart Karl,Bayern Munich,2,2
+2026-12-25,BUNDESLIGA,Ismael Saibari,Bayern Munich,2,3
+2026-12-25,BUNDESLIGA,Nicolás Capaldo,Hamburg,2,0
+2026-12-25,BUNDESLIGA,Yussuf Poulsen,Hamburg,2,0
+2026-12-25,BUNDESLIGA,Ragnar Ache,FC Koln,2,0
+2026-12-25,BUNDESLIGA,Florian Neuhaus,M'gladbach,2,1
+2026-12-25,BUNDESLIGA,Shuto Machino,M'gladbach,2,1
+2026-12-25,BUNDESLIGA,Derry Scherhant,Freiburg,2,5
+2026-12-25,BUNDESLIGA,Maximilian Beier,Dortmund,2,3
+2026-12-25,BUNDESLIGA,Ludovit Reis,Werder Bremen,2,1
+2026-12-25,BUNDESLIGA,Benedict Hollerbach,Mainz,2,1
+2026-12-25,BUNDESLIGA,Chris Führich,Stuttgart,2,2
+2026-12-25,BUNDESLIGA,Bambase Conte,Hoffenheim,2,2
+2026-12-25,BUNDESLIGA,Terem Moffi,Hamburg,2,0
+2026-12-25,BUNDESLIGA,Ezechiel Banzuzi,RB Leipzig,2,2
+2026-12-25,BUNDESLIGA,Keisuke Goto,Freiburg,2,1
+2026-12-25,BUNDESLIGA,Lasse Günther,Elversberg,2,0
+2026-12-25,BUNDESLIGA,Mert Kömür,Augsburg,2,0
+2026-12-25,BUNDESLIGA,Alexander Prass,Hoffenheim,2,1
+2026-12-25,BUNDESLIGA,Jae-sung Lee,Mainz,2,1
+2026-12-25,BUNDESLIGA,Albert Gronbaek Erlykke,Hamburg,2,5
+2026-12-25,BUNDESLIGA,Marvin Pieringer,Paderborn,2,0
+2026-12-25,BUNDESLIGA,Fisnik Asllani,Hoffenheim,2,3
+2026-12-25,BUNDESLIGA,Abdulay Bah,Augsburg,2,1
+2026-12-25,BUNDESLIGA,Justin Njinmah,Werder Bremen,2,0
+2026-12-25,BUNDESLIGA,Franck Honorat,M'gladbach,2,2
+2026-12-25,BUNDESLIGA,Deniz Zeitler,Paderborn,2,0
+2026-12-25,BUNDESLIGA,Hwang Heechan,Schalke 04,2,1
+2026-12-25,BUNDESLIGA,Emmanuel Latte Lath,Union Berlin,1,1
+2026-12-25,BUNDESLIGA,Ozan Kabak,Hoffenheim,1,0
+2026-12-25,LIGUE1,Esteban Lepaul,Rennes,12,2
+2026-12-25,LIGUE1,Amine Gouiri,Marseille,11,4
+2026-12-25,LIGUE1,Lassine Sinayoko,Paris FC,9,5
+2026-12-25,LIGUE1,Sepe Elye Wahi,Nice,9,2
+2026-12-25,LIGUE1,Cameron Archer,Auxerre,7,0
+2026-12-25,LIGUE1,Boulaye Dia,Rennes,7,0
+2026-12-25,LIGUE1,Louis Mafouta,Le Mans,6,0
+2026-12-25,LIGUE1,Ferrán Torres,Paris SG,6,2
+2026-12-25,LIGUE1,Amine El Ouazzani,Angers,6,1
+2026-12-25,LIGUE1,Ludovic Ajorque,Brest,6,2
+2026-12-25,LIGUE1,Casper Tengstedt,Toulouse,6,2
+2026-12-25,LIGUE1,Abdallah Sima,Lens,6,1
+2026-12-25,LIGUE1,Josh Maja,Le Havre,6,0
+2026-12-25,LIGUE1,Florian Thauvin,Lens,5,10
+2026-12-25,LIGUE1,Kamory Doumbia,Brest,4,3
+2026-12-25,LIGUE1,Sebastian Szymański,Rennes,4,2
+2026-12-25,LIGUE1,Gessime Yassine,Strasbourg,4,4
+2026-12-25,LIGUE1,Paris Brunner,Monaco,4,0
+2026-12-25,LIGUE1,Ayase Ueda,Lille,4,0
+2026-12-25,LIGUE1,Ernest Nuamah,Lyon,4,1
+2026-12-25,LIGUE1,Thomas Jørgensen,Toulouse,4,1
+2026-12-25,LIGUE1,Matthis Abline,Monaco,4,2
+2026-12-25,LIGUE1,Jonathan Clauss,Nice,4,4
+2026-12-25,LIGUE1,Igor Paixão,Marseille,4,1
+2026-12-25,LIGUE1,Senny Mayulu,Paris SG,4,2
+2026-12-25,LIGUE1,Folarin Balogun,Monaco,4,0
+2026-12-25,LIGUE1,Daniel Namaso,Auxerre,3,2
+2026-12-25,LIGUE1,Olivier Giroud,Lille,3,2
+2026-12-25,LIGUE1,Marquinhos,Paris SG,3,0
+2026-12-25,LIGUE1,Jacen Russell-Rowe,Toulouse,3,0
+2026-12-25,LIGUE1,Zachary Athekame,Lyon,3,3
+2026-12-25,LIGUE1,Mamadou Koné,Lorient,3,1
+2026-12-25,LIGUE1,Adil Bourabaa,Le Mans,3,2
+2026-12-25,LIGUE1,Antoine Mille,Troyes,3,1
+2026-12-25,LIGUE1,Gio Reyna,Strasbourg,3,0
+2026-12-25,LIGUE1,Conrad Harder,Strasbourg,3,1
+2026-12-25,LIGUE1,Mohammed Amoura,Nice,3,3
+2026-12-25,LIGUE1,Edan Diop,Monaco,3,1
+2026-12-25,LIGUE1,Amine Harit,Marseille,3,2
+2026-12-25,LIGUE1,Himad Abdelli,Marseille,3,0
+2026-12-25,LIGUE1,Maxime López,Paris FC,3,2
+2026-12-25,LIGUE1,Achraf Hakimi,Paris SG,3,3
+2026-12-25,LIGUE1,Noah Edjouma,Brest,3,0
+2026-12-25,LIGUE1,Keyliane Abdallah,Marseille,2,0
+2026-12-25,LIGUE1,Pierre Emile Højbjerg,Marseille,2,1
+2026-12-25,LIGUE1,Franjo Ivanovic,Lens,2,0
+2026-12-25,LIGUE1,Tiago Santos,Lille,2,0
+2026-12-25,LIGUE1,Dilane Bakwa,Lille,2,1
+2026-12-25,LIGUE1,Vitinha,Paris SG,2,1
+2026-12-25,LIGUE1,Renaud Ripart,Troyes,2,0
+2026-12-25,LIGUE1,Lucas Maronnier,Troyes,2,0
+2026-12-25,LIGUE1,Jean-Victor Makengo,Lorient,2,1
+2026-12-25,LIGUE1,Mbwana Samatta,Le Havre,2,0
+2026-12-25,LIGUE1,Rayan Fofana,Le Havre,2,1
+2026-12-25,LIGUE1,Samuel Amo-Ameyaw,Strasbourg,2,1
+2026-12-25,LIGUE1,Adrien Thomasson,Rennes,2,3
+2026-12-25,LIGUE1,Noah Mbamba,Lorient,2,0
+2026-12-25,LIGUE1,Ethan Mbappé,Lille,2,0
+2026-12-25,LIGUE1,Matthieu Udol,Lens,2,1
+2026-12-25,LIGUE1,Pablo Pagis,Paris FC,2,3
+2026-12-25,LIGUE1,Prosper Peter,Angers,2,0
+2026-12-25,LIGUE1,Corentin Tolisso,Lyon,2,4
+2026-12-25,LIGUE1,Pathé Mboup,Brest,2,1
+2026-12-25,LIGUE1,Florian Sotoca,Lens,2,2
+2026-12-25,LIGUE1,Mama Baldé,Brest,2,1
+2026-12-25,LIGUE1,Gabin Bernardeau,Lorient,2,0
+2026-12-25,LIGUE1,Sion Oppong,Toulouse,2,1
+2026-12-25,LIGUE1,Dario Essugo,Strasbourg,2,1
+2026-12-25,LIGUE1,Illia Zabarnyi,Paris SG,2,0
+2026-12-25,LIGUE1,Ousmane Dembélé,Paris SG,2,3
+2026-12-25,LIGUE1,Desire Doue,Paris SG,2,1
+2026-12-25,LIGUE1,Romain Faivre,Auxerre,2,3
+2026-12-25,LIGUE1,Sofiane Diop,Nice,2,3
+2026-12-25,LIGUE1,Luca Koleosho,Paris FC,2,1
+2026-12-25,LIGUE1,Mika Godts,Paris SG,2,2
+2026-12-25,LIGUE1,Mouhamed Diop,Troyes,2,1
+2026-12-25,LIGUE1,Erwan Colas,Le Mans,2,0
+2026-12-25,LIGUE1,Eliezer Mayenda,Rennes,2,0
+2026-12-25,LIGUE1,Arnaud Nordin,Rennes,2,0
+2026-12-25,LIGUE1,Saud Abdulhamid,Lens,1,1
+2026-12-25,LIGUE1,Pierre Ganiou,Lens,1,0
+2026-12-25,LIGUE1,Lamine Sy,Auxerre,1,0
+2026-12-25,LIGUE1,Romain Del Castillo,Brest,1,0
+2026-12-25,LIGUE1,Dame Guèye,Le Mans,1,0
+2026-12-25,LIGUE1,Noah Nartey,Lyon,1,0
+2026-12-25,LIGUE1,Malick Fofana,Lyon,1,0
+2026-12-25,LIGUE1,Eric Dier,Monaco,1,1
+2026-12-25,LIGUE1,Hákon Haraldsson,Lille,1,0
+2026-12-25,LIGUE1,Loïs Openda,Lyon,1,1
+2026-12-25,LIGUE1,Branco van den Boomen,Angers,1,3
+2026-12-25,LIGUE1,Rémy Labeau Lascary,Auxerre,1,0
+2026-12-25,LIGUE1,Harouna Djibirin,Angers,1,0
+2026-12-25,LIGUE1,Christ Tapé,Toulouse,1,0
+2026-12-25,LIGUE1,Samir Chergui,Paris FC,1,0
+2026-12-25,LIGUE1,Vincent Marchetti,Paris FC,1,0
+2026-12-25,LIGUE1,Valentin Rongier,Rennes,1,1
+2026-12-25,LIGUE1,Felix Bacher,Lyon,1,0
+2026-12-25,LIGUE1,Flávio Nazinho,Monaco,1,2
+2026-12-25,LIGUE1,Stanis Idumbo-Muzambo,Monaco,1,1
+2026-12-25,LIGUE1,Jacobo Ortega,Strasbourg,1,1
+2026-12-25,UCL,Kylian Mbappé,Real Madrid,8,2
+2026-12-25,UCL,Nicolo Tresoldi,Club Brugge,6,0
+2026-12-25,UCL,Erling Haaland,Man City,6,0
+2026-12-25,UCL,Luis Suárez,Sporting CP,6,0
+2026-12-25,UCL,Anastasios Douvikas,Como,6,1
+2026-12-25,UCL,Sehrou Guirassy,Dortmund,5,0
+2026-12-25,UCL,Raphinha,Barcelona,5,0
+2026-12-25,UCL,Donyell Malen,Roma,5,2
+2026-12-25,UCL,Ermedin Demirovic,Stuttgart,4,0
+2026-12-25,UCL,Ousmane Dembélé,Paris SG,4,3
+2026-12-25,UCL,Fabián Ruiz,Paris SG,4,1
+2026-12-25,UCL,Harry Kane,Bayern Munich,4,3
+2026-12-25,UCL,Bruno Fernandes,Man United,4,0
+2026-12-25,UCL,Aleksey Batrakov,Galatasaray,4,2
+2026-12-25,UCL,Nicolas Jackson,Aston Villa,3,0
+2026-12-25,UCL,Federico Valverde,Real Madrid,3,1
+2026-12-25,UCL,Ayase Ueda,Lille,3,0
+2026-12-25,UCL,Karim Adeyemi,Barcelona,3,0
+2026-12-25,UCL,Lamine Yamal,Barcelona,3,4
+2026-12-25,UCL,Alexis Mac Allister,Liverpool,3,0
+2026-12-25,UCL,Ferrán Torres,Paris SG,3,0
+2026-12-25,UCL,Michael Olise,Bayern Munich,3,1
+2026-12-25,UCL,Matheus Cunha,Man United,3,0
+2026-12-25,UCL,Florian Thauvin,Lens,3,3
+2026-12-25,UCL,Lautaro Martínez,Inter,3,2
+2026-12-25,UCL,Anthony Gordon,Barcelona,3,0
+2026-12-25,UCL,Peter Christiansen,Viking,3,1
+2026-12-25,UCL,Georges Mikautadze,Villarreal,3,2
+2026-12-25,UCL,Bradley Barcola,Liverpool,3,1
+2026-12-25,UCL,Desire Doue,Paris SG,3,2
+2026-12-25,UCL,Ross Barkley,Aston Villa,3,1
+2026-12-25,UCL,Cucho Hernández,Betis,3,0
+2026-12-25,UCL,Mason Greenwood,Fenerbahçe,3,1
+2026-12-25,UCL,Phil Foden,Man City,3,1
+2026-12-25,UCL,Florian Wirtz,Liverpool,3,1
+2026-12-25,UCL,Scott McTominay,Napoli,3,0
+2026-12-25,UCL,Nico Paz,Como,3,5
+2026-12-25,UCL,Jude Bellingham,Real Madrid,3,1
+2026-12-25,UCL,Alexander Isak,Liverpool,3,1
+2026-12-25,UCL,Antonio Nusa,RB Leipzig,3,0
+2026-12-25,UCL,Viktor Gyökeres,Arsenal,3,2
+2026-12-25,UCL,Emiliano Buendía,Aston Villa,2,0
+2026-12-25,UCL,Carlos Augusto Lobaton,Inter,2,0
+2026-12-25,UCL,Santiago Mouriño,Villarreal,2,0
+2026-12-25,UCL,Bartra,Betis,2,0
+2026-12-25,UCL,Gabriel Jesus,Barcelona,2,1
+2026-12-25,UCL,Zlatko Tripić,Viking,2,4
+2026-12-25,UCL,Martin Ødegaard,Arsenal,2,1
+2026-12-25,UCL,Archie Brown,Fenerbahçe,2,2
+2026-12-25,UCL,Gleiker Mendoza,Shaktar,2,0
+2026-12-25,UCL,Alphonso Davies,Bayern Munich,2,0
+2026-12-25,UCL,Martin Baturina,Como,2,2
+2026-12-25,UCL,Assane Diao,Como,2,0
+2026-12-25,UCL,Danijel Sturm,Slavia Praha,2,0
+2026-12-25,UCL,Ruben Aguilar,Lens,2,0
+2026-12-25,UCL,Issa Doumbia,Sporting CP,2,0
+2026-12-25,UCL,Joy-Lance Mickels,Sabah FK,2,0
+2026-12-25,UCL,Fermín López,Barcelona,2,2
+2026-12-25,UCL,Eberechi Eze,Arsenal,2,0
+2026-12-25,UCL,Gianni Stensness,Viking,2,0
+2026-12-25,UCL,Tani Oluwaseyi,Villarreal,2,0
+2026-12-25,UCL,Ronald Araújo,Liverpool,2,1
+2026-12-25,UCL,Robert Ljubicic,LASK,2,2
+2026-12-25,UCL,Florian Flecker,LASK,2,0
+2026-12-25,UCL,Vitinha,Paris SG,2,2
+2026-12-25,UCL,Gabriel Veiga,Porto,2,1
+2026-12-25,UCL,Samu Aghehowa,Porto,2,0
+2026-12-25,UCL,Isco,Betis,2,2
+2026-12-25,UCL,Stavros Pilios,PAE AEK,2,1
+2026-12-25,UCL,Rayan Cherki,Man City,2,0
+2026-12-25,UCL,Julián Álvarez,Ath Madrid,2,1
+2026-12-25,UCL,Mario Hermoso,Roma,2,0
+2026-12-25,UCL,Andreas Helmersen,Bodø/Glimt,2,0
+2026-12-25,UCL,Soriba Diaoune,Lille,2,1
+2026-12-25,UCL,Yan Diomandé,Real Madrid,2,3
+2026-12-25,UCL,Carlos Forbs,Club Brugge,2,3
+2026-12-25,UCL,Christoph Lang,LASK,2,0
+2026-12-25,UCL,Lennart Karl,Bayern Munich,2,1
+2026-12-25,UCL,Kasper Jørgensen,LASK,2,1
+2026-12-25,UCL,Samuel Adeniran,LASK,2,1
+2026-12-25,UCL,Vedat Muriqi,Fenerbahçe,2,0
+2026-12-25,UCL,Ridle Baku,RB Leipzig,2,0
+2026-12-25,UCL,Erik Botheim,Viking,2,1
+2026-12-25,UCL,Rasmus Højlund,Napoli,2,0
+2026-12-25,UCL,Maximilian Beier,Dortmund,2,0
+2026-12-25,UCL,Ayoze Pérez,Villarreal,2,3
+2026-12-25,UCL,David Jurásek,Slavia Praha,2,3
+2026-12-25,UCL,Oskar Kubiak,Slavia Praha,2,0
+2026-12-25,UCL,Baris Yilmaz,Galatasaray,2,1
+2026-12-25,UCL,Zini,PAE AEK,2,1
+2026-12-25,UCL,John McGinn,Aston Villa,1,0
+2026-12-25,UCL,Hugo Vetlesen,Club Brugge,1,1
+2026-12-25,UCL,Răzvan Marin,PAE AEK,1,0
+2026-12-25,UCL,Alexsandro Ribeiro,Lille,1,1
+2026-12-25,UCL,Troy Parrott,Betis,1,0
+2026-12-25,UCL,Sem Steijn,Feyenoord,1,0
+2026-12-25,UCL,Marcos Llorente,Ath Madrid,1,0
+2026-12-25,UCL,Dominik Szoboszlai,Liverpool,1,1
+2026-12-25,UCL,Suleiman Camara Sanneh,Sl. Bratislava,1,0
+2026-12-25,UCL,Geny Catamo,Sporting CP,1,0
