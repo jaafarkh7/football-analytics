@@ -1,4 +1,22 @@
 pair,date,league,home,away,home_goals,away_goals
+Alaves | Betis,2026-01-25,LALIGA,Alaves,Betis,2,1
+Alaves | Betis,2025-08-22,LALIGA,Betis,Alaves,1,0
+Alaves | Betis,2025-01-18,LALIGA,Betis,Alaves,1,3
+Alaves | Betis,2024-08-25,LALIGA,Alaves,Betis,0,0
+Alaves | Betis,2024-02-18,LALIGA,Betis,Alaves,0,0
+Alaves | Betis,2023-10-08,LALIGA,Alaves,Betis,1,1
+Alaves | Betis,2022-01-18,LALIGA,Betis,Alaves,4,0
+Alaves | Betis,2021-10-18,LALIGA,Alaves,Betis,0,1
+Alaves | Betis,2021-03-08,LALIGA,Betis,Alaves,3,2
+Alaves | Betis,2020-09-13,LALIGA,Alaves,Betis,0,1
+Alaves | Betis,2020-07-16,LALIGA,Betis,Alaves,1,2
+Alaves | Betis,2020-01-05,LALIGA,Alaves,Betis,1,1
+Alaves | Betis,2019-02-17,LALIGA,Betis,Alaves,1,1
+Alaves | Betis,2018-08-25,LALIGA,Alaves,Betis,0,0
+Alaves | Betis,2018-03-12,LALIGA,Alaves,Betis,1,3
+Alaves | Betis,2017-10-21,LALIGA,Betis,Alaves,2,0
+Alaves | Betis,2017-04-30,LALIGA,Betis,Alaves,1,4
+Alaves | Betis,2016-12-16,LALIGA,Alaves,Betis,1,0
 Angers | Toulouse,2026-02-08,LIGUE1,Angers,Toulouse,1,0
 Angers | Toulouse,2025-11-23,LIGUE1,Toulouse,Angers,0,1
 Angers | Toulouse,2025-03-02,LIGUE1,Angers,Toulouse,0,4
@@ -14,30 +32,6 @@ Angers | Toulouse,2017-02-05,LIGUE1,Toulouse,Angers,4,0
 Angers | Toulouse,2016-10-22,LIGUE1,Angers,Toulouse,0,0
 Angers | Toulouse,2016-05-14,LIGUE1,Angers,Toulouse,2,3
 Angers | Toulouse,2015-10-17,LIGUE1,Toulouse,Angers,1,2
-Arsenal | Crystal Palace,2026-05-24,EPL,Crystal Palace,Arsenal,1,2
-Arsenal | Crystal Palace,2025-10-26,EPL,Arsenal,Crystal Palace,1,0
-Arsenal | Crystal Palace,2025-04-23,EPL,Arsenal,Crystal Palace,2,2
-Arsenal | Crystal Palace,2024-12-21,EPL,Crystal Palace,Arsenal,1,5
-Arsenal | Crystal Palace,2024-01-20,EPL,Arsenal,Crystal Palace,5,0
-Arsenal | Crystal Palace,2023-08-21,EPL,Crystal Palace,Arsenal,0,1
-Arsenal | Crystal Palace,2023-03-19,EPL,Arsenal,Crystal Palace,4,1
-Arsenal | Crystal Palace,2022-08-05,EPL,Crystal Palace,Arsenal,0,2
-Arsenal | Crystal Palace,2022-04-04,EPL,Crystal Palace,Arsenal,3,0
-Arsenal | Crystal Palace,2021-10-18,EPL,Arsenal,Crystal Palace,2,2
-Arsenal | Crystal Palace,2021-05-19,EPL,Crystal Palace,Arsenal,1,3
-Arsenal | Crystal Palace,2021-01-14,EPL,Arsenal,Crystal Palace,0,0
-Arsenal | Crystal Palace,2020-01-11,EPL,Crystal Palace,Arsenal,1,1
-Arsenal | Crystal Palace,2019-10-27,EPL,Arsenal,Crystal Palace,2,2
-Arsenal | Crystal Palace,2019-04-21,EPL,Arsenal,Crystal Palace,2,3
-Arsenal | Crystal Palace,2018-10-28,EPL,Crystal Palace,Arsenal,2,2
-Arsenal | Crystal Palace,2018-01-20,EPL,Arsenal,Crystal Palace,4,1
-Arsenal | Crystal Palace,2017-12-28,EPL,Crystal Palace,Arsenal,2,3
-Arsenal | Crystal Palace,2017-04-10,EPL,Crystal Palace,Arsenal,3,0
-Arsenal | Crystal Palace,2017-01-01,EPL,Arsenal,Crystal Palace,2,0
-Arsenal | Crystal Palace,2016-04-17,EPL,Arsenal,Crystal Palace,1,1
-Arsenal | Crystal Palace,2015-08-16,EPL,Crystal Palace,Arsenal,1,2
-Arsenal | Crystal Palace,2015-02-21,EPL,Crystal Palace,Arsenal,1,2
-Arsenal | Crystal Palace,2014-08-16,EPL,Arsenal,Crystal Palace,2,1
 Arsenal | Fulham,2026-05-02,EPL,Arsenal,Fulham,3,0
 Arsenal | Fulham,2025-10-18,EPL,Fulham,Arsenal,0,1
 Arsenal | Fulham,2025-04-01,EPL,Arsenal,Fulham,2,1
@@ -497,14 +491,6 @@ Man City | Tottenham,2016-02-14,EPL,Man City,Tottenham,1,2
 Man City | Tottenham,2015-09-26,EPL,Tottenham,Man City,4,1
 Man City | Tottenham,2015-05-03,EPL,Tottenham,Man City,0,1
 Man City | Tottenham,2014-10-18,EPL,Man City,Tottenham,4,1
-Man United | Nott'm Forest,2026-05-17,EPL,Man United,Nott'm Forest,3,2
-Man United | Nott'm Forest,2025-11-01,EPL,Nott'm Forest,Man United,2,2
-Man United | Nott'm Forest,2025-04-01,EPL,Nott'm Forest,Man United,1,0
-Man United | Nott'm Forest,2024-12-07,EPL,Man United,Nott'm Forest,2,3
-Man United | Nott'm Forest,2023-12-30,EPL,Nott'm Forest,Man United,2,1
-Man United | Nott'm Forest,2023-08-26,EPL,Man United,Nott'm Forest,3,2
-Man United | Nott'm Forest,2023-04-16,EPL,Nott'm Forest,Man United,0,2
-Man United | Nott'm Forest,2022-12-27,EPL,Man United,Nott'm Forest,3,0
 Man United | Sunderland,2026-05-09,EPL,Sunderland,Man United,0,0
 Man United | Sunderland,2025-10-04,EPL,Man United,Sunderland,2,0
 Man United | Sunderland,2017-04-09,EPL,Sunderland,Man United,0,3
