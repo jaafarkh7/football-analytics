@@ -32,6 +32,17 @@ Angers | Toulouse,2017-02-05,LIGUE1,Toulouse,Angers,4,0
 Angers | Toulouse,2016-10-22,LIGUE1,Angers,Toulouse,0,0
 Angers | Toulouse,2016-05-14,LIGUE1,Angers,Toulouse,2,3
 Angers | Toulouse,2015-10-17,LIGUE1,Toulouse,Angers,1,2
+Arsenal | Brentford,2026-12-02,EPL,Brentford,Arsenal,1,1
+Arsenal | Brentford,2026-02-12,EPL,Brentford,Arsenal,1,1
+Arsenal | Brentford,2025-12-03,EPL,Arsenal,Brentford,2,0
+Arsenal | Brentford,2025-04-12,EPL,Arsenal,Brentford,1,1
+Arsenal | Brentford,2025-01-01,EPL,Brentford,Arsenal,1,3
+Arsenal | Brentford,2024-03-09,EPL,Arsenal,Brentford,2,1
+Arsenal | Brentford,2023-11-25,EPL,Brentford,Arsenal,0,1
+Arsenal | Brentford,2023-02-11,EPL,Arsenal,Brentford,1,1
+Arsenal | Brentford,2022-09-18,EPL,Brentford,Arsenal,0,3
+Arsenal | Brentford,2022-02-19,EPL,Arsenal,Brentford,2,1
+Arsenal | Brentford,2021-08-13,EPL,Brentford,Arsenal,2,0
 Arsenal | Fulham,2026-05-02,EPL,Arsenal,Fulham,3,0
 Arsenal | Fulham,2025-10-18,EPL,Fulham,Arsenal,0,1
 Arsenal | Fulham,2025-04-01,EPL,Arsenal,Fulham,2,1
@@ -58,6 +69,25 @@ Aston Villa | Bournemouth,2020-02-01,EPL,Bournemouth,Aston Villa,2,1
 Aston Villa | Bournemouth,2019-08-17,EPL,Aston Villa,Bournemouth,1,2
 Aston Villa | Bournemouth,2016-04-09,EPL,Aston Villa,Bournemouth,1,2
 Aston Villa | Bournemouth,2015-08-08,EPL,Bournemouth,Aston Villa,0,1
+Aston Villa | Everton,2026-12-02,EPL,Aston Villa,Everton,2,1
+Aston Villa | Everton,2026-01-18,EPL,Aston Villa,Everton,0,1
+Aston Villa | Everton,2025-09-13,EPL,Everton,Aston Villa,0,0
+Aston Villa | Everton,2025-01-15,EPL,Everton,Aston Villa,0,1
+Aston Villa | Everton,2024-09-14,EPL,Aston Villa,Everton,3,2
+Aston Villa | Everton,2024-01-14,EPL,Everton,Aston Villa,0,0
+Aston Villa | Everton,2023-08-20,EPL,Aston Villa,Everton,4,0
+Aston Villa | Everton,2023-02-25,EPL,Everton,Aston Villa,0,2
+Aston Villa | Everton,2022-08-13,EPL,Aston Villa,Everton,2,1
+Aston Villa | Everton,2022-01-22,EPL,Everton,Aston Villa,0,1
+Aston Villa | Everton,2021-09-18,EPL,Aston Villa,Everton,3,0
+Aston Villa | Everton,2021-05-13,EPL,Aston Villa,Everton,0,0
+Aston Villa | Everton,2021-05-01,EPL,Everton,Aston Villa,1,2
+Aston Villa | Everton,2020-07-16,EPL,Everton,Aston Villa,1,1
+Aston Villa | Everton,2019-08-23,EPL,Aston Villa,Everton,2,0
+Aston Villa | Everton,2016-03-01,EPL,Aston Villa,Everton,1,3
+Aston Villa | Everton,2015-11-21,EPL,Everton,Aston Villa,4,0
+Aston Villa | Everton,2015-05-02,EPL,Aston Villa,Everton,3,2
+Aston Villa | Everton,2014-10-18,EPL,Everton,Aston Villa,3,0
 Aston Villa | Liverpool,2026-05-15,EPL,Aston Villa,Liverpool,4,2
 Aston Villa | Liverpool,2025-11-01,EPL,Liverpool,Aston Villa,2,0
 Aston Villa | Liverpool,2025-02-19,EPL,Aston Villa,Liverpool,2,2
@@ -76,6 +106,10 @@ Aston Villa | Liverpool,2016-02-14,EPL,Aston Villa,Liverpool,0,6
 Aston Villa | Liverpool,2015-09-26,EPL,Liverpool,Aston Villa,3,2
 Aston Villa | Liverpool,2015-01-17,EPL,Aston Villa,Liverpool,0,2
 Aston Villa | Liverpool,2014-09-13,EPL,Liverpool,Aston Villa,0,1
+Atalanta | Como,2026-02-01,SERIEA,Como,Atalanta,0,0
+Atalanta | Como,2025-10-04,SERIEA,Atalanta,Como,1,1
+Atalanta | Como,2025-01-25,SERIEA,Como,Atalanta,1,2
+Atalanta | Como,2024-09-24,SERIEA,Atalanta,Como,2,3
 Atalanta | Udinese,2026-03-07,SERIEA,Atalanta,Udinese,2,2
 Atalanta | Udinese,2025-11-01,SERIEA,Udinese,Atalanta,1,0
 Atalanta | Udinese,2025-01-11,SERIEA,Udinese,Atalanta,0,0
@@ -140,6 +174,12 @@ Barcelona | Espanol,2016-05-08,LALIGA,Barcelona,Espanol,5,0
 Barcelona | Espanol,2016-01-02,LALIGA,Espanol,Barcelona,0,0
 Barcelona | Espanol,2015-04-25,LALIGA,Espanol,Barcelona,0,2
 Barcelona | Espanol,2014-12-07,LALIGA,Barcelona,Espanol,5,1
+Bologna | Frosinone,2024-04-07,SERIEA,Frosinone,Bologna,0,0
+Bologna | Frosinone,2023-10-22,SERIEA,Bologna,Frosinone,2,1
+Bologna | Frosinone,2019-01-27,SERIEA,Bologna,Frosinone,0,4
+Bologna | Frosinone,2018-08-26,SERIEA,Frosinone,Bologna,0,0
+Bologna | Frosinone,2016-02-03,SERIEA,Frosinone,Bologna,1,0
+Bologna | Frosinone,2015-09-20,SERIEA,Bologna,Frosinone,1,0
 Bologna | Juventus,2026-04-19,SERIEA,Juventus,Bologna,2,0
 Bologna | Juventus,2025-12-14,SERIEA,Bologna,Juventus,0,1
 Bologna | Juventus,2025-05-04,SERIEA,Bologna,Juventus,1,1
@@ -162,6 +202,21 @@ Bologna | Juventus,2017-05-27,SERIEA,Bologna,Juventus,1,2
 Bologna | Juventus,2017-01-08,SERIEA,Juventus,Bologna,3,0
 Bologna | Juventus,2016-02-19,SERIEA,Bologna,Juventus,0,0
 Bologna | Juventus,2015-10-04,SERIEA,Juventus,Bologna,3,1
+Bournemouth | Brighton,2026-12-02,EPL,Bournemouth,Brighton,0,0
+Bournemouth | Brighton,2026-01-19,EPL,Brighton,Bournemouth,1,1
+Bournemouth | Brighton,2025-09-13,EPL,Bournemouth,Brighton,2,1
+Bournemouth | Brighton,2025-02-25,EPL,Brighton,Bournemouth,2,1
+Bournemouth | Brighton,2024-11-23,EPL,Bournemouth,Brighton,1,2
+Bournemouth | Brighton,2024-04-28,EPL,Bournemouth,Brighton,3,0
+Bournemouth | Brighton,2023-09-24,EPL,Brighton,Bournemouth,3,1
+Bournemouth | Brighton,2023-04-04,EPL,Bournemouth,Brighton,0,2
+Bournemouth | Brighton,2023-02-04,EPL,Brighton,Bournemouth,1,0
+Bournemouth | Brighton,2020-01-21,EPL,Bournemouth,Brighton,3,1
+Bournemouth | Brighton,2019-12-28,EPL,Brighton,Bournemouth,2,0
+Bournemouth | Brighton,2019-04-13,EPL,Brighton,Bournemouth,0,5
+Bournemouth | Brighton,2018-12-22,EPL,Bournemouth,Brighton,2,0
+Bournemouth | Brighton,2018-01-01,EPL,Brighton,Bournemouth,2,2
+Bournemouth | Brighton,2017-09-15,EPL,Bournemouth,Brighton,2,1
 Bournemouth | Crystal Palace,2026-05-03,EPL,Bournemouth,Crystal Palace,3,0
 Bournemouth | Crystal Palace,2025-10-18,EPL,Crystal Palace,Bournemouth,3,3
 Bournemouth | Crystal Palace,2025-04-19,EPL,Crystal Palace,Bournemouth,0,0
@@ -221,24 +276,6 @@ Brighton | Man United,2019-01-19,EPL,Man United,Brighton,2,1
 Brighton | Man United,2018-08-19,EPL,Brighton,Man United,3,2
 Brighton | Man United,2018-05-04,EPL,Brighton,Man United,1,0
 Brighton | Man United,2017-11-25,EPL,Man United,Brighton,1,0
-Brighton | Tottenham,2026-04-18,EPL,Tottenham,Brighton,2,2
-Brighton | Tottenham,2025-09-20,EPL,Brighton,Tottenham,2,2
-Brighton | Tottenham,2025-05-25,EPL,Tottenham,Brighton,1,4
-Brighton | Tottenham,2024-10-06,EPL,Brighton,Tottenham,3,2
-Brighton | Tottenham,2024-02-10,EPL,Tottenham,Brighton,2,1
-Brighton | Tottenham,2023-12-28,EPL,Brighton,Tottenham,4,2
-Brighton | Tottenham,2023-04-08,EPL,Tottenham,Brighton,2,1
-Brighton | Tottenham,2022-10-08,EPL,Brighton,Tottenham,0,1
-Brighton | Tottenham,2022-04-16,EPL,Tottenham,Brighton,0,1
-Brighton | Tottenham,2022-03-16,EPL,Brighton,Tottenham,0,2
-Brighton | Tottenham,2021-01-31,EPL,Brighton,Tottenham,1,0
-Brighton | Tottenham,2020-11-01,EPL,Tottenham,Brighton,2,1
-Brighton | Tottenham,2019-12-26,EPL,Tottenham,Brighton,2,1
-Brighton | Tottenham,2019-10-05,EPL,Brighton,Tottenham,3,0
-Brighton | Tottenham,2019-04-23,EPL,Tottenham,Brighton,1,0
-Brighton | Tottenham,2018-09-22,EPL,Brighton,Tottenham,1,2
-Brighton | Tottenham,2018-04-17,EPL,Brighton,Tottenham,1,1
-Brighton | Tottenham,2017-12-13,EPL,Tottenham,Brighton,2,0
 Cagliari | Genoa,2026-01-12,SERIEA,Genoa,Cagliari,3,0
 Cagliari | Genoa,2025-11-22,SERIEA,Cagliari,Genoa,3,3
 Cagliari | Genoa,2025-03-07,SERIEA,Cagliari,Genoa,1,1
@@ -267,6 +304,31 @@ Celta | La Coruna,2016-04-02,LALIGA,Celta,La Coruna,1,1
 Celta | La Coruna,2015-11-21,LALIGA,La Coruna,Celta,2,0
 Celta | La Coruna,2015-02-21,LALIGA,La Coruna,Celta,0,2
 Celta | La Coruna,2014-09-23,LALIGA,Celta,La Coruna,2,1
+Chelsea | Crystal Palace,2026-12-02,EPL,Chelsea,Crystal Palace,2,1
+Chelsea | Crystal Palace,2026-01-25,EPL,Crystal Palace,Chelsea,1,3
+Chelsea | Crystal Palace,2025-08-17,EPL,Chelsea,Crystal Palace,0,0
+Chelsea | Crystal Palace,2025-01-04,EPL,Crystal Palace,Chelsea,1,1
+Chelsea | Crystal Palace,2024-09-01,EPL,Chelsea,Crystal Palace,1,1
+Chelsea | Crystal Palace,2024-02-12,EPL,Crystal Palace,Chelsea,1,3
+Chelsea | Crystal Palace,2023-12-27,EPL,Chelsea,Crystal Palace,2,1
+Chelsea | Crystal Palace,2023-01-15,EPL,Chelsea,Crystal Palace,1,0
+Chelsea | Crystal Palace,2022-10-01,EPL,Crystal Palace,Chelsea,1,2
+Chelsea | Crystal Palace,2022-02-19,EPL,Crystal Palace,Chelsea,0,1
+Chelsea | Crystal Palace,2021-08-14,EPL,Chelsea,Crystal Palace,3,0
+Chelsea | Crystal Palace,2021-04-10,EPL,Crystal Palace,Chelsea,1,4
+Chelsea | Crystal Palace,2020-10-03,EPL,Chelsea,Crystal Palace,4,0
+Chelsea | Crystal Palace,2020-07-07,EPL,Crystal Palace,Chelsea,2,3
+Chelsea | Crystal Palace,2019-11-09,EPL,Chelsea,Crystal Palace,2,0
+Chelsea | Crystal Palace,2018-12-30,EPL,Crystal Palace,Chelsea,0,1
+Chelsea | Crystal Palace,2018-11-04,EPL,Chelsea,Crystal Palace,3,1
+Chelsea | Crystal Palace,2018-03-10,EPL,Chelsea,Crystal Palace,2,1
+Chelsea | Crystal Palace,2017-10-14,EPL,Crystal Palace,Chelsea,2,1
+Chelsea | Crystal Palace,2017-04-01,EPL,Chelsea,Crystal Palace,1,2
+Chelsea | Crystal Palace,2016-12-17,EPL,Crystal Palace,Chelsea,0,1
+Chelsea | Crystal Palace,2016-01-03,EPL,Crystal Palace,Chelsea,0,3
+Chelsea | Crystal Palace,2015-08-29,EPL,Chelsea,Crystal Palace,1,2
+Chelsea | Crystal Palace,2015-05-03,EPL,Chelsea,Crystal Palace,1,0
+Chelsea | Crystal Palace,2014-10-18,EPL,Crystal Palace,Chelsea,1,2
 Chelsea | Ipswich,2025-04-13,EPL,Chelsea,Ipswich,2,2
 Chelsea | Ipswich,2024-12-30,EPL,Ipswich,Chelsea,2,0
 Chelsea | Newcastle,2026-03-14,EPL,Chelsea,Newcastle,0,1
@@ -295,6 +357,7 @@ Como | Lecce,2026-02-28,SERIEA,Como,Lecce,3,1
 Como | Lecce,2025-12-27,SERIEA,Lecce,Como,0,3
 Como | Lecce,2025-04-19,SERIEA,Lecce,Como,0,3
 Como | Lecce,2024-12-30,SERIEA,Como,Lecce,2,0
+Coventry | Ipswich,2026-12-01,EPL,Coventry,Ipswich,2,0
 Elche | Malaga,2015-05-03,LALIGA,Malaga,Elche,1,2
 Elche | Malaga,2014-12-21,LALIGA,Elche,Malaga,1,2
 Everton | Leeds,2026-01-26,EPL,Everton,Leeds,1,1
@@ -305,30 +368,6 @@ Everton | Leeds,2022-02-12,EPL,Everton,Leeds,3,0
 Everton | Leeds,2021-08-21,EPL,Leeds,Everton,2,2
 Everton | Leeds,2021-02-03,EPL,Leeds,Everton,1,2
 Everton | Leeds,2020-11-28,EPL,Everton,Leeds,0,1
-Everton | Man City,2026-05-04,EPL,Everton,Man City,3,3
-Everton | Man City,2025-10-18,EPL,Man City,Everton,2,0
-Everton | Man City,2025-04-19,EPL,Everton,Man City,0,2
-Everton | Man City,2024-12-26,EPL,Man City,Everton,1,1
-Everton | Man City,2024-02-10,EPL,Man City,Everton,2,0
-Everton | Man City,2023-12-27,EPL,Everton,Man City,1,3
-Everton | Man City,2023-05-14,EPL,Everton,Man City,0,3
-Everton | Man City,2022-12-31,EPL,Man City,Everton,1,1
-Everton | Man City,2022-02-26,EPL,Everton,Man City,0,1
-Everton | Man City,2021-11-21,EPL,Man City,Everton,3,0
-Everton | Man City,2021-05-23,EPL,Man City,Everton,5,0
-Everton | Man City,2021-02-17,EPL,Everton,Man City,1,3
-Everton | Man City,2020-01-01,EPL,Man City,Everton,2,1
-Everton | Man City,2019-09-28,EPL,Everton,Man City,1,3
-Everton | Man City,2019-02-06,EPL,Everton,Man City,0,2
-Everton | Man City,2018-12-15,EPL,Man City,Everton,3,1
-Everton | Man City,2018-03-31,EPL,Everton,Man City,1,3
-Everton | Man City,2017-08-21,EPL,Man City,Everton,1,1
-Everton | Man City,2017-01-15,EPL,Everton,Man City,4,0
-Everton | Man City,2016-10-15,EPL,Man City,Everton,1,1
-Everton | Man City,2016-01-13,EPL,Man City,Everton,0,0
-Everton | Man City,2015-08-23,EPL,Everton,Man City,0,2
-Everton | Man City,2015-01-10,EPL,Everton,Man City,1,1
-Everton | Man City,2014-12-06,EPL,Man City,Everton,1,0
 Fiorentina | Lazio,2026-04-13,SERIEA,Fiorentina,Lazio,1,0
 Fiorentina | Lazio,2026-01-07,SERIEA,Lazio,Fiorentina,2,2
 Fiorentina | Lazio,2025-01-26,SERIEA,Lazio,Fiorentina,1,2
@@ -353,6 +392,30 @@ Fiorentina | Lazio,2016-05-15,SERIEA,Lazio,Fiorentina,2,4
 Fiorentina | Lazio,2016-01-09,SERIEA,Fiorentina,Lazio,1,3
 Fiorentina | Lazio,2015-03-09,SERIEA,Lazio,Fiorentina,4,0
 Fiorentina | Lazio,2014-10-19,SERIEA,Fiorentina,Lazio,0,2
+Fiorentina | Milan,2026-01-11,SERIEA,Fiorentina,Milan,1,1
+Fiorentina | Milan,2025-10-19,SERIEA,Milan,Fiorentina,2,1
+Fiorentina | Milan,2025-04-05,SERIEA,Milan,Fiorentina,2,2
+Fiorentina | Milan,2024-10-06,SERIEA,Fiorentina,Milan,2,1
+Fiorentina | Milan,2024-03-30,SERIEA,Fiorentina,Milan,1,2
+Fiorentina | Milan,2023-11-25,SERIEA,Milan,Fiorentina,1,0
+Fiorentina | Milan,2023-03-04,SERIEA,Fiorentina,Milan,2,1
+Fiorentina | Milan,2022-11-13,SERIEA,Milan,Fiorentina,2,1
+Fiorentina | Milan,2022-05-01,SERIEA,Milan,Fiorentina,1,0
+Fiorentina | Milan,2021-11-20,SERIEA,Fiorentina,Milan,4,3
+Fiorentina | Milan,2021-03-21,SERIEA,Fiorentina,Milan,2,3
+Fiorentina | Milan,2020-11-29,SERIEA,Milan,Fiorentina,2,0
+Fiorentina | Milan,2020-02-22,SERIEA,Fiorentina,Milan,1,1
+Fiorentina | Milan,2019-09-29,SERIEA,Milan,Fiorentina,1,3
+Fiorentina | Milan,2019-05-11,SERIEA,Fiorentina,Milan,0,1
+Fiorentina | Milan,2018-12-22,SERIEA,Milan,Fiorentina,0,1
+Fiorentina | Milan,2018-05-20,SERIEA,Milan,Fiorentina,5,1
+Fiorentina | Milan,2017-12-30,SERIEA,Fiorentina,Milan,1,1
+Fiorentina | Milan,2017-02-19,SERIEA,Milan,Fiorentina,2,1
+Fiorentina | Milan,2016-09-25,SERIEA,Fiorentina,Milan,0,0
+Fiorentina | Milan,2016-01-17,SERIEA,Milan,Fiorentina,2,0
+Fiorentina | Milan,2015-08-23,SERIEA,Fiorentina,Milan,2,0
+Fiorentina | Milan,2015-03-16,SERIEA,Fiorentina,Milan,2,1
+Fiorentina | Milan,2014-10-26,SERIEA,Milan,Fiorentina,1,1
 Frosinone | Roma,2024-02-18,SERIEA,Frosinone,Roma,0,3
 Frosinone | Roma,2023-10-01,SERIEA,Roma,Frosinone,2,0
 Frosinone | Roma,2019-02-23,SERIEA,Frosinone,Roma,2,3
@@ -367,6 +430,23 @@ Fulham | Nott'm Forest,2024-04-02,EPL,Nott'm Forest,Fulham,3,1
 Fulham | Nott'm Forest,2023-12-06,EPL,Fulham,Nott'm Forest,5,0
 Fulham | Nott'm Forest,2023-02-11,EPL,Fulham,Nott'm Forest,2,0
 Fulham | Nott'm Forest,2022-09-16,EPL,Nott'm Forest,Fulham,2,3
+Fulham | Tottenham,2026-12-03,EPL,Tottenham,Fulham,1,1
+Fulham | Tottenham,2026-03-01,EPL,Fulham,Tottenham,2,1
+Fulham | Tottenham,2025-11-29,EPL,Tottenham,Fulham,1,2
+Fulham | Tottenham,2025-03-16,EPL,Fulham,Tottenham,2,0
+Fulham | Tottenham,2024-12-01,EPL,Tottenham,Fulham,1,1
+Fulham | Tottenham,2024-03-16,EPL,Fulham,Tottenham,3,0
+Fulham | Tottenham,2023-10-23,EPL,Tottenham,Fulham,2,0
+Fulham | Tottenham,2023-01-23,EPL,Fulham,Tottenham,0,1
+Fulham | Tottenham,2022-09-03,EPL,Tottenham,Fulham,2,1
+Fulham | Tottenham,2021-03-04,EPL,Fulham,Tottenham,0,1
+Fulham | Tottenham,2021-01-13,EPL,Tottenham,Fulham,1,1
+Fulham | Tottenham,2019-01-20,EPL,Fulham,Tottenham,1,2
+Fulham | Tottenham,2018-08-18,EPL,Tottenham,Fulham,3,1
+Genoa | Monza,2025-01-27,SERIEA,Genoa,Monza,2,0
+Genoa | Monza,2024-08-24,SERIEA,Monza,Genoa,0,1
+Genoa | Monza,2024-03-09,SERIEA,Genoa,Monza,2,3
+Genoa | Monza,2023-12-10,SERIEA,Monza,Genoa,1,0
 Getafe | Real Madrid,2026-03-02,LALIGA,Real Madrid,Getafe,0,1
 Getafe | Real Madrid,2025-10-19,LALIGA,Getafe,Real Madrid,0,1
 Getafe | Real Madrid,2025-04-23,LALIGA,Getafe,Real Madrid,0,1
@@ -389,10 +469,35 @@ Getafe | Real Madrid,2016-04-16,LALIGA,Getafe,Real Madrid,1,5
 Getafe | Real Madrid,2015-12-05,LALIGA,Real Madrid,Getafe,4,1
 Getafe | Real Madrid,2015-05-23,LALIGA,Real Madrid,Getafe,7,3
 Getafe | Real Madrid,2015-01-18,LALIGA,Getafe,Real Madrid,0,3
+Hull | Nott'm Forest,2026-12-02,EPL,Hull,Nott'm Forest,1,1
 Hull | Sunderland,2017-05-06,EPL,Hull,Sunderland,0,2
 Hull | Sunderland,2016-11-19,EPL,Sunderland,Hull,3,0
 Hull | Sunderland,2015-03-03,EPL,Hull,Sunderland,1,1
 Hull | Sunderland,2014-12-26,EPL,Sunderland,Hull,1,3
+Inter | Lazio,2026-05-09,SERIEA,Lazio,Inter,0,3
+Inter | Lazio,2025-11-09,SERIEA,Inter,Lazio,2,0
+Inter | Lazio,2025-05-18,SERIEA,Inter,Lazio,2,2
+Inter | Lazio,2024-12-16,SERIEA,Lazio,Inter,0,6
+Inter | Lazio,2024-05-19,SERIEA,Inter,Lazio,1,1
+Inter | Lazio,2023-12-17,SERIEA,Lazio,Inter,0,2
+Inter | Lazio,2023-04-30,SERIEA,Inter,Lazio,3,1
+Inter | Lazio,2022-08-26,SERIEA,Lazio,Inter,3,1
+Inter | Lazio,2022-01-09,SERIEA,Inter,Lazio,2,1
+Inter | Lazio,2021-10-16,SERIEA,Lazio,Inter,3,1
+Inter | Lazio,2021-02-14,SERIEA,Inter,Lazio,3,1
+Inter | Lazio,2020-10-04,SERIEA,Lazio,Inter,1,1
+Inter | Lazio,2020-02-16,SERIEA,Lazio,Inter,2,1
+Inter | Lazio,2019-09-25,SERIEA,Inter,Lazio,1,0
+Inter | Lazio,2019-03-31,SERIEA,Inter,Lazio,0,1
+Inter | Lazio,2018-10-29,SERIEA,Lazio,Inter,0,3
+Inter | Lazio,2018-05-20,SERIEA,Lazio,Inter,2,3
+Inter | Lazio,2017-12-30,SERIEA,Inter,Lazio,0,0
+Inter | Lazio,2017-05-21,SERIEA,Lazio,Inter,1,3
+Inter | Lazio,2016-12-21,SERIEA,Inter,Lazio,3,0
+Inter | Lazio,2016-05-01,SERIEA,Lazio,Inter,2,0
+Inter | Lazio,2015-12-20,SERIEA,Inter,Lazio,1,2
+Inter | Lazio,2015-05-10,SERIEA,Lazio,Inter,1,2
+Inter | Lazio,2014-12-21,SERIEA,Inter,Lazio,2,2
 Inter | Sassuolo,2026-02-08,SERIEA,Sassuolo,Inter,0,5
 Inter | Sassuolo,2025-09-21,SERIEA,Inter,Sassuolo,2,1
 Inter | Sassuolo,2024-05-04,SERIEA,Sassuolo,Inter,1,0
@@ -415,8 +520,47 @@ Inter | Sassuolo,2016-05-14,SERIEA,Sassuolo,Inter,3,1
 Inter | Sassuolo,2016-01-10,SERIEA,Inter,Sassuolo,0,1
 Inter | Sassuolo,2015-02-01,SERIEA,Sassuolo,Inter,3,1
 Inter | Sassuolo,2014-09-14,SERIEA,Inter,Sassuolo,7,0
+Juventus | Torino,2026-05-24,SERIEA,Torino,Juventus,2,2
+Juventus | Torino,2025-11-08,SERIEA,Juventus,Torino,0,0
+Juventus | Torino,2025-01-11,SERIEA,Torino,Juventus,1,1
+Juventus | Torino,2024-11-09,SERIEA,Juventus,Torino,2,0
+Juventus | Torino,2024-04-13,SERIEA,Torino,Juventus,0,0
+Juventus | Torino,2023-10-07,SERIEA,Juventus,Torino,2,0
+Juventus | Torino,2023-02-28,SERIEA,Juventus,Torino,4,2
+Juventus | Torino,2022-10-15,SERIEA,Torino,Juventus,0,1
+Juventus | Torino,2022-02-18,SERIEA,Juventus,Torino,1,1
+Juventus | Torino,2021-10-02,SERIEA,Torino,Juventus,0,1
+Juventus | Torino,2021-04-03,SERIEA,Torino,Juventus,2,2
+Juventus | Torino,2020-12-05,SERIEA,Juventus,Torino,2,1
+Juventus | Torino,2020-07-04,SERIEA,Juventus,Torino,4,1
+Juventus | Torino,2019-11-02,SERIEA,Torino,Juventus,0,1
+Juventus | Torino,2019-05-03,SERIEA,Juventus,Torino,1,1
+Juventus | Torino,2018-12-15,SERIEA,Torino,Juventus,0,1
+Juventus | Torino,2018-02-18,SERIEA,Torino,Juventus,0,1
+Juventus | Torino,2017-09-23,SERIEA,Juventus,Torino,4,0
+Juventus | Torino,2017-05-06,SERIEA,Juventus,Torino,1,1
+Juventus | Torino,2016-12-11,SERIEA,Torino,Juventus,1,3
+Juventus | Torino,2016-03-20,SERIEA,Torino,Juventus,1,4
+Juventus | Torino,2015-10-31,SERIEA,Juventus,Torino,2,1
+Juventus | Torino,2015-04-26,SERIEA,Torino,Juventus,2,1
+Juventus | Torino,2014-11-30,SERIEA,Juventus,Torino,2,1
 Le Havre | Paris FC,2026-03-22,LIGUE1,Paris FC,Le Havre,3,2
 Le Havre | Paris FC,2025-12-07,LIGUE1,Le Havre,Paris FC,0,0
+Lecce | Parma,2026-01-11,SERIEA,Lecce,Parma,1,2
+Lecce | Parma,2025-10-04,SERIEA,Parma,Lecce,0,1
+Lecce | Parma,2025-01-31,SERIEA,Parma,Lecce,1,3
+Lecce | Parma,2024-09-21,SERIEA,Lecce,Parma,2,2
+Lecce | Parma,2020-08-02,SERIEA,Lecce,Parma,3,4
+Lecce | Parma,2020-01-13,SERIEA,Parma,Lecce,2,0
+Leeds | Man City,2026-12-02,EPL,Man City,Leeds,2,0
+Leeds | Man City,2026-02-28,EPL,Leeds,Man City,0,1
+Leeds | Man City,2025-11-29,EPL,Man City,Leeds,3,2
+Leeds | Man City,2023-05-06,EPL,Man City,Leeds,2,1
+Leeds | Man City,2022-12-28,EPL,Leeds,Man City,1,3
+Leeds | Man City,2022-04-30,EPL,Leeds,Man City,0,4
+Leeds | Man City,2021-12-14,EPL,Man City,Leeds,7,0
+Leeds | Man City,2021-04-10,EPL,Man City,Leeds,1,2
+Leeds | Man City,2020-10-03,EPL,Leeds,Man City,1,1
 Lens | Paris SG,2026-05-13,LIGUE1,Lens,Paris SG,0,2
 Lens | Paris SG,2025-09-14,LIGUE1,Paris SG,Lens,2,0
 Lens | Paris SG,2025-01-18,LIGUE1,Lens,Paris SG,1,2
@@ -465,6 +609,15 @@ Lille | Strasbourg,2019-02-22,LIGUE1,Strasbourg,Lille,1,1
 Lille | Strasbourg,2018-11-09,LIGUE1,Lille,Strasbourg,0,0
 Lille | Strasbourg,2018-01-28,LIGUE1,Lille,Strasbourg,2,1
 Lille | Strasbourg,2017-08-13,LIGUE1,Strasbourg,Lille,3,0
+Liverpool | Sunderland,2026-12-02,EPL,Liverpool,Sunderland,2,1
+Liverpool | Sunderland,2026-02-11,EPL,Sunderland,Liverpool,0,1
+Liverpool | Sunderland,2025-12-03,EPL,Liverpool,Sunderland,1,1
+Liverpool | Sunderland,2017-01-02,EPL,Sunderland,Liverpool,2,2
+Liverpool | Sunderland,2016-11-26,EPL,Liverpool,Sunderland,2,0
+Liverpool | Sunderland,2016-02-06,EPL,Liverpool,Sunderland,2,2
+Liverpool | Sunderland,2015-12-30,EPL,Sunderland,Liverpool,0,1
+Liverpool | Sunderland,2015-01-10,EPL,Sunderland,Liverpool,0,1
+Liverpool | Sunderland,2014-12-06,EPL,Liverpool,Sunderland,0,0
 Man City | Tottenham,2026-02-01,EPL,Tottenham,Man City,2,2
 Man City | Tottenham,2025-08-23,EPL,Man City,Tottenham,0,2
 Man City | Tottenham,2025-02-26,EPL,Tottenham,Man City,0,1
@@ -573,6 +726,10 @@ Rennes | Troyes,2018-02-24,LIGUE1,Rennes,Troyes,2,0
 Rennes | Troyes,2017-08-05,LIGUE1,Troyes,Rennes,1,1
 Rennes | Troyes,2016-01-16,LIGUE1,Troyes,Rennes,2,4
 Rennes | Troyes,2015-09-26,LIGUE1,Rennes,Troyes,1,1
+Roma | Venezia,2025-02-09,SERIEA,Venezia,Roma,0,1
+Roma | Venezia,2024-09-29,SERIEA,Roma,Venezia,2,1
+Roma | Venezia,2022-05-14,SERIEA,Roma,Venezia,1,1
+Roma | Venezia,2021-11-07,SERIEA,Venezia,Roma,3,2
 Sevilla | Villarreal,2026-05-13,LALIGA,Villarreal,Sevilla,2,3
 Sevilla | Villarreal,2025-09-23,LALIGA,Sevilla,Villarreal,1,2
 Sevilla | Villarreal,2025-05-25,LALIGA,Villarreal,Sevilla,4,2

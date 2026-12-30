@@ -1,14 +1,14 @@
-# Track record · updated 2026-12-29
+# Track record · updated 2026-12-30
 
 Every forecast here was saved *before* kickoff and scored afterwards. Only the latest pre-kickoff forecast per match counts; nothing is excluded after the fact.
 
-Scored matches: **416** · forecasts waiting for results: 50
+Scored matches: **419** · forecasts waiting for results: 64
 
 ## Overall
 
 | Model | Matches | Log loss ↓ | RPS ↓ | Result right | Exact score | Over 2.5 right | Both score right |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| League model (Dixon–Coles + Elo) | 362 | 0.9808 | 0.2057 | 54% | 10% | 59% | 58% |
+| League model (Dixon–Coles + Elo) | 365 | 0.9828 | 0.2056 | 53% | 10% | 58% | 58% |
 | Champions League model (cross-league Elo) | 54 | 1.0053 | 0.2086 | 54% | — | — | — |
 
 For reference: guessing 1/3 each gives log loss 1.0986. Over a full season our test-season log loss was ~0.99 and the market's ~0.98. With few matches, expect big swings: one weekend says almost nothing.
@@ -20,14 +20,14 @@ For reference: guessing 1/3 each gives log loss 1.0986. Over a full season our t
 | Model | 286 | 0.9803 | 53% |
 | Market | 286 | 0.9729 | 52% |
 
-Model minus market: +0.0075 (95% interval [-0.0076, +0.0225]).
+Model minus market: +0.0077 (95% interval [-0.0076, +0.0227]).
 
 ## By competition
 
 | Competition | Matches | Log loss ↓ | Result right |
 |---|---:|---:|---:|
 | BUNDESLIGA | 63 | 0.9695 | 56% |
-| EPL | 90 | 1.0268 | 49% |
+| EPL | 93 | 1.0333 | 47% |
 | LALIGA | 72 | 0.9333 | 58% |
 | LIGUE1 | 57 | 0.9983 | 54% |
 | SERIEA | 80 | 0.9681 | 54% |
@@ -45,6 +45,7 @@ Model minus market: +0.0075 (95% interval [-0.0076, +0.0225]).
 | 2026-12-07 | 65 | 1.1164 | 42% |
 | 2026-12-14 | 41 | 0.8840 | 68% |
 | 2026-12-21 | 12 | 1.0562 | 50% |
+| 2026-12-28 | 3 | 1.2289 | 0% |
 
 ## Calibration (all outcomes)
 
@@ -53,8 +54,8 @@ When the model says X%, does it happen about X% of the time?
 | Predicted | Happened | Outcomes |
 |---:|---:|---:|
 | 15% | 15% | 205 |
-| 27% | 27% | 672 |
-| 49% | 49% | 266 |
+| 27% | 27% | 679 |
+| 49% | 49% | 268 |
 | 68% | 71% | 99 |
 | 85% | 67% | 6 |
 
