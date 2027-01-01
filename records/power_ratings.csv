@@ -37,7 +37,7 @@ rank,team,rating,league,change_30d,last_match
 36,Atalanta,1590.0,SERIEA,10.1,2026-12-20
 37,Rennes,1589.6,LIGUE1,17.7,2026-12-13
 38,Man United,1570.5,EPL,10.6,2026-12-30
-39,Tottenham,1558.0,EPL,-8.5,2026-12-29
+39,Tottenham,1558.0,EPL,-4.7,2026-12-29
 40,Stuttgart,1554.9,BUNDESLIGA,-42.9,2026-12-20
 41,Nott'm Forest,1552.5,EPL,0.8,2026-12-30
 42,Lens,1551.0,LIGUE1,14.4,2026-12-12
@@ -60,7 +60,7 @@ rank,team,rating,league,change_30d,last_match
 59,Ein Frankfurt,1497.7,BUNDESLIGA,1.6,2026-12-19
 60,Mainz,1495.8,BUNDESLIGA,-0.5,2026-12-19
 61,Valencia,1494.6,LALIGA,5.8,2026-12-19
-62,Fulham,1493.5,EPL,-39.8,2026-12-30
+62,Fulham,1493.5,EPL,-43.6,2026-12-30
 63,Alaves,1491.8,LALIGA,6.4,2026-12-20
 64,Galatasaray (TUR),1491.3,OTHER,2.0,2026-12-08
 65,Sociedad,1487.4,LALIGA,-0.6,2026-12-19

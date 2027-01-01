@@ -295,16 +295,16 @@ EPL,2026,2026-12-26,Tottenham,Bournemouth,1,0,1.0,0.0,14.0,11.0,4.0,3.0
 EPL,2026,2026-12-27,Coventry,Chelsea,1,3,0.0,1.0,11.0,13.0,4.0,4.0
 EPL,2026,2026-12-27,Crystal Palace,Arsenal,1,1,0.0,0.0,6.0,9.0,1.0,7.0
 EPL,2026,2026-12-27,Man United,Nott'm Forest,2,0,0.0,0.0,16.0,13.0,3.0,4.0
-EPL,2026,2026-12-29,Everton,Man City,0,0,0.0,0.0,,,,
-EPL,2026,2026-12-29,Hull,Leeds,0,5,0.0,3.0,,,,
-EPL,2026,2026-12-29,Tottenham,Brighton,1,1,1.0,1.0,,,,
-EPL,2026,2026-12-30,Aston Villa,Liverpool,2,5,2.0,1.0,,,,
-EPL,2026,2026-12-30,Coventry,Brentford,1,3,1.0,2.0,,,,
-EPL,2026,2026-12-30,Crystal Palace,Bournemouth,0,2,0.0,0.0,,,,
-EPL,2026,2026-12-30,Fulham,Arsenal,1,2,1.0,2.0,,,,
-EPL,2026,2026-12-30,Ipswich,Chelsea,0,4,0.0,1.0,,,,
-EPL,2026,2026-12-30,Man United,Sunderland,2,0,1.0,0.0,,,,
-EPL,2026,2026-12-30,Newcastle,Nott'm Forest,2,2,2.0,0.0,,,,
+EPL,2026,2026-12-29,Everton,Man City,0,0,0.0,0.0,11.0,9.0,3.0,1.0
+EPL,2026,2026-12-29,Hull,Leeds,0,5,0.0,3.0,2.0,15.0,2.0,6.0
+EPL,2026,2026-12-29,Tottenham,Brighton,1,1,1.0,1.0,11.0,15.0,3.0,5.0
+EPL,2026,2026-12-30,Aston Villa,Liverpool,2,5,2.0,1.0,18.0,22.0,7.0,10.0
+EPL,2026,2026-12-30,Coventry,Brentford,1,3,1.0,2.0,14.0,17.0,5.0,8.0
+EPL,2026,2026-12-30,Crystal Palace,Bournemouth,0,2,0.0,0.0,8.0,20.0,1.0,6.0
+EPL,2026,2026-12-30,Fulham,Arsenal,1,2,1.0,2.0,8.0,15.0,1.0,8.0
+EPL,2026,2026-12-30,Ipswich,Chelsea,0,4,0.0,1.0,4.0,22.0,1.0,13.0
+EPL,2026,2026-12-30,Man United,Sunderland,2,0,1.0,0.0,9.0,6.0,4.0,0.0
+EPL,2026,2026-12-30,Newcastle,Nott'm Forest,2,2,2.0,0.0,12.0,22.0,7.0,10.0
 LALIGA,2026,2026-08-15,Alaves,Getafe,3,0,0.0,0.0,18.0,6.0,8.0,2.0
 LALIGA,2026,2026-08-15,Sevilla,Vallecano,2,1,0.0,1.0,13.0,6.0,4.0,3.0
 LALIGA,2026,2026-08-16,Espanol,Levante,3,0,2.0,0.0,16.0,4.0,6.0,0.0
