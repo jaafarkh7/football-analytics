@@ -1,14 +1,14 @@
-# Track record · updated 2027-01-01
+# Track record · updated 2027-01-02
 
 Every forecast here was saved *before* kickoff and scored afterwards. Only the latest pre-kickoff forecast per match counts; nothing is excluded after the fact.
 
-Scored matches: **426** · forecasts waiting for results: 60
+Scored matches: **427** · forecasts waiting for results: 73
 
 ## Overall
 
 | Model | Matches | Log loss ↓ | RPS ↓ | Result right | Exact score | Over 2.5 right | Both score right |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| League model (Dixon–Coles + Elo) | 372 | 0.9793 | 0.2047 | 54% | 10% | 58% | 58% |
+| League model (Dixon–Coles + Elo) | 373 | 0.9785 | 0.2045 | 54% | 10% | 58% | 58% |
 | Champions League model (cross-league Elo) | 54 | 1.0053 | 0.2086 | 54% | — | — | — |
 
 For reference: guessing 1/3 each gives log loss 1.0986. Over a full season our test-season log loss was ~0.99 and the market's ~0.98. With few matches, expect big swings: one weekend says almost nothing.
@@ -17,17 +17,17 @@ For reference: guessing 1/3 each gives log loss 1.0986. Over a full season our t
 
 | | Matches | Log loss ↓ | Result right |
 |---|---:|---:|---:|
-| Model | 293 | 0.9759 | 54% |
-| Market | 293 | 0.9672 | 53% |
+| Model | 294 | 0.9749 | 54% |
+| Market | 294 | 0.9661 | 53% |
 
-Model minus market: +0.0088 (95% interval [-0.0052, +0.0233]).
+Model minus market: +0.0087 (95% interval [-0.0058, +0.0223]).
 
 ## By competition
 
 | Competition | Matches | Log loss ↓ | Result right |
 |---|---:|---:|---:|
 | BUNDESLIGA | 63 | 0.9695 | 56% |
-| EPL | 100 | 1.0167 | 49% |
+| EPL | 101 | 1.0133 | 50% |
 | LALIGA | 72 | 0.9333 | 58% |
 | LIGUE1 | 57 | 0.9983 | 54% |
 | SERIEA | 80 | 0.9681 | 54% |
@@ -45,7 +45,7 @@ Model minus market: +0.0088 (95% interval [-0.0052, +0.0233]).
 | 2026-12-07 | 65 | 1.1164 | 42% |
 | 2026-12-14 | 41 | 0.8840 | 68% |
 | 2026-12-21 | 12 | 1.0562 | 50% |
-| 2026-12-28 | 10 | 0.9259 | 50% |
+| 2026-12-28 | 11 | 0.9029 | 55% |
 
 ## Calibration (all outcomes)
 
@@ -54,8 +54,8 @@ When the model says X%, does it happen about X% of the time?
 | Predicted | Happened | Outcomes |
 |---:|---:|---:|
 | 15% | 14% | 207 |
-| 27% | 27% | 692 |
-| 49% | 50% | 274 |
+| 27% | 27% | 694 |
+| 49% | 50% | 275 |
 | 68% | 71% | 99 |
 | 85% | 67% | 6 |
 
